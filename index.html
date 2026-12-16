@@ -222,6 +222,9 @@ select option{background:#17191f;color:#f6f3f7}
 .chat-widget-foot small{flex-basis:100%;font-size:9px;color:#858592}
 @media(max-width:560px){.chat-launcher{right:14px;bottom:14px}.chat-widget{right:14px;bottom:76px}}
 
+.privacy-details{margin:10px 0 14px;padding:11px 12px;border:1px solid #3a3c46;border-radius:10px;background:#191b22;color:#d6d2dc;font-size:10px}
+.privacy-details summary{cursor:pointer;color:#ffb39a;font-weight:600}
+.privacy-details .note{margin-top:10px}
 </style>
 </head>
 <body>
@@ -346,7 +349,19 @@ select option{background:#17191f;color:#f6f3f7}
           </div>
           <div class="form-head"><h3>ขั้นตอนที่ 1 · ส่งคำขอสมัคร</h3><p>หลังส่งคำขอ ระบบจริงจะสร้าง Registration ID และส่งอีเมลแจ้งรายละเอียดบัญชีและยอดชำระที่ผ่านการอนุมัติ</p></div>
           <div class="bankbox"><b>ชำระด้วยการโอนเงินผ่านบัญชีธนาคารเท่านั้น</b><p>ไม่มีบัตรเครดิต ในระบบจริงจะแสดงชื่อบัญชี ธนาคาร เลขที่บัญชี และยอดสุทธิหลังสร้าง Registration ID แล้ว Demo นี้ยังไม่มีข้อมูลบัญชี จึงไม่ควรโอนเงินจากหน้านี้</p></div>
-          <label class="check"><input type="checkbox" id="selfConsent"> ข้าพเจ้าได้อ่านประกาศความเป็นส่วนตัวและยินยอมให้ใช้ข้อมูลเพื่อดำเนินการสมัครและติดต่อเกี่ยวกับหลักสูตรนี้ <span class="red">*</span></label>
+          <label class="check"><input type="checkbox" id="selfConsent"> ข้าพเจ้าได้อ่านและรับทราบรายละเอียดการใช้ข้อมูลเพื่อดำเนินการสมัครและติดต่อเกี่ยวกับหลักสูตรนี้ <span class="red">*</span></label>
+          <details class="privacy-details">
+            <summary>อ่านรายละเอียดการใช้ข้อมูล (ฉบับร่างสำหรับตรวจสอบ)</summary>
+            <div class="note">
+              <b>วัตถุประสงค์:</b> ใช้ข้อมูลเพื่อรับคำขอสมัคร ติดต่อผู้สมัคร จัดการรอบเรียน เอกสารการชำระเงิน และการสื่อสารเกี่ยวกับหลักสูตร<br>
+              <b>ข้อมูลที่เกี่ยวข้อง:</b> ชื่อ อีเมล เบอร์โทร ข้อมูลใบกำกับภาษี รหัสสิทธิ์ และข้อมูลการชำระเงินที่ผู้สมัครส่งมา<br>
+              <b>ผู้เข้าถึง:</b> ทีม ADCADEMY ตามหน้าที่ และผู้ให้บริการระบบที่จำเป็นต่อการดำเนินงาน<br>
+              <b>ระยะเวลาเก็บรักษา:</b> รอ ADCADEMY กำหนดและอนุมัติระยะเวลาจริง<br>
+              <b>ฐานกฎหมายและผู้ควบคุมข้อมูล:</b> ต้องให้ผู้รับผิดชอบด้าน PDPA ยืนยันชื่อนิติบุคคล ฐานกฎหมาย สิทธิของเจ้าของข้อมูล และช่องทางติดต่อก่อนเปิด Production<br>
+              <b>ช่องทางสอบถาม:</b> academy@adaddict.co<br>
+              <span class="red">หมายเหตุ: ข้อความนี้เป็น Draft ไม่ใช่ Privacy Notice ฉบับกฎหมายที่อนุมัติแล้ว ใน Demo นี้ข้อมูลจะไม่ถูกบันทึกในฐานข้อมูลเว็บไซต์ แต่หากกดส่งอีเมล ข้อมูลจะถูกส่งไปยังกล่องอีเมลของทีมงาน</span>
+            </div>
+          </details>
           <div class="note">ขั้นตอนจริง: ส่งใบสมัคร → ได้ Registration ID และอีเมลแจ้งยอด → โอนเงิน → กลับมาแจ้งโอนและแนบสลิป → Accounting ตรวจสอบเงินเข้าจริง → Admin ยืนยันที่นั่ง</div>
           <div class="actions"><button class="btn primary" id="sendSelf" type="button">ส่งคำขอสมัคร (เตรียมอีเมล) →</button></div>
           <p class="help">Demo: ปุ่มนี้เปิดอีเมลฉบับร่างสำหรับใบสมัครเท่านั้น ยังไม่มี Database หรือ Registration ID จริง</p>
@@ -392,7 +407,19 @@ select option{background:#17191f;color:#f6f3f7}
             <div class="field"><label for="corpNeedBy">ต้องการใบเสนอราคาภายใน</label><input id="corpNeedBy" type="date"></div>
             <div class="field full"><label for="corpNote">ความต้องการเพิ่มเติม</label><textarea id="corpNote" placeholder="เช่น ต้องการเอกสารสำหรับจัดซื้อ สอบถามราคากลุ่ม หรือมีผู้เรียนหลายหน่วยงาน"></textarea></div>
           </div>
-          <label class="check"><input type="checkbox" id="corpConsent"> ยินยอมให้ใช้ข้อมูลบริษัทและผู้ประสานงานเพื่อจัดทำใบเสนอราคาและติดต่อกลับ <span class="red">*</span></label>
+          <label class="check"><input type="checkbox" id="corpConsent"> ข้าพเจ้าได้อ่านและรับทราบรายละเอียดการใช้ข้อมูลบริษัทและผู้ประสานงานเพื่อจัดทำใบเสนอราคาและติดต่อกลับ <span class="red">*</span></label>
+          <details class="privacy-details">
+            <summary>อ่านรายละเอียดการใช้ข้อมูล (ฉบับร่างสำหรับตรวจสอบ)</summary>
+            <div class="note">
+              <b>วัตถุประสงค์:</b> ใช้ข้อมูลบริษัทและผู้ประสานงานเพื่อรับ Lead ประเมินความต้องการ จัดทำ/ติดตาม Quotation และประสานงานเอกสาร PO, Invoice และการชำระเงิน<br>
+              <b>ข้อมูลที่เกี่ยวข้อง:</b> ชื่อบริษัท เลขผู้เสียภาษี สาขา ที่อยู่ ผู้ประสานงาน อีเมล โทรศัพท์ จำนวนที่นั่ง และข้อมูลจัดซื้อ/ภาษีที่ส่งมา<br>
+              <b>ผู้เข้าถึง:</b> AE, Accounting และผู้ดูแลหลักสูตรตามหน้าที่ รวมถึงผู้ให้บริการระบบที่จำเป็น<br>
+              <b>ระยะเวลาเก็บรักษา:</b> รอ ADCADEMY กำหนดและอนุมัติระยะเวลาจริง<br>
+              <b>ฐานกฎหมายและผู้ควบคุมข้อมูล:</b> ต้องให้ผู้รับผิดชอบด้าน PDPA ยืนยันชื่อนิติบุคคล ฐานกฎหมาย สิทธิของเจ้าของข้อมูล และช่องทางติดต่อก่อนเปิด Production<br>
+              <b>ช่องทางสอบถาม:</b> academy@adaddict.co<br>
+              <span class="red">หมายเหตุ: ข้อความนี้เป็น Draft ไม่ใช่ Privacy Notice ฉบับกฎหมายที่อนุมัติแล้ว ใน Demo นี้ข้อมูลจะไม่ถูกบันทึกในฐานข้อมูลเว็บไซต์ แต่หากกดส่งอีเมล ข้อมูลจะถูกส่งไปยังกล่องอีเมลของทีมงาน</span>
+            </div>
+          </details>
           <div class="note"><b>ข้อมูลที่ต้องครบก่อนออก Quotation:</b> เลขผู้เสียภาษี สาขา ที่อยู่ออกเอกสาร และอีเมลฝ่ายบัญชี หากยังไม่พร้อมสามารถส่ง Lead เพื่อให้ AE ติดตามได้ แต่ยังไม่ควรออก Quotation จนกว่าจะครบ</div>
           <div class="note"><b>Workflow ระบบจริง:</b> Lead ID → Assign AE → บันทึก Contact / Next Follow-up → Quotation Version → PO → Invoice → Bank Transfer → Accounting Verification → Seat Allocation → ส่ง Learner Invite Link ทาง Email</div>
           <div class="note orange"><b>ข้อเสนอที่ต้องอนุมัติก่อนใช้งานจริง:</b> (1) สำรองที่นั่ง 10 วันทำการระหว่างรอ PO (2) เปลี่ยนชื่อผู้เรียนภายในบริษัทเดียวกันได้ถึง D-1 (3) ออก e-Tax ตามกระบวนการบัญชีโดยไม่ต้องรอ 50 ทวิ และติดตามเอกสารภายหลัง (4) ออกใบประกาศและใบรับรองการเข้าเรียนสำหรับกองทุนพัฒนาฝีมือแรงงาน เฉพาะเมื่อหลักสูตรและผู้เรียนเข้าเกณฑ์</div>
