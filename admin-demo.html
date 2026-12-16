@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0e12">
+<title>ADCADEMY · Admin Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e12;--panel:#17191f;--panel2:#20232b;--line:#30323b;--text:#f2eff4;--muted:#a7a7b2;--peach:#ff9878;--mint:#85d8b8;--amber:#f1c27b;--red:#ef8c8c;--blue:#8bb7ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Thai",sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#101116;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:10px;padding:4px 7px}.mark{width:34px;height:34px;border:2px solid var(--peach);border-radius:10px;display:grid;place-items:center;color:var(--peach);font-weight:800}.brand b{font-size:13px;letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em}.alert{padding:10px 11px;background:#2d221f;border:1px solid #664337;color:#f3c4b0;border-radius:11px;font-size:10px}.nav-title{font-size:9px;color:#797987;letter-spacing:.15em;padding:0 9px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{border:0;text-align:left;background:transparent;color:#c3c1cb;padding:10px 11px;border-radius:9px;font-size:11px;display:flex;justify-content:space-between;align-items:center}.nav button:hover,.nav button.active{background:#2b2021;color:#ffb49d}.nav button span:last-child{font-size:9px;color:#858391}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:13px 8px;color:#858391;font-size:9px}.main{min-width:0}.topbar{height:65px;border-bottom:1px solid var(--line);padding:0 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111217;position:sticky;top:0;z-index:5}.topbar .crumb{font-size:11px;color:var(--muted)}.profile{font-size:10px;color:#c9c6cf;background:#242630;border:1px solid #383a45;border-radius:30px;padding:7px 11px}.page{max-width:1440px;margin:0 auto;padding:24px 25px 50px}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.eyebrow{font-size:9px;color:var(--peach);font-weight:700;letter-spacing:.17em}.pagehead h1{font-size:23px;margin:4px 0 2px}.pagehead p{font-size:11px;color:var(--muted);margin:0}.demo-pill{font-size:9px;padding:6px 9px;border:1px solid #65463b;color:#ffb49d;background:#2a211f;border-radius:20px;white-space:nowrap}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}.metric small{color:var(--muted);font-size:10px}.metric strong{display:block;font-size:25px;margin:5px 0}.metric em{font-style:normal;font-size:9px;color:#888895}.metric .green{color:var(--mint)}.metric .orange{color:var(--peach)}.metric .amber{color:var(--amber)}.section{display:none}.section.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panelhead h2{font-size:13px;margin:0}.panelhead p{font-size:9px;color:var(--muted);margin:3px 0 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.search{background:#101217;border:1px solid #393b46;color:var(--text);border-radius:9px;padding:8px 10px;min-width:200px;font-size:10px}.btn{border:1px solid #41434d;background:#23252e;color:#e6e2ea;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:600}.btn.primary{background:var(--peach);border-color:var(--peach);color:#241715}.btn:disabled{opacity:.4;cursor:not-allowed}.tablewrap{overflow:auto;border:1px solid #30323b;border-radius:10px}table{border-collapse:collapse;width:100%;min-width:680px;font-size:10px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #30323b;white-space:nowrap}th{color:#a9a7b2;background:#20222a;font-weight:600}td{color:#e3e0e8}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.status{display:inline-flex;align-items:center;border-radius:20px;padding:4px 8px;font-size:9px;background:#2c2f38;color:#cccbd4}.status.green{background:#1b342e;color:#98e0c4}.status.amber{background:#3a3020;color:#f1cd8d}.status.red{background:#3b252a;color:#f0a0a0}.status.blue{background:#202f42;color:#9fc8f5}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.list{display:grid;gap:8px}.rowitem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 11px;border:1px solid #30323b;background:#1c1e25;border-radius:10px;font-size:10px}.rowitem small{display:block;color:var(--muted);font-size:9px}.progress{height:7px;background:#353741;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--mint);width:60%}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field{background:#1c1e25;border:1px solid #343640;border-radius:10px;padding:12px}.field b{display:block;font-size:10px;margin-bottom:4px}.field p{font-size:9px;color:var(--muted);margin:0}.note{font-size:10px;line-height:1.6;color:#d9c7bc;background:#28211f;border:1px solid #57433b;border-radius:10px;padding:12px;margin:12px 0}.toast{position:fixed;right:20px;bottom:20px;z-index:10;background:#252832;border:1px solid #4a4d59;border-radius:11px;padding:12px 15px;color:#f2eff4;font-size:11px;box-shadow:0 12px 38px #0008;display:none}.toast.show{display:block}.hidden{display:none!important}.footnote{font-size:9px;color:#858391;margin-top:12px;line-height:1.6}.badgeRow{display:flex;flex-wrap:wrap;gap:6px}.miniTag{font-size:9px;border:1px solid #3c3e49;border-radius:20px;padding:4px 8px;color:#bcbac5}
+@media(max-width:1000px){.layout{grid-template-columns:205px 1fr}.grid4{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:8;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;gap:8px}.brand{display:none}.alert,.nav-title,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:8px 10px;font-size:10px}.topbar{position:static;padding:0 14px;height:52px}.page{padding:16px 12px 35px}.pagehead{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="mark">A</div><div><b>ADCADEMY</b><small>ADMIN PREVIEW</small></div></div>
+    <div class="alert"><b>DEMO ONLY</b><br>หน้านี้ใช้ข้อมูลสมมติ ไม่มี Login, Permission, Database หรือการบันทึกการเปลี่ยนแปลง ห้ามใช้ข้อมูลลูกค้าจริง</div>
+    <div class="nav-title">Back Office Modules</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-target="overview">ภาพรวม <span>ADM-01</span></button>
+      <button data-target="applications">ใบสมัคร <span>Applications</span></button>
+      <button data-target="leads">Corporate Leads <span>ADM-02</span></button>
+      <button data-target="quotes">Quotation & Orders <span>ADM-03</span></button>
+      <button data-target="payments">Payment Review <span>ADM-04</span></button>
+      <button data-target="courses">Courses & Cohorts <span>ADM-05</span></button>
+      <button data-target="codes">Promotion Codes <span>ADM-06</span></button>
+      <button data-target="seats">Seats & Learners <span>ADM-07</span></button>
+      <button data-target="emails">Email Log <span>ADM-08</span></button>
+      <button data-target="knowledge">AI Knowledge Base <span>AI</span></button>
+      <button data-target="audit">Audit Log <span>LOG</span></button>
+    </nav>
+    <div class="sidefoot">Prototype for Developer Handoff<br>Production ต้องใช้ Admin Login และ Role-based Access</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">ADCADEMY / Back Office / <span id="crumb">ภาพรวม</span></div><div class="profile">Preview User · DEMO</div></header>
+    <div class="page">
+      <section class="section active" id="overview">
+        <div class="pagehead"><div><div class="eyebrow">ADM-01 · OVERVIEW</div><h1>ภาพรวมการดำเนินงาน</h1><p>ตัวอย่าง Dashboard สำหรับติดตาม Lead, Registration, Payment และ Seat Utilization</p></div><span class="demo-pill">SAMPLE DATA · NOT LIVE</span></div>
+        <div class="grid4">
+          <div class="metric"><small>New Corporate Leads</small><strong class="orange">12</strong><em>ตัวเลขตัวอย่าง · ต้องเชื่อม Database</em></div>
+          <div class="metric"><small>Pending Payment</small><strong class="amber">5</strong><em>รอตรวจสอบหรือรับชำระ</em></div>
+          <div class="metric"><small>Quotation Pending</small><strong>4</strong><em>รอ AE ดำเนินการ</em></div>
+          <div class="metric"><small>Seat Utilization</small><strong class="green">72%</strong><em>ตัวเลขสมมติ</em></div>
+        </div>
+        <div class="two">
+          <div class="panel"><div class="panelhead"><div><h2>งานที่ต้องติดตาม</h2><p>ตัวอย่างรายการค้าง</p></div><button class="btn" data-action="เปิดรายการติดตาม">ดูรายการ</button></div>
+            <div class="list">
+              <div class="rowitem"><div><b>Lead ใหม่รอ Assign</b><small>3 รายการ · Sales Admin</small></div><span class="status amber">New</span></div>
+              <div class="rowitem"><div><b>Quotation รออนุมัติ</b><small>2 รายการ · AE / Management</small></div><span class="status amber">Pending</span></div>
+              <div class="rowitem"><div><b>สลิปรอตรวจสอบ</b><small>5 รายการ · Accounting</small></div><span class="status red">Payment Review</span></div>
+              <div class="rowitem"><div><b>ขาดข้อมูลออกบิล</b><small>2 รายการ · AE Follow-up</small></div><span class="status blue">Need Info</span></div>
+            </div>
+          </div>
+          <div class="panel"><div class="panelhead"><div><h2>Seat Utilization</h2><p>ตัวอย่างการใช้จำนวนที่นั่ง</p></div></div>
+            <div class="rowitem"><div><b>School of Strategist · Cohort Demo</b><small>18 จาก 25 ที่นั่ง</small></div><b>72%</b></div>
+            <div class="progress" style="margin-top:12px"><i style="width:72%"></i></div>
+            <p class="footnote">ระบบจริงต้องนับจากจำนวนที่ซื้อ จำนวน Invite และจำนวนผู้เรียนที่ Confirmed เท่านั้น</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="applications">
+        <div class="pagehead"><div><div class="eyebrow">REG-01</div><h1>Individual Applications</h1><p>รายการสมัครบุคคลทั่วไปและสถานะการชำระ</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>ใบสมัคร</h2><p>ตัวอย่าง Reference ID และสถานะ</p></div><div class="toolbar"><input class="search" placeholder="ค้นหา Reference / ชื่อ / อีเมล" data-filter="applicationsTable"><button class="btn" data-action="Export Applications">Export CSV</button></div></div>
+          <div class="tablewrap"><table id="applicationsTable"><thead><tr><th>Registration ID</th><th>Applicant</th><th>Course / Cohort</th><th>Invoice Type</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+            <tr><td>ADI-DEMO-00021</td><td>Sample Applicant A</td><td>School of Strategist / Pending</td><td>Individual</td><td>รอชำระ</td><td><span class="status amber">Pending Payment</span></td></tr>
+            <tr><td>ADI-DEMO-00022</td><td>Sample Applicant B</td><td>School of Strategist / Pending</td><td>Juristic</td><td>รอตรวจสลิป</td><td><span class="status red">Payment Review</span></td></tr>
+            <tr><td>ADI-DEMO-00023</td><td>Sample Applicant C</td><td>AI Marketing / Pending</td><td>Individual</td><td>ตรวจผ่าน (ตัวอย่าง)</td><td><span class="status green">Confirmed</span></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section" id="leads">
+        <div class="pagehead"><div><div class="eyebrow">ADM-02 · AE / SALES</div><h1>Corporate Leads</h1><p>รับ Lead, Assign AE, บันทึกการติดต่อ และ Next Follow-up</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Lead Pipeline</h2><p>Lead ที่เข้ามาจาก Corporate Quotation Request</p></div><div class="toolbar"><input class="search" placeholder="ค้นหา Lead / Company / Owner" data-filter="leadsTable"><button class="btn" data-action="Assign AE">Assign AE</button></div></div>
+          <div class="tablewrap"><table id="leadsTable"><thead><tr><th>Lead ID</th><th>Company</th><th>Seats</th><th>Owner</th><th>Status</th><th>Last Contact</th><th>Next Follow-up</th></tr></thead><tbody>
+            <tr><td>LEAD-DEMO-001</td><td>Example Company A</td><td>5</td><td>AE Demo 01</td><td><span class="status blue">Contacted</span></td><td>ตัวอย่างวันที่</td><td>ตัวอย่างวันที่</td></tr>
+            <tr><td>LEAD-DEMO-002</td><td>Example Company B</td><td>2</td><td>Unassigned</td><td><span class="status amber">New Lead</span></td><td>—</td><td>รอ Assign</td></tr>
+            <tr><td>LEAD-DEMO-003</td><td>Example Company C</td><td>3</td><td>AE Demo 02</td><td><span class="status amber">Quotation Draft</span></td><td>ตัวอย่างวันที่</td><td>ตัวอย่างวันที่</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="note">ระบบจริงต้องมี Owner, Contact History, Next Follow-up Date และแจ้งเตือน AE ทาง Email เมื่อมี Lead ใหม่หรือถึงกำหนดติดตาม</div>
+      </section>
+
+      <section class="section" id="quotes">
+        <div class="pagehead"><div><div class="eyebrow">ADM-03 · SALES / ACCOUNTING</div><h1>Quotation & Orders</h1><p>ติดตาม Quotation Version, PO, Invoice และยอดที่ต้องรับ</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Quotation Pipeline</h2><p>ราคาทั้งหมดต้องมาจาก Price Rule ที่อนุมัติ</p></div><button class="btn" data-action="สร้าง Quotation Draft">สร้าง Quotation Draft</button></div>
+          <div class="tablewrap"><table><thead><tr><th>Quotation No.</th><th>Company</th><th>Version</th><th>Validity</th><th>PO</th><th>Invoice</th><th>Status</th></tr></thead><tbody>
+            <tr><td>QT-DEMO-001</td><td>Example Company A</td><td>V1</td><td>ยังไม่กำหนด</td><td>รอ PO</td><td>ยังไม่ออก</td><td><span class="status amber">Quotation Sent</span></td></tr>
+            <tr><td>QT-DEMO-002</td><td>Example Company B</td><td>V2</td><td>ยังไม่กำหนด</td><td>รับ PO (ตัวอย่าง)</td><td>รอออก</td><td><span class="status blue">PO Received</span></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="note">การออก Quotation จริงต้องมี Price Version, Effective Date, Line Items, Discount, VAT, WHT, Net Transfer Amount, Approval และ PDF URL ห้าม Hard-code ราคาใน Front-end</div>
+      </section>
+
+      <section class="section" id="payments">
+        <div class="pagehead"><div><div class="eyebrow">ADM-04 · ACCOUNTING</div><h1>Payment Review</h1><p>Accounting ตรวจสอบสลิปและยอดเงินเข้าจริงก่อนเปลี่ยนเป็น Paid</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>รายการรอตรวจ</h2><p>อัปโหลดสลิปแล้วไม่เท่ากับชำระเงินแล้ว</p></div><input class="search" placeholder="ค้นหา Payment / Registration"></div>
+          <div class="tablewrap"><table><thead><tr><th>Payment ID</th><th>Reference</th><th>Amount Due</th><th>Amount Received</th><th>Proof</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr><td>PAY-DEMO-001</td><td>ADI-DEMO-00022</td><td>รอ Price Rule</td><td>รอตรวจ</td><td>Sample slip placeholder</td><td><span class="status red">Payment Review</span></td><td><button class="btn" data-action="ตรวจสลิปตัวอย่าง">ตรวจ</button></td></tr>
+            <tr><td>PAY-DEMO-002</td><td>ORD-DEMO-00008</td><td>รอ Invoice</td><td>รอตรวจ</td><td>Sample slip placeholder</td><td><span class="status amber">Slip Submitted</span></td><td><button class="btn" data-action="ขอข้อมูลเพิ่มตัวอย่าง">ขอข้อมูลเพิ่ม</button></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="note">Action จริง: Verify / Reject / Request More Info ต้องบันทึกผู้ตรวจ เวลา ยอดรับ หมายเหตุ และ Audit Log ก่อนส่งผลทาง Email</div>
+      </section>
+
+      <section class="section" id="courses">
+        <div class="pagehead"><div><div class="eyebrow">ADM-05 · COURSE ADMIN</div><h1>Courses & Cohorts</h1><p>ข้อมูลคอร์ส รอบเรียน วิทยากร สถานที่ ราคา และจำนวนที่นั่ง</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Course Master</h2><p>เผยแพร่เฉพาะข้อมูลที่ Course Owner อนุมัติแล้ว</p></div><button class="btn" data-action="เพิ่ม Course Demo">เพิ่มคอร์ส</button></div>
+          <div class="tablewrap"><table><thead><tr><th>Course</th><th>Format</th><th>Duration</th><th>Cohort</th><th>Date / Venue</th><th>Price Rule</th><th>Status</th></tr></thead><tbody>
+            <tr><td>School of Strategist</td><td>Onsite</td><td>6 วัน</td><td>ยังไม่มีข้อมูลรอบยืนยัน</td><td>กรุงเทพฯ / รอยืนยันสถานที่</td><td>รอ Finance อนุมัติ</td><td><span class="status amber">Draft</span></td></tr>
+            <tr><td>ChatGPT & AI Marketing</td><td>รอยืนยัน</td><td>รอยืนยัน</td><td>รอยืนยัน</td><td>รอยืนยัน</td><td>รอ Finance อนุมัติ</td><td><span class="status amber">Draft</span></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section" id="codes">
+        <div class="pagehead"><div><div class="eyebrow">ADM-06 · BENEFITS</div><h1>Promotion Code Management</h1><p>สร้าง Code และกำหนดประเภท สิทธิ์ วันหมดอายุ และจำนวนการใช้</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Promotion Codes</h2><p>ตัวอย่าง Code ไม่ใช่ Code ที่ใช้ได้จริง</p></div><button class="btn" data-action="สร้าง Promotion Code Demo">สร้าง Code</button></div>
+          <div class="tablewrap"><table><thead><tr><th>Code</th><th>Type</th><th>Course / Cohort</th><th>Validity</th><th>Usage Limit</th><th>Redemptions</th><th>Status</th></tr></thead><tbody>
+            <tr><td>ALUMNI-DEMO</td><td>Alumni</td><td>ตาม Rule</td><td>รอตั้งค่า</td><td>รอตั้งค่า</td><td>0</td><td><span class="status amber">Demo Only</span></td></tr>
+            <tr><td>PARTNER-DEMO</td><td>Partner</td><td>ตามข้อตกลง</td><td>รอตั้งค่า</td><td>รอตั้งค่า</td><td>0</td><td><span class="status amber">Demo Only</span></td></tr>
+            <tr><td>EARLYBIRD-DEMO</td><td>Campaign</td><td>ตาม Campaign</td><td>รอตั้งค่า</td><td>รอตั้งค่า</td><td>0</td><td><span class="status amber">Demo Only</span></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="note">Alumni Code ต้องตรวจร่วมกับอีเมลเดิมหรือประวัติผู้เรียนใน Database; Scholarship ต้องเป็น Manual Review แยกจาก Code</div>
+      </section>
+
+      <section class="section" id="seats">
+        <div class="pagehead"><div><div class="eyebrow">ADM-07 · COURSE ADMIN / HR</div><h1>Corporate Seats & Learners</h1><p>จัดสรรที่นั่งและส่ง Invite Link ให้พนักงานกรอกข้อมูลของตนเอง</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>ตัวอย่าง Corporate Order</h2><p>ข้อมูลสมมติ · Example Company A · 5 seats</p></div><button class="btn" data-action="สร้าง Learner Invite Demo">สร้าง Invite Link</button></div>
+          <div class="grid4">
+            <div class="metric"><small>Purchased</small><strong>5</strong><em>ที่นั่งที่ซื้อ</em></div>
+            <div class="metric"><small>Invited</small><strong>4</strong><em>ส่งอีเมลเชิญแล้ว</em></div>
+            <div class="metric"><small>Registered</small><strong>3</strong><em>กรอกข้อมูลแล้ว</em></div>
+            <div class="metric"><small>Available</small><strong>2</strong><em>ยังไม่ใช้สิทธิ์</em></div>
+          </div>
+          <div class="tablewrap" style="margin-top:13px"><table><thead><tr><th>Seat</th><th>Invite Status</th><th>Learner</th><th>Profile</th><th>Action</th></tr></thead><tbody>
+            <tr><td>Seat 01</td><td><span class="status green">Registered</span></td><td>Sample Learner 01</td><td>Complete</td><td><button class="btn" data-action="ดู Learner Demo">ดูข้อมูล</button></td></tr>
+            <tr><td>Seat 02</td><td><span class="status green">Registered</span></td><td>Sample Learner 02</td><td>Pending Profile</td><td><button class="btn" data-action="ส่ง Email Invite Demo">ส่งซ้ำ</button></td></tr>
+            <tr><td>Seat 03</td><td><span class="status blue">Invited</span></td><td>ยังไม่ลงทะเบียน</td><td>—</td><td><button class="btn" data-action="ส่ง Email Invite Demo">ส่งซ้ำ</button></td></tr>
+            <tr><td>Seat 04</td><td><span class="status blue">Invited</span></td><td>ยังไม่ลงทะเบียน</td><td>—</td><td><button class="btn" data-action="ส่ง Email Invite Demo">ส่งซ้ำ</button></td></tr>
+            <tr><td>Seat 05</td><td><span class="status amber">Available</span></td><td>ยังไม่จัดสรร</td><td>—</td><td><button class="btn" data-action="ส่ง Email Invite Demo">เชิญผู้เรียน</button></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section" id="emails">
+        <div class="pagehead"><div><div class="eyebrow">ADM-08 · COMMUNICATION</div><h1>Email Log</h1><p>ติดตามอีเมลที่ระบบส่งออก Template, Delivery Status และการส่งซ้ำ</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Email History</h2><p>แสดง Status ตามข้อมูลที่ Email Provider รองรับ</p></div><button class="btn" data-action="เปิด Template Library Demo">Email Templates</button></div>
+          <div class="tablewrap"><table><thead><tr><th>Trigger</th><th>Recipient</th><th>Template</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr><td>Corporate Lead Created</td><td>contact@example.test</td><td>Corporate Lead Received</td><td>ตัวอย่างเวลา</td><td><span class="status green">Delivered</span></td><td><button class="btn" data-action="ดู Email Log Demo">ดู Log</button></td></tr>
+            <tr><td>Slip Submitted</td><td>applicant@example.test</td><td>Payment Review</td><td>ตัวอย่างเวลา</td><td><span class="status amber">Queued</span></td><td><button class="btn" data-action="ส่งอีเมลซ้ำ Demo">ส่งซ้ำ</button></td></tr>
+            <tr><td>D-7 Reminder</td><td>learner@example.test</td><td>Class Reminder D-7</td><td>ตัวอย่างเวลา</td><td><span class="status red">Bounced</span></td><td><button class="btn" data-action="ตรวจอีเมล Bounced Demo">ตรวจ</button></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="note">ระบบจริงต้องบันทึก Template Version, Recipient, Trigger, Timestamp, Provider Message ID และผลการส่ง พร้อมตั้ง SPF / DKIM / DMARC และ Bounce Handling</div>
+      </section>
+
+      <section class="section" id="knowledge">
+        <div class="pagehead"><div><div class="eyebrow">CHAT-01 · OPENAI</div><h1>AI Knowledge Base</h1><p>ฐานความรู้ที่ Bot ใช้ตอบ ต้องผ่านการตรวจและอนุมัติจากทีมงาน</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Approved Knowledge</h2><p>FAQ, Course, Cohort, Pricing & Policy</p></div><button class="btn" data-action="เพิ่ม Knowledge Item Demo">เพิ่มข้อมูล</button></div>
+          <div class="list">
+            <div class="rowitem"><div><b>School of Strategist · Course Facts</b><small>Onsite / 6 วัน / ราคา Research 64,500 ก่อน VAT · ต้องยืนยันก่อนใช้งานจริง</small></div><span class="status amber">Review</span></div>
+            <div class="rowitem"><div><b>Payment Policy</b><small>Bank Transfer Only / No Credit Card</small></div><span class="status green">Approved</span></div>
+            <div class="rowitem"><div><b>Corporate Quotation Process</b><small>Lead → AE → Quotation → PO → Invoice → Payment</small></div><span class="status green">Approved</span></div>
+            <div class="rowitem"><div><b>Tax / Refund / Seat Change Policy</b><small>รอ Accounting / Management อนุมัติ</small></div><span class="status amber">Pending Approval</span></div>
+          </div>
+        </div>
+        <div class="note">OpenAI ต้องเรียกผ่าน Backend/Serverless API เท่านั้น และห้ามให้ Bot อนุมัติราคา Code Quotation Payment Refund หรือสิทธิ์ภาษี</div>
+      </section>
+
+      <section class="section" id="audit">
+        <div class="pagehead"><div><div class="eyebrow">SYSTEM ADMIN · AUDIT</div><h1>Audit Log & Permissions</h1><p>ประวัติการเปลี่ยนแปลงข้อมูลสำคัญและสิทธิ์ผู้ใช้งาน</p></div><span class="demo-pill">SAMPLE DATA</span></div>
+        <div class="panel"><div class="panelhead"><div><h2>Audit Events</h2><p>ตัวอย่างรายการเปลี่ยนแปลงที่ต้องบันทึก</p></div></div>
+          <div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>User / Role</th><th>Object</th><th>Action</th><th>Before → After</th></tr></thead><tbody>
+            <tr><td>ตัวอย่างเวลา</td><td>Demo Admin</td><td>PriceRule</td><td>Update</td><td>ราคา A → ราคา B (dummy)</td></tr>
+            <tr><td>ตัวอย่างเวลา</td><td>Demo Accountant</td><td>Payment</td><td>Verify</td><td>Payment Review → Paid (dummy)</td></tr>
+            <tr><td>ตัวอย่างเวลา</td><td>Demo AE</td><td>CorporateLead</td><td>Assign</td><td>Unassigned → AE Demo 01</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="formgrid" style="margin-top:12px">
+          <div class="field"><b>AE / Sales</b><p>เห็นเฉพาะ Lead ที่ได้รับมอบหมายและข้อมูลที่จำเป็นต่อ Quotation</p></div>
+          <div class="field"><b>Accounting</b><p>เห็น Payment Proof, Tax Data, Invoice และเอกสารการชำระ</p></div>
+          <div class="field"><b>Course Admin</b><p>เห็นรายชื่อผู้เรียน ที่นั่ง และ Attendance เท่าที่จำเป็น</p></div>
+          <div class="field"><b>System Admin</b><p>จัดการ User, Role, Master Data และ Audit Log</p></div>
+        </div>
+      </section>
+
+      <div class="footnote">เอกสารอ้างอิง: ADCADEMY System Requirement v1.0 · หน้านี้เป็นภาพตัวอย่างสำหรับ Developer เท่านั้น ยังไม่มี Authentication, Backend, Database หรือการบันทึกข้อมูลจริง การดำเนินการทุกปุ่มเป็น Demo Interaction</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  const nav=document.getElementById("nav");
+  const sections=[...document.querySelectorAll(".section")];
+  const crumb=document.getElementById("crumb");
+  const toast=document.getElementById("toast");
+  function showToast(message){
+    toast.textContent=message;
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"),2600);
+  }
+  nav.querySelectorAll("button[data-target]").forEach(btn=>btn.addEventListener("click",()=>{
+    nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+    sections.forEach(s=>s.classList.toggle("active",s.id===btn.dataset.target));
+    crumb.textContent=btn.textContent.trim();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
+  document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
+    showToast("DEMO ONLY · "+btn.dataset.action+" ยังไม่บันทึกหรือเปลี่ยนข้อมูลจริง");
+  }));
+  document.querySelectorAll("[data-filter]").forEach(input=>input.addEventListener("input",()=>{
+    const table=document.getElementById(input.dataset.filter);
+    if(!table)return;
+    const q=input.value.toLowerCase();
+    table.querySelectorAll("tbody tr").forEach(row=>row.classList.toggle("hidden",!row.textContent.toLowerCase().includes(q)));
+  }));
+})();
+</script>
+</body>
+</html>
