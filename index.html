@@ -190,33 +190,10 @@ select option{background:#17191f;color:#f6f3f7}
 <body>
 <header class="top"><div class="topin">
   <div class="brand"><div class="mark">A</div><div>ADCADEMY<small>BY AD ADDICT</small></div></div>
-  <nav class="nav"><a href="#finder">ค้นหาคอร์ส</a><a href="#courses">หลักสูตร</a><a href="#register">สมัครเรียน</a><a class="contact" href="mailto:academy@adaddict.co">ติดต่อทีมงาน ↗</a></nav>
+  <nav class="nav"><a href="#courses">หลักสูตร</a><a href="#register">สมัครเรียน</a><a class="contact" href="mailto:academy@adaddict.co">ติดต่อทีมงาน ↗</a></nav>
 </div></header>
 <main class="wrap">
   <div class="crumb">หน้าแรก　/　หลักสูตร　/　ค้นหาและสมัครเรียน</div>
-  <div class="prototype"><b>DEMO</b><span>เว็บไซต์ต้นแบบสำหรับทดสอบประสบการณ์สมัคร ขณะนี้ยังไม่เชื่อมฐานข้อมูล ระบบ AI จริง ระบบแจ้ง Lead อัตโนมัติ หรือระบบบัญชี ข้อมูลที่กรอกจะไม่ถูกบันทึกบนเซิร์ฟเวอร์</span></div>
-
-  <section class="hero">
-    <div class="eyebrow">ADCADEMY · LEARN / APPLY / GROW</div>
-    <h1>เริ่มจากสิ่งที่คุณอยากพัฒนา<br>แล้วค้นหาคอร์สที่ใช่</h1>
-    <p>รวมหลักสูตรด้านการตลาด การโฆษณา และธุรกิจ พร้อมช่องทางให้บุคคลทั่วไปสมัครเอง หรือให้องค์กรขอใบเสนอราคาและมีทีมงานดูแล</p>
-    <div class="hero-actions"><a class="btn primary" href="#finder">ค้นหาคอร์สที่เหมาะกับฉัน ↓</a><a class="btn ghost" href="#register">ขอใบเสนอราคาสำหรับองค์กร</a></div>
-    <div class="meta"><span>Onsite Training</span><span>สมัครบุคคลทั่วไป</span><span>Corporate Quotation</span><span>Alumni & Partner Benefits</span></div>
-  </section>
-
-  <section class="section" id="finder">
-    <div class="section-title"><div><h2>ค้นหาคอร์สจากความต้องการ</h2><p>ตอบคำถามสั้น ๆ เพื่อให้ระบบช่วยคัดหลักสูตรเบื้องต้น</p></div><span class="tag">COURSE FINDER</span></div>
-    <div class="card finder">
-      <div class="finder-grid">
-        <div class="field"><label for="goal">คุณอยากพัฒนาเรื่องอะไร?</label><select id="goal"><option value="">เลือกเป้าหมาย</option><option value="strategy">วางกลยุทธ์การตลาด / ธุรกิจ</option><option value="ai">ใช้ AI กับงานการตลาด</option><option value="team">พัฒนาทักษะทีมงาน</option><option value="unknown">ยังไม่แน่ใจ อยากปรึกษาก่อน</option></select></div>
-        <div class="field"><label for="audience">สมัครในนามใคร?</label><select id="audience"><option value="">เลือกประเภทผู้สมัคร</option><option value="self">บุคคลทั่วไป / จ่ายเอง</option><option value="corporate">บริษัท / องค์กรส่งเรียน</option><option value="alumni">ศิษย์เก่า / Partner</option></select></div>
-        <div class="field"><label for="seatsNeed">จำนวนผู้เรียนโดยประมาณ</label><select id="seatsNeed"><option value="1">1 คน</option><option value="2">2 คน</option><option value="3-4">3–4 คน</option><option value="5+">5 คนขึ้นไป</option><option value="unknown">ยังไม่ทราบ</option></select></div>
-      </div>
-      <div class="actions"><button class="btn primary" id="findCourse" type="button">ดูคำแนะนำหลักสูตร</button></div>
-      <div class="finder-result" id="finderResult" aria-live="polite"></div>
-    </div>
-  </section>
-
   <section class="section two">
     <div>
       <div class="section-title"><div><h2 id="courses">หลักสูตรที่เปิดแนะนำ</h2><p>ตัวอย่างหลักสูตรจากรายการที่ใช้ทำ Benchmark</p></div></div>
@@ -531,19 +508,6 @@ select option{background:#17191f;color:#f6f3f7}
   $("detailApplySelf").addEventListener("click",()=>{activateTab("self");document.getElementById("register").scrollIntoView({behavior:"smooth"});});
   $("detailApplyCorp").addEventListener("click",()=>{activateTab("corp");document.getElementById("register").scrollIntoView({behavior:"smooth"});});
   $("detailAsk").addEventListener("click",()=>{window.location.href="mailto:academy@adaddict.co?subject="+encodeURIComponent("สอบถามหลักสูตร "+$("detailTitle").textContent);});
-  $("findCourse").addEventListener("click",()=>{
-    const goal=$("goal").value,aud=$("audience").value,seats=$("seatsNeed").value;
-    if(!goal||!aud){$("finderResult").classList.add("show");$("finderResult").innerHTML="<b>ขอข้อมูลเพิ่มอีกนิด</b>เลือกเป้าหมายการเรียนและประเภทผู้สมัครก่อน เพื่อให้คำแนะนำตรงขึ้น";return;}
-    let recommendation=goal==="ai"?"ChatGPT & AI Marketing":"School of Strategist";
-    if(goal==="unknown")recommendation="ทีมงานช่วยแนะนำหลักสูตร";
-    setCourse(recommendation);
-    const guidance=aud==="corporate"?"แนะนำให้เลือกเส้นทางบริษัทเพื่อขอใบเสนอราคา ทีม AE จะช่วยตรวจจำนวนที่นั่งและเอกสาร":aud==="alumni"?"แนะนำให้เลือกสมัครเอง แล้วกรอก Alumni / Partner Code ในฟอร์มเดียวกัน":"เลือกสมัครเองและชำระเงินด้วยการโอนตามรายละเอียดที่ทีมงานยืนยัน";
-    $("finderResult").classList.add("show");
-    $("finderResult").innerHTML="<b>คำแนะนำเบื้องต้น: "+escapeHtml(recommendation)+"</b>"+escapeHtml(guidance)+"<br><span class='help'>จำนวนผู้เรียนที่แจ้ง: "+escapeHtml(seats)+" · คำแนะนำนี้เป็นการคัดกรองจากตัวเลือก ไม่ใช่ AI ที่เชื่อมข้อมูลหลักสูตรจริง</span>";
-    if(aud==="corporate")activateTab("corp");else activateTab("self");
-    document.getElementById("register").scrollIntoView({behavior:"smooth"});
-    if(aud==="alumni")setTimeout(()=>$("memberCode").focus(),350);
-  });
   const answers={
     course:"จากข้อมูลที่มี School of Strategist เหมาะกับผู้ที่สนใจกลยุทธ์การตลาด ส่วน ChatGPT & AI Marketing เหมาะกับผู้ที่ต้องการเรียนรู้การประยุกต์ใช้ AI กับงานการตลาด หากยังไม่แน่ใจ ส่งความต้องการให้ทีมงานช่วยแนะนำได้",
     corporate:"หากบริษัทเป็นผู้ชำระเงิน ให้เลือก “บริษัท / องค์กร” กรอกข้อมูลบริษัท จำนวนผู้เรียน และข้อมูล PO เพื่อส่งคำขอใบเสนอราคาให้ทีม AE ติดต่อกลับ",
