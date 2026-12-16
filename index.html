@@ -188,7 +188,7 @@
             <div class="path-step"><span class="num">03 · TRANSFER</span><b>โอนเงิน</b><small>โอนเข้าบัญชีตามยอดที่แจ้ง</small></div>
             <div class="path-step"><span class="num">04 · SLIP</span><b>แนบสลิป</b><small>ส่งหลักฐานให้ Accounting ตรวจสอบ</small></div>
             <div class="path-step"><span class="num">05 · VERIFY</span><b>ตรวจและยืนยัน</b><small>ตรวจยอดและข้อมูลเอกสาร</small></div>
-            <div class="path-step"><span class="num">06 · LEARN</span><b>เตรียมเข้าเรียน</b><small>LINE รุ่น · Profile · D-7 / D-1 · ใบประกาศ</small></div>
+            <div class="path-step"><span class="num">06 · LEARN</span><b>เตรียมเข้าเรียน</b><small>อีเมลรายละเอียดเรียน · แบบสอบถามโปรไฟล์ · แจ้งเตือน D-7 / D-1 · ใบประกาศ</small></div>
           </div>
           <div class="form-head" style="border-top:0;padding-top:0;margin-top:0"><h3>ข้อมูลผู้สมัคร</h3><p>กรอกข้อมูลที่จำเป็นสำหรับการติดต่อและยืนยันการสมัคร</p></div>
           <div class="fields">
@@ -433,10 +433,10 @@
     if(!$("selfConsent").checked){alert("กรุณาอ่านและยินยอมให้ใช้ข้อมูลเพื่อดำเนินการสมัครก่อน");return;}
     const isCompany=$("invoiceType").value==="company";
     const file=$("slipFile").files[0]?$("slipFile").files[0].name:"ยังไม่มีไฟล์สลิป";
-    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfName")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nหัก ณ ที่จ่าย 3%: "+($("selfWht").checked?"ต้องการ":"ไม่ระบุ")+"\nไฟล์สลิปที่เลือก: "+file+"\n\nขั้นตอนต่อไป: ผู้สมัครต้องแนบสลิปในอีเมลด้วยตนเอง → Accounting ตรวจสอบเงินเข้า → Admin ยืนยันที่นั่ง → ส่งรายละเอียดเรียน / LINE รุ่น / แบบสอบถามโปรไฟล์ → แจ้งเตือน D-7 และ D-1 → หลังเรียนส่งใบประกาศและข้อมูลสิทธิ์ Alumni\n\nหมายเหตุ: หากยังไม่ได้โอนเงิน กรุณารอรายละเอียดบัญชีและยอดชำระที่ทีมงานยืนยันก่อน";
+    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfName")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nหัก ณ ที่จ่าย 3%: "+($("selfWht").checked?"ต้องการ":"ไม่ระบุ")+"\nไฟล์สลิปที่เลือก: "+file+"\n\nขั้นตอนต่อไป: ผู้สมัครต้องแนบสลิปในอีเมลด้วยตนเอง → Accounting ตรวจสอบเงินเข้า → Admin ยืนยันที่นั่ง → ส่งรายละเอียดเรียนทางอีเมล / แบบสอบถามโปรไฟล์ทางอีเมล → แจ้งเตือน D-7 และ D-1 → หลังเรียนส่งใบประกาศและข้อมูลสิทธิ์ Alumni\n\nหมายเหตุ: หากยังไม่ได้โอนเงิน กรุณารอรายละเอียดบัญชีและยอดชำระที่ทีมงานยืนยันก่อน";
     const isSOS=value("selfCourse")==="School of Strategist";
     const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfName"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("selfCourse"))+"<br><b>ประเภทใบกำกับ:</b> "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"<br><b>สลิป:</b> "+escapeHtml(file)+"<br><br><span class='red'>Demo: อีเมลจะเปิดเป็นฉบับร่าง และไฟล์สลิปต้องแนบเอง ไม่ได้อัปโหลดอัตโนมัติ</span>";
-    openModal("เตรียมคำขอสมัครแล้ว","ขั้นตอนถัดไป: ส่งอีเมลพร้อมแนบสลิป → Accounting ตรวจยอดและข้อมูลภาษี → Admin ยืนยันที่นั่ง",detail+"<br><br><b>หลังยืนยัน:</b> ส่ง LINE รุ่นและแบบสอบถามโปรไฟล์ · แจ้งเตือน D-7 / D-1 · หลังเรียนรับใบประกาศและสิทธิ์ Alumni สำหรับรุ่นถัดไป<br><br><span class='red'>โปรดแนบไฟล์สลิปในอีเมลด้วยตนเอง ระบบ Demo ไม่แนบไฟล์ให้อัตโนมัติ</span>",body);
+    openModal("เตรียมคำขอสมัครแล้ว","ขั้นตอนถัดไป: ส่งอีเมลพร้อมแนบสลิป → Accounting ตรวจยอดและข้อมูลภาษี → Admin ยืนยันที่นั่ง",detail+"<br><br><b>หลังยืนยัน:</b> ส่งอีเมลรายละเอียดเรียนและแบบสอบถามโปรไฟล์ · แจ้งเตือนทางอีเมล D-7 / D-1 · หลังเรียนรับใบประกาศและสิทธิ์ Alumni สำหรับรุ่นถัดไป<br><br><span class='red'>โปรดแนบไฟล์สลิปในอีเมลด้วยตนเอง ระบบ Demo ไม่แนบไฟล์ให้อัตโนมัติ</span>",body);
   });
   $("sendCorp").addEventListener("click",()=>{
     if(!required(["corpName","corpContact","corpEmail","corpPhone"]))return;
