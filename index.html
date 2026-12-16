@@ -344,14 +344,24 @@ select option{background:#17191f;color:#f6f3f7}
             </div>
             <label class="check"><input type="checkbox" id="selfWht"> ต้องการหักภาษี ณ ที่จ่าย 3% (เจ้าหน้าที่ตรวจสอบเงื่อนไขอีกครั้ง)</label>
           </div>
-          <div class="form-head"><h3>การชำระเงิน</h3><p>ชำระด้วยการโอนเงินเท่านั้น ไม่มีบัตรเครดิต</p></div>
-          <div class="bankbox"><b>ชำระด้วยการโอนเงินผ่านบัญชีธนาคารเท่านั้น</b><p>เมื่อเปิดใช้งานจริง จะแสดงชื่อบัญชี ธนาคาร เลขที่บัญชี และยอดสุทธิที่ต้องโอนตามใบสมัคร ห้ามโอนจากข้อมูลตัวอย่างใน Demo นี้</p></div>
-          <div class="form-head"><h3>แนบหลักฐานการโอน</h3><p>โอนเงินแล้วแนบสลิปเพื่อให้ Accounting ตรวจสอบก่อนยืนยันที่นั่ง</p></div>
-          <div class="field"><label for="slipFile">ไฟล์สลิป (JPG / PNG / PDF)</label><input type="file" id="slipFile" accept=".jpg,.jpeg,.png,.pdf"><span class="file-name" id="slipName">ยังไม่ได้เลือกไฟล์ · Demo ยังไม่อัปโหลดไฟล์</span></div>
+          <div class="form-head"><h3>ขั้นตอนที่ 1 · ส่งคำขอสมัคร</h3><p>หลังส่งคำขอ ระบบจริงจะสร้าง Registration ID และส่งอีเมลแจ้งรายละเอียดบัญชีและยอดชำระที่ผ่านการอนุมัติ</p></div>
+          <div class="bankbox"><b>ชำระด้วยการโอนเงินผ่านบัญชีธนาคารเท่านั้น</b><p>ไม่มีบัตรเครดิต ในระบบจริงจะแสดงชื่อบัญชี ธนาคาร เลขที่บัญชี และยอดสุทธิหลังสร้าง Registration ID แล้ว Demo นี้ยังไม่มีข้อมูลบัญชี จึงไม่ควรโอนเงินจากหน้านี้</p></div>
           <label class="check"><input type="checkbox" id="selfConsent"> ข้าพเจ้าได้อ่านประกาศความเป็นส่วนตัวและยินยอมให้ใช้ข้อมูลเพื่อดำเนินการสมัครและติดต่อเกี่ยวกับหลักสูตรนี้ <span class="red">*</span></label>
-          <div class="note">หลังระบบจริงได้รับข้อมูลและสลิปแล้ว Accounting จะตรวจสอบเงินเข้าและเอกสาร จากนั้น Admin จึงยืนยันที่นั่ง การเลือกไฟล์ใน Demo นี้ยังไม่ได้ส่งไฟล์ไปยังเซิร์ฟเวอร์</div>
-          <div class="actions"><button class="btn primary" id="sendSelf" type="button">เตรียมอีเมลแจ้งสมัครและส่งสลิป →</button></div>
-          <p class="help">Demo: ปุ่มจะเปิดอีเมลฉบับร่าง ผู้สมัครต้องกดส่งเองและแนบไฟล์สลิปในอีเมลด้วยตนเอง ยังไม่มีฐานข้อมูลหรือการตรวจเงินอัตโนมัติ</p>
+          <div class="note">ขั้นตอนจริง: ส่งใบสมัคร → ได้ Registration ID และอีเมลแจ้งยอด → โอนเงิน → กลับมาแจ้งโอนและแนบสลิป → Accounting ตรวจสอบเงินเข้าจริง → Admin ยืนยันที่นั่ง</div>
+          <div class="actions"><button class="btn primary" id="sendSelf" type="button">ส่งคำขอสมัคร (เตรียมอีเมล) →</button></div>
+          <p class="help">Demo: ปุ่มนี้เปิดอีเมลฉบับร่างสำหรับใบสมัครเท่านั้น ยังไม่มี Database หรือ Registration ID จริง</p>
+
+          <div class="form-head"><h3>ขั้นตอนที่ 2 · แจ้งโอนและส่งหลักฐาน</h3><p>ใช้หลังจากได้รับ Registration Reference และรายละเอียดบัญชีจากทีมงานแล้วเท่านั้น</p></div>
+          <div class="fields">
+            <div class="field"><label for="paymentRef">Registration Reference <span class="red">*</span></label><input id="paymentRef" placeholder="เลขอ้างอิงจากอีเมลยืนยันสมัคร"></div>
+            <div class="field"><label for="transferDate">วันที่และเวลาโอน <span class="red">*</span></label><input id="transferDate" type="datetime-local"></div>
+            <div class="field"><label for="transferAmount">จำนวนเงินที่โอน (บาท) <span class="red">*</span></label><input id="transferAmount" type="number" min="1" step="0.01" placeholder="ยอดตามอีเมลแจ้งชำระ"></div>
+            <div class="field"><label for="bankRef">หมายเหตุ / เลขอ้างอิงธนาคาร</label><input id="bankRef" placeholder="ถ้ามี"></div>
+            <div class="field full"><label for="slipFile">ไฟล์หลักฐานการโอน (JPG / PNG / PDF) <span class="red">*</span></label><input type="file" id="slipFile" accept=".jpg,.jpeg,.png,.pdf"><span class="file-name" id="slipName">ยังไม่ได้เลือกไฟล์ · Demo ยังไม่อัปโหลดไฟล์</span></div>
+          </div>
+          <div class="note">สถานะหลังแจ้งโอนในระบบจริงควรเป็น “Slip Submitted / Payment Review” ไม่ใช่ Paid จนกว่า Accounting จะตรวจสอบเงินเข้าบัญชีจริง</div>
+          <div class="actions"><button class="btn" id="sendSlip" type="button">เตรียมอีเมลแจ้งโอนและส่งสลิป →</button></div>
+          <p class="help">Demo: อีเมลจะบันทึกชื่อไฟล์ไว้ในข้อความเท่านั้น ผู้สมัครต้องแนบไฟล์สลิปในอีเมลด้วยตนเอง ไม่มีการอัปโหลดหรือบันทึกไฟล์บนเว็บไซต์</p>
         </div>
 
         <div id="corpFlow" class="hidden">
@@ -454,6 +464,7 @@ select option{background:#17191f;color:#f6f3f7}
   const $=id=>document.getElementById(id);
   const recipient="academy@adaddict.co";
   let mailDraft="";
+  let pendingMailSubject="ADCADEMY — Course Registration";
   let selectedCourse="School of Strategist";
   let activeTab="self";
   const fmt=n=>"฿"+Math.round(n).toLocaleString("th-TH");
@@ -568,15 +579,23 @@ select option{background:#17191f;color:#f6f3f7}
   });
   $("sendSelf").addEventListener("click",()=>{
     if(!required(["selfFirst","selfLast","selfEmail","selfPhone"]))return;
-    if(!$("selfConsent").checked){alert("กรุณาอ่านและยินยอมให้ใช้ข้อมูลเพื่อดำเนินการสมัครก่อน");return;}
+    if(!$("selfConsent").checked){alert("กรุณาอ่านประกาศความเป็นส่วนตัวและยินยอมให้ใช้ข้อมูลก่อนส่งคำขอ");return;}
     const isCompany=$("invoiceType").value==="company";
-    const file=$("slipFile").files[0]?$("slipFile").files[0].name:"ยังไม่มีไฟล์สลิป";
-    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nรอบเรียนที่สนใจ: "+value("selfCohort")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nอีเมลรับเอกสาร: "+(value("taxEmail")||"-")+"\nหัก ณ ที่จ่าย: "+($("selfWht").checked?"ขอให้เจ้าหน้าที่ตรวจสอบ":"ไม่ระบุ")+"\nไฟล์สลิปที่เลือก: "+file+"\n\nระบบจริง: ส่งใบสมัครและสร้าง Registration ID → แสดงบัญชีและยอดจาก Price Rule ที่อนุมัติ → ผู้สมัครโอนและอัปโหลดสลิป → Accounting ตรวจเงินจริง → Admin ยืนยัน → ส่งรายละเอียดเรียน แบบสอบถามและ Reminder D-7 / D-1 ทาง Email\n\nDemo: หากแนบไฟล์ไว้ กรุณาแนบไฟล์สลิปด้วยตนเองในอีเมลฉบับร่าง ไม่มีการอัปโหลดหรือบันทึกข้อมูลอัตโนมัติ";
-    const isSOS=value("selfCourse")==="School of Strategist";
-    const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("selfCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("selfCohort"))+"<br><b>ประเภทใบกำกับ:</b> "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"<br><b>สลิป:</b> "+escapeHtml(file)+"<br><br><span class='red'>Demo: ยังไม่มี Registration ID จริง และไฟล์สลิปต้องแนบเองในอีเมล</span>";
-    openModal("เตรียมคำขอสมัครแล้ว","ขั้นตอนถัดไป: ส่งอีเมลพร้อมแนบสลิป → Accounting ตรวจยอดและข้อมูลภาษี → Admin ยืนยันที่นั่ง",detail+"<br><br><b>หลังยืนยัน:</b> ส่งอีเมลรายละเอียดเรียนและแบบสอบถามโปรไฟล์ · แจ้งเตือนทางอีเมล D-7 / D-1 · หลังเรียนรับใบประกาศและสิทธิ์ Alumni สำหรับรุ่นถัดไป<br><br><span class='red'>โปรดแนบไฟล์สลิปในอีเมลด้วยตนเอง ระบบ Demo ไม่แนบไฟล์ให้อัตโนมัติ</span>",body);
+    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nรอบเรียนที่สนใจ: "+value("selfCohort")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nอีเมลรับเอกสาร: "+(value("taxEmail")||"-")+"\nหัก ณ ที่จ่าย: "+($("selfWht").checked?"ขอให้เจ้าหน้าที่ตรวจสอบ":"ไม่ระบุ")+"\n\nDemo: นี่เป็นคำขอสมัครเท่านั้น ยังไม่มี Registration ID จริง ทีมงานต้องตรวจข้อมูลและส่งรายละเอียดบัญชี/ยอดชำระกลับทางอีเมล";
+    const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("selfCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("selfCohort"))+"<br><b>ประเภทใบกำกับ:</b> "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"<br><br><span class='red'>Demo: ยังไม่มี Registration ID หรือการบันทึกข้อมูล ระบบจริงจะส่งเลขอ้างอิงและยอดชำระทางอีเมลหลังรับคำขอ</span>";
+    pendingMailSubject="ADCADEMY — Individual Registration Request";
+    openModal("เตรียมคำขอสมัครแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่ง ทีมงานจะใช้ข้อมูลเพื่อติดต่อกลับและแจ้งรายละเอียดการชำระเงิน",detail,body);
   });
-  $("sendCorp").addEventListener("click",()=>{
+  $("sendSlip").addEventListener("click",()=>{
+    if(!required(["paymentRef","transferDate","transferAmount"]))return;
+    if(!$("slipFile").files[0]){alert("กรุณาเลือกไฟล์หลักฐานการโอน");$("slipFile").focus();return;}
+    const file=$("slipFile").files[0];
+    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nกรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
+    const detail="<b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
+    pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
+    openModal("เตรียมแจ้งโอนแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง และกดส่งให้ทีมงาน จากนั้น Accounting ต้องตรวจยอดเงินจริง",detail,body);
+  });
+    $("sendCorp").addEventListener("click",()=>{
     if(!required(["corpName","corpContact","corpEmail","corpPhone"]))return;
     if(!$("corpConsent").checked){alert("กรุณายินยอมให้ใช้ข้อมูลเพื่อจัดทำใบเสนอราคาและติดต่อกลับ");return;}
     const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nหลักสูตร: "+value("corpCourse")+"\nรอบเรียน: "+value("corpCohort")+"\nจำนวนที่นั่ง: "+value("corpSeats")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
@@ -584,7 +603,7 @@ select option{background:#17191f;color:#f6f3f7}
     const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("corpCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("corpCohort"))+"<br><b>จำนวน:</b> "+escapeHtml(value("corpSeats"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
     openModal("เตรียมคำขอ Lead แล้ว","Demo: ตรวจอีเมลฉบับร่างและกดส่งเอง ทีมงานต้องรับ Lead และ Assign AE ด้วยคนจนกว่าจะเชื่อม Backend จริง",detail+"<br><br><b>Workflow ระบบจริง:</b> Lead → Assign AE → Contact / Next Follow-up → Quotation Version → PO → Invoice → Bank Transfer → Accounting Verify → Seat Allocation → Learner Invite ทาง Email<br><br><span class='red'>SLA 1 วันทำการและ Seat Hold 10 วันเป็นข้อเสนอรออนุมัติ ไม่ใช่นโยบายยืนยัน</span>",body);
   });
-  $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,activeTab==="corp"?"ADCADEMY — Corporate Quotation Request":"ADCADEMY — Individual Course Registration");});
+  $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,activeTab==="corp"?"ADCADEMY — Corporate Quotation Request":pendingMailSubject);});
   $("copyDetails").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mailDraft);$("copyDetails").textContent="คัดลอกแล้ว";}catch(e){$("copyDetails").textContent="คัดลอกไม่สำเร็จ";}});
   $("closeModal").addEventListener("click",()=>$("modal").classList.add("hidden"));
   $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.add("hidden");});
