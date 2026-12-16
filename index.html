@@ -185,6 +185,43 @@ select option{background:#17191f;color:#f6f3f7}
   .nav{color:#dedbe1}
 }
 
+
+/* Floating chatbot button */
+.chat-launcher{
+  position:fixed;right:24px;bottom:24px;z-index:20;
+  display:flex;align-items:center;gap:9px;
+  padding:12px 17px;border:1px solid #ffb39a;border-radius:999px;
+  background:linear-gradient(135deg,#ffad91,#ff8c6d);color:#241716;
+  font-family:"Anuphan",sans-serif;font-size:12px;font-weight:800;
+  box-shadow:0 12px 34px rgba(0,0,0,.4);transition:transform .18s,box-shadow .18s
+}
+.chat-launcher:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.48)}
+.chat-launcher-icon{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#241716;color:#ffad91}
+.chat-widget{
+  position:fixed;right:24px;bottom:84px;width:min(360px,calc(100vw - 28px));z-index:21;
+  background:#17191f;border:1px solid #41404a;border-radius:18px;overflow:hidden;
+  box-shadow:0 22px 65px rgba(0,0,0,.58);color:#f5f0f4
+}
+.chat-widget-head{display:flex;align-items:center;gap:10px;padding:14px;background:#22232b;border-bottom:1px solid #383943}
+.chat-widget-avatar{width:34px;height:34px;border-radius:11px;background:#ff9878;color:#271a19;display:grid;place-items:center;font-weight:900;font-family:"Mali",sans-serif}
+.chat-widget-title{display:flex;flex-direction:column;gap:1px;flex:1}
+.chat-widget-title b{font-size:12px;font-family:"Mali","Anuphan",sans-serif}
+.chat-widget-title small{font-size:9px;color:#aaa8b5}
+.chat-close{border:0;background:transparent;color:#d7d2dc;font-size:23px;line-height:1;padding:2px 6px}
+.chat-widget-body{padding:14px;max-height:370px;overflow:auto}
+.chat-message{font-size:11px;line-height:1.6;padding:10px 12px;border-radius:13px;max-width:95%;margin-bottom:10px}
+.chat-message.bot{background:#262832;border:1px solid #3a3b46;color:#f0edf3;border-top-left-radius:5px}
+.chat-message.user{background:#50332d;color:#fff0e9;margin-left:auto;border-top-right-radius:5px}
+.chat-options{display:flex;flex-wrap:wrap;gap:7px}
+.chat-options button{border:1px solid #47434d;border-radius:18px;padding:7px 10px;background:#20222a;color:#f3eaf0;font-size:10px}
+.chat-options button:hover{border-color:#ff9878;color:#ffb39a}
+.chat-reply{margin-top:12px;margin-bottom:0}
+.chat-widget-foot{border-top:1px solid #383943;padding:12px 14px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}
+.chat-widget-foot span{font-size:10px;color:#b5b1bd}
+.chat-widget-foot a{font-size:10px;color:#ffab91;font-weight:800;text-decoration:none}
+.chat-widget-foot small{flex-basis:100%;font-size:9px;color:#858592}
+@media(max-width:560px){.chat-launcher{right:14px;bottom:14px}.chat-widget{right:14px;bottom:76px}}
+
 </style>
 </head>
 <body>
@@ -193,40 +230,15 @@ select option{background:#17191f;color:#f6f3f7}
   <nav class="nav"><a href="#courses">หลักสูตร</a><a href="#register">สมัครเรียน</a><a class="contact" href="mailto:academy@adaddict.co">ติดต่อทีมงาน ↗</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="crumb">หน้าแรก　/　หลักสูตร　/　ค้นหาและสมัครเรียน</div>
-  <section class="section two">
-    <div>
-      <div class="section-title"><div><h2 id="courses">หลักสูตรที่เปิดแนะนำ</h2><p>ตัวอย่างหลักสูตรจากรายการที่ใช้ทำ Benchmark</p></div></div>
-      <div class="course-list">
-        <article class="card course"><div class="course-icon">◎</div><div><h3>School of Strategist</h3><p>หลักสูตรด้านกลยุทธ์การตลาด · Onsite · 6 วัน · 64,500 บาทก่อน VAT</p></div><div class="course-actions"><button class="smallbtn" type="button" data-detail="School of Strategist">ดูรายละเอียด</button><button class="smallbtn course-action" type="button" data-course="School of Strategist">สมัครคอร์ส</button></div></article>
-        <article class="card course"><div class="course-icon">✦</div><div><h3>ChatGPT & AI Marketing</h3><p>หลักสูตรด้าน AI และการประยุกต์ใช้ในงานการตลาด · รายละเอียดรอบและราคาสอบถามทีมงาน</p></div><div class="course-actions"><button class="smallbtn" type="button" data-detail="ChatGPT & AI Marketing">ดูรายละเอียด</button><button class="smallbtn course-action" type="button" data-course="ChatGPT & AI Marketing">สอบถามคอร์ส</button></div></article>
-      </div>
-    </div>
-    <aside class="card assistant">
-      <div class="assistant-head"><div class="botmark">✧</div><div><h3>ADCADEMY Smart Assistant</h3><p>ตัวอย่างผู้ช่วยตอบคำถามและส่งต่อเจ้าหน้าที่</p></div></div>
-      <div class="chat-preview">
-        <div class="bubble">สวัสดี! กำลังมองหาคอร์ส หรืออยากทราบวิธีสมัครแบบไหนอยู่?</div>
-        <div class="quick">
-          <button data-question="course">ช่วยเลือกคอร์ส</button>
-          <button data-question="corporate">สมัครในนามบริษัท</button>
-          <button data-question="alumni">สิทธิ์ Alumni</button>
-          <button data-question="payment">การโอนเงิน</button>
-        </div>
-        <div class="chat-answer" id="chatAnswer">เลือกหัวข้อเพื่อดูคำตอบตัวอย่าง หรือส่งต่อให้ทีมงาน</div>
-      </div>
-      <div class="note orange">หมายเหตุ: ตอนนี้เป็นบทสนทนาจำลองแบบกำหนดคำตอบ ยังไม่ได้เชื่อม AI API หรือฐานความรู้จริง เมื่อนำขึ้นระบบจริงจึงค่อยเชื่อม AI และกำหนด Human Handoff</div>
-      <a class="smallbtn" style="display:inline-block;text-decoration:none;margin-top:11px" href="mailto:academy@adaddict.co?subject=สอบถามหลักสูตร%20ADCADEMY">คุยกับทีมงาน ↗</a>
-    </aside>
-  </section>
-
-  <section class="section hidden" id="courseDetail">
-    <div class="section-title"><div><h2>รายละเอียดหลักสูตร</h2><p>ข้อมูลประกอบการตัดสินใจก่อนสมัครเรียน</p></div><span class="tag">COURSE DETAIL</span></div>
+  <div class="crumb">หน้าแรก　/　School of Strategist　/　ลงทะเบียนเรียน</div>
+  <section class="section" id="courseDetail">
+    <div class="section-title"><div><h2>ลงทะเบียนเรียนคอร์สนี้</h2><p>รายละเอียดหลักสูตรและข้อมูลสำคัญก่อนสมัครเรียน</p></div><span class="tag">COURSE DETAILS</span></div>
     <div class="card detail-shell">
-      <div class="detail-head"><span class="detail-status" id="detailStatus">COURSE OVERVIEW</span><button class="detail-back" id="detailBack" type="button">← กลับไปหน้ารวมหลักสูตร</button></div>
+      <div class="detail-head"><span class="detail-status" id="detailStatus">ADCADEMY · PUBLIC TRAINING</span><button class="detail-back" id="detailBack" type="button">↓ ไปยังแบบฟอร์มสมัคร</button></div>
       <div class="detail-hero">
-        <div class="eyebrow" id="detailEyebrow">ADCADEMY · PUBLIC TRAINING</div>
+        <div class="eyebrow" id="detailEyebrow">ADCADEMY · MARKETING STRATEGY</div>
         <h2 id="detailTitle">School of Strategist</h2>
-        <p id="detailDescription">รายละเอียดหลักสูตร</p>
+        <p id="detailDescription">หลักสูตรด้านกลยุทธ์การตลาด สำหรับผู้ที่ต้องการพัฒนามุมมองและความเข้าใจเชิงกลยุทธ์ในการทำงานด้านการตลาด</p>
         <div class="detail-facts">
           <div class="detail-fact"><small>รูปแบบการเรียน</small><b id="detailFormat">Onsite</b></div>
           <div class="detail-fact"><small>ระยะเวลา</small><b id="detailDuration">6 วัน</b></div>
@@ -238,20 +250,20 @@ select option{background:#17191f;color:#f6f3f7}
         <div class="detail-content">
           <div class="detail-card">
             <h3>เกี่ยวกับหลักสูตร</h3>
-            <p id="detailAbout"></p>
+            <p id="detailAbout">จากข้อมูล Research ของ ADCADEMY ระบุ School of Strategist เป็นหลักสูตร Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน และมีราคาอ้างอิง 64,500 บาทก่อน VAT รายละเอียดเชิงลึกและผลลัพธ์การเรียนรู้ควรให้ทีมหลักสูตรยืนยันก่อนเผยแพร่เป็นข้อมูลทางการ</p>
           </div>
           <div class="detail-card">
             <h3>หัวข้อและเนื้อหาการเรียน</h3>
-            <p id="detailOutlineIntro"></p>
-            <div class="detail-modules" id="detailModules"></div>
+            <p id="detailOutlineIntro">Research ที่มีอยู่ยังไม่ได้ระบุรายชื่อ Module หรือกำหนดการรายวัน จึงแสดงโครงสร้างหัวข้อเป็นช่องสำหรับทีมหลักสูตรเติมข้อมูลก่อนเปิดรับสมัครจริง</p>
+            <div class="detail-modules" id="detailModules"><div class="detail-module"><b>Module 01</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div><div class="detail-module"><b>Module 02</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div><div class="detail-module"><b>Module 03</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div><div class="detail-module"><b>Module 04</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div></div>
           </div>
           <div class="detail-card">
             <h3>เหมาะสำหรับใคร</h3>
-            <p id="detailAudience"></p>
+            <p id="detailAudience">Mockup นี้ออกแบบสำหรับผู้ทำงานด้านการตลาด การวางแผนแบรนด์ และผู้ที่เกี่ยวข้องกับการกำหนดกลยุทธ์องค์กร โดยกลุ่มเป้าหมายอย่างเป็นทางการควรได้รับการยืนยันจากทีมหลักสูตร</p>
           </div>
           <div class="detail-card">
             <h3>วันเรียนและสถานที่</h3>
-            <p id="detailSchedule"></p>
+            <p id="detailSchedule">รูปแบบ Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน ตามข้อมูล Research ส่วนวันเริ่มเรียน เวลาเรียน สถานที่จัดงานแบบเจาะจง และรอบถัดไปยังต้องใส่ข้อมูลจากทีมจัดอบรม</p>
           </div>
           <div class="detail-card">
             <h3>การสมัครและชำระเงิน</h3>
@@ -266,14 +278,14 @@ select option{background:#17191f;color:#f6f3f7}
         <aside class="detail-aside">
           <h3>ค่าเรียนหลักสูตรนี้</h3>
           <div class="amount" id="detailAmount">฿64,500</div>
-          <div class="muted" id="detailPriceNote">ราคาก่อน VAT 7%</div>
+          <div class="muted" id="detailPriceNote">ราคาก่อน VAT 7% · ราคาอ้างอิงจาก Research</div>
           <div class="formula" id="detailTaxExample">ตัวอย่างต่อ 1 ที่นั่ง: ค่าเรียน 64,500 + VAT 4,515 − หัก ณ ที่จ่าย 1,935 = ยอดโอน 67,080 บาท ทั้งนี้ต้องยืนยันเงื่อนไขภาษีกับ Accounting</div>
           <div class="detail-actions">
             <button class="btn primary" id="detailApplySelf" type="button">สมัครเรียนด้วยตนเอง</button>
             <button class="btn ghost" style="background:var(--navy);color:white" id="detailApplyCorp" type="button">ขอใบเสนอราคาสำหรับองค์กร</button>
             <button class="smallbtn" id="detailAsk" type="button">สอบถามทีมงาน</button>
           </div>
-          <p class="sidehint" id="detailNote">รายละเอียดที่ยังไม่ประกาศจะระบุว่ารอยืนยัน ไม่ใช้ข้อมูลสมมติเป็นข้อมูลจริง</p>
+          <p class="sidehint" id="detailNote">ราคาและรูปแบบเรียนอ้างอิงจาก Research ส่วน Module วิทยากร ตารางเรียน และสถานที่แบบเจาะจงยังรอยืนยัน</p>
         </aside>
       </div>
     </div>
@@ -387,6 +399,32 @@ select option{background:#17191f;color:#f6f3f7}
   <footer class="footer"><span>© ADCADEMY BY AD ADDICT · REGISTRATION DEMO</span><span>ก่อนเปิดรับสมัครจริง ต้องเชื่อมฐานข้อมูล ระบบแจ้ง Lead และนโยบายความเป็นส่วนตัวฉบับอนุมัติ</span></footer>
 </main>
 
+<button class="chat-launcher" id="chatLauncher" type="button" aria-label="เปิดแชท ADCADEMY">
+  <span class="chat-launcher-icon">✦</span><span>แชทกับเรา</span>
+</button>
+<section class="chat-widget hidden" id="chatWidget" aria-label="แชทกับ ADCADEMY">
+  <div class="chat-widget-head">
+    <div class="chat-widget-avatar">A</div>
+    <div class="chat-widget-title"><b>ADCADEMY Assistant</b><small>ผู้ช่วยข้อมูลคอร์สและการสมัคร · Demo</small></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="ปิดแชท">×</button>
+  </div>
+  <div class="chat-widget-body" id="chatBody">
+    <div class="chat-message bot">สวัสดี! สนใจข้อมูลคอร์สหรือขั้นตอนสมัครเรื่องไหน เลือกหัวข้อด้านล่างได้เลย</div>
+    <div class="chat-options">
+      <button type="button" data-chat="course">รายละเอียดคอร์ส</button>
+      <button type="button" data-chat="individual">สมัครบุคคลทั่วไป</button>
+      <button type="button" data-chat="corporate">ขอใบเสนอราคาองค์กร</button>
+      <button type="button" data-chat="alumni">สิทธิ์ Alumni / Promotion</button>
+      <button type="button" data-chat="payment">การโอนเงินและแนบสลิป</button>
+    </div>
+    <div class="chat-message bot chat-reply hidden" id="chatReply"></div>
+  </div>
+  <div class="chat-widget-foot">
+    <span>ต้องการให้เจ้าหน้าที่ดูแลต่อ?</span>
+    <a href="mailto:academy@adaddict.co?subject=สอบถามคอร์ส%20ADCADEMY">ส่งอีเมลหาเรา ↗</a>
+    <small>แชทนี้เป็น FAQ แบบตัวอย่าง ยังไม่ได้เชื่อม AI จริง</small>
+  </div>
+</section>
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modalbox">
     <div style="font-size:24px;color:var(--green)">✓</div>
@@ -479,7 +517,7 @@ select option{background:#17191f;color:#f6f3f7}
       note:"หน้า Mockup นี้ไม่ระบุราคา วันเรียน หรือวิทยากรขึ้นเอง เนื่องจากยังไม่มีข้อมูลยืนยัน"
     }
   };
-  function openCourseDetail(name){
+  function openCourseDetail(name, shouldScroll=true){
     const info=courseInfo[name];
     if(!info)return;
     setCourse(name);
@@ -500,21 +538,12 @@ select option{background:#17191f;color:#f6f3f7}
     $("detailTaxExample").textContent=info.tax;
     $("detailNote").textContent=info.note;
     $("courseDetail").classList.remove("hidden");
-    $("courseDetail").scrollIntoView({behavior:"smooth",block:"start"});
+    if(shouldScroll) $("courseDetail").scrollIntoView({behavior:"smooth",block:"start"});
   }
-  document.querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>openCourseDetail(b.dataset.detail)));
-  document.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{setCourse(b.dataset.course);document.getElementById("register").scrollIntoView({behavior:"smooth"});}));
-  $("detailBack").addEventListener("click",()=>{ $("courseDetail").classList.add("hidden"); document.getElementById("courses").scrollIntoView({behavior:"smooth"}); });
+  $("detailBack").addEventListener("click",()=>{document.getElementById("register").scrollIntoView({behavior:"smooth"});});
   $("detailApplySelf").addEventListener("click",()=>{activateTab("self");document.getElementById("register").scrollIntoView({behavior:"smooth"});});
   $("detailApplyCorp").addEventListener("click",()=>{activateTab("corp");document.getElementById("register").scrollIntoView({behavior:"smooth"});});
   $("detailAsk").addEventListener("click",()=>{window.location.href="mailto:academy@adaddict.co?subject="+encodeURIComponent("สอบถามหลักสูตร "+$("detailTitle").textContent);});
-  const answers={
-    course:"จากข้อมูลที่มี School of Strategist เหมาะกับผู้ที่สนใจกลยุทธ์การตลาด ส่วน ChatGPT & AI Marketing เหมาะกับผู้ที่ต้องการเรียนรู้การประยุกต์ใช้ AI กับงานการตลาด หากยังไม่แน่ใจ ส่งความต้องการให้ทีมงานช่วยแนะนำได้",
-    corporate:"หากบริษัทเป็นผู้ชำระเงิน ให้เลือก “บริษัท / องค์กร” กรอกข้อมูลบริษัท จำนวนผู้เรียน และข้อมูล PO เพื่อส่งคำขอใบเสนอราคาให้ทีม AE ติดต่อกลับ",
-    alumni:"เลือกสมัครเอง แล้วกรอก Alumni / Partner Code พร้อมอีเมลเดิมที่เคยใช้เรียน ระบบจริงจะตรวจสอบประวัติและเงื่อนไขสิทธิ์จากฐานข้อมูลก่อนคำนวณส่วนลด",
-    payment:"เว็บไซต์นี้ออกแบบให้ชำระเงินด้วยการโอนเงินเท่านั้น หลังได้รับรายละเอียดบัญชี ให้โอนตามยอดในเอกสารและแนบสลิปเพื่อให้ Accounting ตรวจสอบ",
-  };
-  document.querySelectorAll("[data-question]").forEach(b=>b.addEventListener("click",()=>{$("chatAnswer").textContent=answers[b.dataset.question];}));
   $("invoiceType").addEventListener("change",()=>$("taxFields").classList.toggle("hidden",$("invoiceType").value!=="company"));
   $("slipFile").addEventListener("change",()=>{$("slipName").textContent=$("slipFile").files[0]?"เลือกไฟล์แล้ว: "+$("slipFile").files[0].name+" · ยังไม่ได้อัปโหลด":"ยังไม่ได้เลือกไฟล์ · Demo ยังไม่อัปโหลดไฟล์";});
   $("checkCode").addEventListener("click",()=>{
@@ -543,6 +572,20 @@ select option{background:#17191f;color:#f6f3f7}
   $("copyDetails").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mailDraft);$("copyDetails").textContent="คัดลอกแล้ว";}catch(e){$("copyDetails").textContent="คัดลอกไม่สำเร็จ";}});
   $("closeModal").addEventListener("click",()=>$("modal").classList.add("hidden"));
   $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.add("hidden");});
+  const chatAnswers={
+    course:"School of Strategist เป็นหลักสูตรด้านกลยุทธ์การตลาด รูปแบบ Onsite ระยะเวลา 6 วัน ราคาอ้างอิง 64,500 บาทก่อน VAT รายละเอียด Module และรอบเรียนกำลังรอทีมหลักสูตรยืนยัน",
+    individual:"เลือกสมัครเอง กรอกข้อมูลผู้เรียน เลือกประเภทใบกำกับภาษี ใส่ Alumni / Promotion Code (ถ้ามี) โอนเงินเข้าบัญชีที่ทีมงานยืนยัน แล้วส่งสลิปให้ Accounting ตรวจสอบ ก่อน Admin ยืนยันที่นั่ง",
+    corporate:"เลือกบริษัท / องค์กร กรอกข้อมูลบริษัท ผู้ประสานงาน จำนวนที่นั่ง และข้อมูลออกบิล จากนั้นส่งคำขอให้ AE ติดต่อกลับและจัดทำ Quotation",
+    alumni:"กรอก Alumni / Partner Code พร้อมอีเมลเดิมที่เคยใช้เรียน เจ้าหน้าที่หรือระบบฐานข้อมูลจะตรวจสอบสิทธิ์ก่อนยืนยันส่วนลด",
+    payment:"การชำระเงินใช้การโอนเงินผ่านบัญชีธนาคารเท่านั้น ไม่มีบัตรเครดิต หลังโอนให้แนบสลิปเพื่อให้ Accounting ตรวจสอบ"
+  };
+  $("chatLauncher").addEventListener("click",()=>{$("chatWidget").classList.toggle("hidden");});
+  $("chatClose").addEventListener("click",()=>$("chatWidget").classList.add("hidden"));
+  document.querySelectorAll("[data-chat]").forEach(b=>b.addEventListener("click",()=>{
+    $("chatReply").classList.remove("hidden");
+    $("chatReply").textContent=chatAnswers[b.dataset.chat]||"กรุณาส่งอีเมลเพื่อให้ทีมงานช่วยดูแล";
+  }));
+  openCourseDetail("School of Strategist",false);
 })();
 </script>
 </body>
