@@ -395,12 +395,12 @@ select option{background:#17191f;color:#f6f3f7}
       <aside class="card side">
         <h3 class="summary-title">สรุปค่าเรียนเบื้องต้น</h3>
         <div class="course-mini"><small>SELECTED COURSE</small><b id="summaryCourse">School of Strategist</b><p>ราคาอ้างอิงตัวอย่าง ไม่ใช่ใบเสนอราคา</p></div>
-        <div class="price-row"><span>ราคาก่อน VAT</span><strong id="sub">฿64,500</strong></div>
-        <div class="price-row"><span>VAT 7%</span><strong id="vat">฿4,515</strong></div>
-        <div class="price-row"><span>หัก ณ ที่จ่าย 3%</span><strong id="wht">− ฿1,935</strong></div>
-        <div class="price-row total"><span>ยอดโอนตัวอย่าง</span><strong id="total">฿67,080</strong></div>
-        <div class="formula">ตัวอย่างการคำนวณต่อ 1 ที่นั่ง: 64,500 + VAT 7% (4,515) − หัก ณ ที่จ่าย 3% ของราคาก่อน VAT (1,935) = <b>67,080 บาท</b></div>
-        <div class="sidehint">ตัวเลขเป็นตัวอย่างจาก School of Strategist ในงานวิจัย ราคาคอร์สอื่น จำนวนหลายที่นั่ง ส่วนลด และเงื่อนไขภาษีต้องยืนยันกับทีมงานก่อนออกเอกสาร</div>
+        <div class="price-row"><span>ราคาอ้างอิงก่อน VAT</span><strong id="sub">฿64,500*</strong></div>
+        <div class="price-row"><span>VAT</span><strong id="vat">รอยืนยัน</strong></div>
+        <div class="price-row"><span>WHT</span><strong id="wht">รอยืนยัน</strong></div>
+        <div class="price-row total"><span>ยอดโอนสุทธิ</span><strong id="total">รอยืนยัน</strong></div>
+        <div class="formula">ระบบจริงจะคำนวณจาก Price Rule ที่อนุมัติ โดยแสดง Base Price, Discount, VAT, WHT และ Net Transfer Amount พร้อมบันทึก Version ของราคา</div>
+        <div class="sidehint">* 64,500 บาทเป็นราคาอ้างอิงจาก Research ไม่ใช่ราคาปัจจุบันที่ยืนยันแล้ว ห้ามใช้ยอดตัวอย่าง 67,080 บาทเป็นสูตรตายตัว ต้องให้ Accounting ตรวจตามกรณี</div>
         <div class="note orange">ไม่มีบัตรเครดิต ใช้การโอนเงินและตรวจสอบหลักฐานโดย Accounting เท่านั้น</div>
       </aside>
     </div>
@@ -588,12 +588,18 @@ select option{background:#17191f;color:#f6f3f7}
   $("copyDetails").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mailDraft);$("copyDetails").textContent="คัดลอกแล้ว";}catch(e){$("copyDetails").textContent="คัดลอกไม่สำเร็จ";}});
   $("closeModal").addEventListener("click",()=>$("modal").classList.add("hidden"));
   $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.add("hidden");});
+  let chatTopic="ยังไม่ได้เลือกหัวข้อ";
   const chatAnswers={
-    course:"School of Strategist เป็นหลักสูตรด้านกลยุทธ์การตลาด รูปแบบ Onsite ระยะเวลา 6 วัน ราคาอ้างอิง 64,500 บาทก่อน VAT รายละเอียด Module และรอบเรียนกำลังรอทีมหลักสูตรยืนยัน",
-    individual:"เลือกสมัครเอง กรอกข้อมูลผู้เรียน เลือกประเภทใบกำกับภาษี ใส่ Alumni / Promotion Code (ถ้ามี) โอนเงินเข้าบัญชีที่ทีมงานยืนยัน แล้วส่งสลิปให้ Accounting ตรวจสอบ ก่อน Admin ยืนยันที่นั่ง",
-    corporate:"เลือกบริษัท / องค์กร กรอกข้อมูลบริษัท ผู้ประสานงาน จำนวนที่นั่ง และข้อมูลออกบิล จากนั้นส่งคำขอให้ AE ติดต่อกลับและจัดทำ Quotation",
-    alumni:"กรอก Alumni / Partner Code พร้อมอีเมลเดิมที่เคยใช้เรียน เจ้าหน้าที่หรือระบบฐานข้อมูลจะตรวจสอบสิทธิ์ก่อนยืนยันส่วนลด",
-    payment:"การชำระเงินใช้การโอนเงินผ่านบัญชีธนาคารเท่านั้น ไม่มีบัตรเครดิต หลังโอนให้แนบสลิปเพื่อให้ Accounting ตรวจสอบ"
+    course:"School of Strategist เป็นหลักสูตรด้านกลยุทธ์การตลาด รูปแบบ Onsite ระยะเวลา 6 วัน ราคาอ้างอิงจาก Research 64,500 บาทก่อน VAT แต่ยังต้องยืนยันราคาขาย รอบเรียน Module และวิทยากรกับทีมหลักสูตรก่อน หากไม่มีข้อมูลยืนยัน Bot จะไม่เดา",
+    schedule:"ข้อมูลวัน เวลา สถานที่แบบเจาะจง และรอบถัดไปยังไม่มีการยืนยันในข้อมูลที่เผยแพร่ กรุณาส่งอีเมลให้ทีมงานตรวจสอบ",
+    individual:"เลือกคอร์สและรอบที่เปิดรับ กรอกข้อมูลผู้สมัครและข้อมูลใบกำกับภาษี (ถ้ามี) ใส่ Code (ถ้ามี) จากนั้นโอนเงินและส่งสลิป Accounting ต้องตรวจเงินจริงก่อน Admin ยืนยันที่นั่ง",
+    corporate:"เลือกบริษัท / องค์กร กรอกชื่อบริษัท ผู้ประสานงาน คอร์ส/รอบ จำนวนที่นั่ง ข้อมูลออกบิล สถานะ PO และ WHT จากนั้นส่ง Lead ให้ AE ติดต่อกลับและจัดทำ Quotation",
+    pricing:"ราคาและส่วนลดต้องตอบจาก Price Rule ที่ Management/Finance อนุมัติเท่านั้น ขณะนี้ยังไม่มี Group Tier ที่อนุมัติ และ VAT/WHT ต้องให้ Accounting ยืนยัน",
+    alumni:"Alumni Code ต้องตรวจร่วมกับอีเมลเดิมหรือประวัติผู้เรียนในฐานข้อมูล การกรอก Code อย่างเดียวไม่ยืนยันสิทธิ์ หากยังไม่พบประวัติให้ส่งอีเมลตรวจสอบ",
+    payment:"รับชำระด้วยการโอนเงินเท่านั้น ไม่มีบัตรเครดิต หลังโอนต้องแนบสลิป แต่สถานะจะเป็น Payment Review จนกว่า Accounting จะตรวจเงินเข้าจริง",
+    tax:"VAT, WHT, e-Tax และ 50 ทวิ ต้องตอบตามนโยบายที่ Accounting อนุมัติเท่านั้น หากเป็นกรณีเฉพาะให้ส่งอีเมลหาเจ้าหน้าที่บัญชี",
+    seat:"นโยบายเปลี่ยนชื่อ เลื่อนรุ่น ยกเลิก และคืนเงินยังต้องรอการอนุมัติ จึงยังไม่สามารถยืนยันเงื่อนไขได้",
+    scholarship:"ทุนการศึกษาใช้กระบวนการสมัครและคัดเลือกโดยเจ้าหน้าที่ แยกจาก Promotion Code และไม่ได้รับการอนุมัติอัตโนมัติ"
   };
   $("chatLauncher").addEventListener("click",()=>{$("chatWidget").classList.toggle("hidden");});
   $("chatClose").addEventListener("click",()=>$("chatWidget").classList.add("hidden"));
