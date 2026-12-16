@@ -8,6 +8,44 @@
 <style>
 :root{--navy:#17243d;--navy2:#263b5a;--orange:#ef6a35;--orange-soft:#fff1e9;--paper:#f7f5f0;--ink:#202a3a;--muted:#758195;--line:#e5e2dc;--green:#1e8068;--blue:#eaf1f8;--shadow:0 18px 48px rgba(24,36,59,.08);--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.top{background:var(--navy);color:white}.topin{max-width:1180px;padding:15px 24px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.mark{width:36px;height:36px;border:2px solid var(--orange);border-radius:11px;color:var(--orange);display:grid;place-items:center}.brand small{display:block;color:#bdc8d7;font-size:9px;letter-spacing:.19em}.nav{display:flex;gap:22px;align-items:center;font-size:12px;color:#d4dce6}.nav a{text-decoration:none}.nav .contact{border:1px solid #52617a;border-radius:30px;padding:8px 13px}.wrap{max-width:1180px;margin:auto;padding:23px 24px 65px}.crumb{font-size:11px;color:#8993a1;margin:3px 0 18px}.prototype{display:flex;gap:10px;align-items:flex-start;border:1px solid #f1d2bf;background:#fff8f2;color:#805236;border-radius:12px;padding:10px 13px;font-size:11px;margin-bottom:18px}.hero{background:var(--navy);color:white;border-radius:24px;padding:36px 38px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;right:-70px;top:-170px;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 42px #ffffff08,0 0 0 90px #ffffff06}.eyebrow{font-size:10px;letter-spacing:.19em;color:#ff9a6d;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-.035em;margin:12px 0;max-width:700px}.hero p{font-size:13px;color:#c9d2df;max-width:670px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:11px;padding:12px 16px;font-size:12px;font-weight:800}.primary{background:var(--orange);color:white;box-shadow:0 7px 18px #ef6a3533}.ghost{border:1px solid #68768b;color:white;background:#ffffff0b}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.meta span{font-size:10px;color:#e3e8ef;border:1px solid #485872;border-radius:30px;padding:6px 11px}.section{margin-top:23px}.section-title{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:13px}.section-title h2{font-size:21px;margin:0 0 4px}.section-title p{font-size:11px;color:var(--muted);margin:0}.tag{background:#f2f3f4;color:#687488;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}.card{background:white;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 7px 24px #1c27390a}.finder{padding:22px}.finder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:750;color:#536073}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dfe3e8;border-radius:10px;background:white;color:var(--ink);outline:none;font-size:12px;min-height:42px}textarea{min-height:75px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#8ba5c0;box-shadow:0 0 0 3px #6e91b21c}.help{font-size:9px;color:#8a94a2}.finder-result{display:none;margin-top:14px;border-radius:12px;background:#f0f5f9;padding:14px;font-size:12px}.finder-result.show{display:block}.finder-result b{display:block;margin-bottom:4px}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}.assistant{padding:20px}.assistant-head{display:flex;gap:12px;align-items:center}.botmark{width:38px;height:38px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-size:19px}.assistant-head h3{margin:0;font-size:15px}.assistant-head p{margin:2px 0 0;color:var(--muted);font-size:10px}.chat-preview{margin-top:15px;background:#f8f9fa;border:1px solid #edf0f2;border-radius:13px;padding:13px}.bubble{font-size:11px;padding:10px 12px;border-radius:13px;background:white;border:1px solid #e8ebee;margin-bottom:9px;max-width:92%}.bubble.user{margin-left:auto;background:#eaf1f8}.quick{display:flex;gap:7px;flex-wrap:wrap}.quick button{border:1px solid #dce2e7;background:#fff;border-radius:18px;padding:7px 10px;font-size:10px;color:#526176}.chat-answer{font-size:11px;line-height:1.6;color:#536174;margin-top:10px}.course-list{display:grid;gap:10px}.course{padding:16px;display:flex;gap:14px;align-items:center}.course-icon{width:42px;height:42px;border-radius:13px;background:var(--orange-soft);display:grid;place-items:center;font-size:20px;flex:none}.course h3{font-size:13px;margin:0 0 3px}.course p{font-size:10px;color:var(--muted);margin:0}.course .course-action{margin-left:auto}.smallbtn{background:white;border:1px solid #dfe3e8;border-radius:9px;padding:8px 10px;font-size:10px;font-weight:800;white-space:nowrap}.register-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(275px,.75fr);gap:18px;align-items:start}.main{padding:23px}.side{padding:20px;position:sticky;top:16px}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 20px}.choice{border:1px solid var(--line);background:white;border-radius:13px;text-align:left;padding:14px;min-height:109px;position:relative}.choice.active{border:2px solid var(--orange);background:#fffaf7;padding:13px}.choice .symbol{font-size:20px;display:block;margin-bottom:6px}.choice b{display:block;font-size:12px}.choice small{display:block;font-size:9px;color:var(--muted);line-height:1.45;margin-top:3px}.form-head{border-top:1px solid #efede8;padding-top:18px;margin-top:17px}.form-head h3{font-size:14px;margin:0 0 4px}.form-head p{font-size:10px;color:var(--muted);margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.check{display:flex;gap:8px;align-items:flex-start;font-size:10px;color:#5f6b7d;margin-top:11px}.check input{width:15px;height:15px;min-height:15px;flex:none;margin:1px 0 0;accent-color:var(--orange)}.taxbox,.bankbox,.note{background:#f5f7f9;border:1px solid #e9edf0;border-radius:12px;padding:13px;margin-top:11px}.hidden{display:none!important}.bankbox b{font-size:12px}.bankbox p{font-size:10px;color:#687589;margin:5px 0 0}.note{font-size:10px;color:#6c788a;line-height:1.55}.note.orange{background:#fff7f1;border-color:#f3dece;color:#805236}.actions{display:flex;gap:9px;margin-top:18px}.actions .btn{flex:1}.summary-title{font-size:14px;margin:0 0 12px}.course-mini{background:#f5f4f0;border-radius:12px;padding:13px;margin-bottom:14px}.course-mini small{font-size:9px;color:#8c95a2;letter-spacing:.1em}.course-mini b{display:block;font-size:13px;margin:3px 0}.course-mini p{font-size:10px;color:#7b8594;margin:0}.price-row{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#687488;margin:9px 0}.price-row strong{color:var(--ink)}.price-row.total{border-top:1px solid var(--line);padding-top:12px;font-size:12px;font-weight:800}.price-row.total strong{font-size:19px;color:var(--orange)}.formula{background:#f0f5f9;border-radius:10px;padding:11px;font-size:9px;color:#627187;line-height:1.6;margin-top:12px}.formula b{color:var(--navy)}.sidehint{font-size:9px;color:#8b94a1;margin-top:12px;line-height:1.55}.workflow{padding:20px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{background:#f7f8f9;border:1px solid #edf0f2;border-radius:11px;padding:12px}.step em{font-style:normal;font-size:9px;color:var(--orange);font-weight:900}.step b{display:block;font-size:10px;margin:5px 0}.step span{font-size:9px;color:#778294}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.info{padding:14px}.info b{font-size:11px;display:block;margin-bottom:4px}.info span{font-size:9px;color:var(--muted)}.footer{border-top:1px solid #e4e1db;margin-top:25px;padding:18px 0;display:flex;justify-content:space-between;gap:12px;color:#8b94a0;font-size:9px}.modal{position:fixed;inset:0;background:#101b2c99;display:grid;place-items:center;padding:18px;z-index:9}.modalbox{background:#fff;border-radius:18px;width:min(520px,100%);padding:24px;box-shadow:0 25px 70px #0003}.modalbox h2{font-size:19px;margin:10px 0 5px}.modalbox p{font-size:11px;color:#697587}.modalbox .actions{flex-wrap:wrap}.file-name{font-size:10px;color:#687589}.red{color:#cf5d39}.green{color:var(--green)}
+
+/* Course detail mockup */
+.detail-shell{padding:24px}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.detail-back{border:1px solid #dfe3e8;background:#fff;border-radius:10px;padding:8px 12px;font-size:10px;font-weight:800;color:#566276}
+.detail-hero{background:var(--navy);color:#fff;padding:27px 29px;border-radius:17px}
+.detail-hero .eyebrow{color:#ff9b70}
+.detail-hero h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:9px 0}
+.detail-hero p{max-width:760px;color:#d0d8e3;font-size:12px;margin:0}
+.detail-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.detail-fact{background:#ffffff10;border:1px solid #ffffff24;border-radius:11px;padding:10px}
+.detail-fact small{display:block;color:#bac5d3;font-size:9px}
+.detail-fact b{display:block;font-size:12px;margin-top:3px}
+.detail-columns{display:grid;grid-template-columns:1.35fr .8fr;gap:14px;margin-top:15px;align-items:start}
+.detail-content{display:grid;gap:12px}
+.detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
+.detail-card h3{font-size:13px;margin:0 0 8px}
+.detail-card p{font-size:10px;color:#6e7a8d;margin:0;line-height:1.7}
+.detail-card ul{margin:6px 0 0;padding-left:18px;color:#687589;font-size:10px}
+.detail-card li{margin:5px 0}
+.detail-aside{background:#f5f4f0;border-radius:14px;padding:17px;position:sticky;top:16px}
+.detail-aside h3{font-size:13px;margin:0 0 8px}
+.detail-aside .amount{font-size:25px;font-weight:900;color:var(--orange);margin:4px 0}
+.detail-aside .muted{font-size:9px;color:#7d8795}
+.detail-actions{display:grid;gap:8px;margin-top:14px}
+.detail-actions .btn{width:100%}
+.detail-status{display:inline-flex;align-items:center;gap:5px;background:#fff1e9;color:#aa532f;padding:5px 9px;border-radius:30px;font-size:9px;font-weight:800}
+.detail-modules{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.detail-module{background:#f7f8f9;border:1px solid #edf0f2;border-radius:10px;padding:11px}
+.detail-module b{display:block;font-size:10px;margin-bottom:4px}
+.detail-module span{font-size:9px;color:#788497}
+.course-actions{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.course-actions button{white-space:nowrap}
+.course .course-action{margin-left:0}
+.course-actions .course-action{background:var(--orange);color:white;border-color:var(--orange)}
+@media(max-width:850px){.detail-columns{grid-template-columns:1fr}.detail-aside{position:static;order:-1}.detail-facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.detail-shell{padding:14px}.detail-hero{padding:20px}.detail-facts{grid-template-columns:repeat(2,1fr)}.detail-modules{grid-template-columns:1fr}.course-actions{width:100%;margin-left:0}.course-actions button{flex:1}}
+
 @media(max-width:900px){.two,.register-layout{grid-template-columns:1fr}.side{position:static;order:-1}.nav{gap:11px}.steps{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.topin{padding:12px 15px}.nav a:not(.contact){display:none}.wrap{padding:17px 13px 45px}.hero{padding:26px 21px}.finder-grid,.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.choice-grid{grid-template-columns:1fr}.choice{min-height:0}.info-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.section-title{align-items:flex-start;flex-direction:column}.course{align-items:flex-start}.course-action{margin-left:auto}.footer{flex-direction:column}}
 </style>
@@ -46,8 +84,8 @@
     <div>
       <div class="section-title"><div><h2 id="courses">หลักสูตรที่เปิดแนะนำ</h2><p>ตัวอย่างหลักสูตรจากรายการที่ใช้ทำ Benchmark</p></div></div>
       <div class="course-list">
-        <article class="card course"><div class="course-icon">◎</div><div><h3>School of Strategist</h3><p>หลักสูตรด้านกลยุทธ์การตลาด · Onsite · ราคาตัวอย่าง 64,500 บาทก่อน VAT</p></div><button class="smallbtn course-action" data-course="School of Strategist">เลือกคอร์ส</button></article>
-        <article class="card course"><div class="course-icon">✦</div><div><h3>ChatGPT & AI Marketing</h3><p>หลักสูตรด้าน AI และการประยุกต์ใช้ในงานการตลาด · สอบถามรอบเรียนและราคา</p></div><button class="smallbtn course-action" data-course="ChatGPT & AI Marketing">เลือกคอร์ส</button></article>
+        <article class="card course"><div class="course-icon">◎</div><div><h3>School of Strategist</h3><p>หลักสูตรด้านกลยุทธ์การตลาด · Onsite · 6 วัน · 64,500 บาทก่อน VAT</p></div><div class="course-actions"><button class="smallbtn" type="button" data-detail="School of Strategist">ดูรายละเอียด</button><button class="smallbtn course-action" type="button" data-course="School of Strategist">สมัครคอร์ส</button></div></article>
+        <article class="card course"><div class="course-icon">✦</div><div><h3>ChatGPT & AI Marketing</h3><p>หลักสูตรด้าน AI และการประยุกต์ใช้ในงานการตลาด · รายละเอียดรอบและราคาสอบถามทีมงาน</p></div><div class="course-actions"><button class="smallbtn" type="button" data-detail="ChatGPT & AI Marketing">ดูรายละเอียด</button><button class="smallbtn course-action" type="button" data-course="ChatGPT & AI Marketing">สอบถามคอร์ส</button></div></article>
       </div>
     </div>
     <aside class="card assistant">
@@ -65,6 +103,66 @@
       <div class="note orange">หมายเหตุ: ตอนนี้เป็นบทสนทนาจำลองแบบกำหนดคำตอบ ยังไม่ได้เชื่อม AI API หรือฐานความรู้จริง เมื่อนำขึ้นระบบจริงจึงค่อยเชื่อม AI และกำหนด Human Handoff</div>
       <a class="smallbtn" style="display:inline-block;text-decoration:none;margin-top:11px" href="mailto:academy@adaddict.co?subject=สอบถามหลักสูตร%20ADCADEMY">คุยกับทีมงาน ↗</a>
     </aside>
+  </section>
+
+  <section class="section hidden" id="courseDetail">
+    <div class="section-title"><div><h2>รายละเอียดหลักสูตร</h2><p>ข้อมูลประกอบการตัดสินใจก่อนสมัครเรียน</p></div><span class="tag">COURSE DETAIL</span></div>
+    <div class="card detail-shell">
+      <div class="detail-head"><span class="detail-status" id="detailStatus">COURSE OVERVIEW</span><button class="detail-back" id="detailBack" type="button">← กลับไปหน้ารวมหลักสูตร</button></div>
+      <div class="detail-hero">
+        <div class="eyebrow" id="detailEyebrow">ADCADEMY · PUBLIC TRAINING</div>
+        <h2 id="detailTitle">School of Strategist</h2>
+        <p id="detailDescription">รายละเอียดหลักสูตร</p>
+        <div class="detail-facts">
+          <div class="detail-fact"><small>รูปแบบการเรียน</small><b id="detailFormat">Onsite</b></div>
+          <div class="detail-fact"><small>ระยะเวลา</small><b id="detailDuration">6 วัน</b></div>
+          <div class="detail-fact"><small>สถานที่</small><b id="detailVenue">กรุงเทพฯ</b></div>
+          <div class="detail-fact"><small>ค่าเรียน</small><b id="detailPrice">64,500 บาท</b></div>
+        </div>
+      </div>
+      <div class="detail-columns">
+        <div class="detail-content">
+          <div class="detail-card">
+            <h3>เกี่ยวกับหลักสูตร</h3>
+            <p id="detailAbout"></p>
+          </div>
+          <div class="detail-card">
+            <h3>หัวข้อและเนื้อหาการเรียน</h3>
+            <p id="detailOutlineIntro"></p>
+            <div class="detail-modules" id="detailModules"></div>
+          </div>
+          <div class="detail-card">
+            <h3>เหมาะสำหรับใคร</h3>
+            <p id="detailAudience"></p>
+          </div>
+          <div class="detail-card">
+            <h3>วันเรียนและสถานที่</h3>
+            <p id="detailSchedule"></p>
+          </div>
+          <div class="detail-card">
+            <h3>การสมัครและชำระเงิน</h3>
+            <ul>
+              <li>บุคคลทั่วไป: กรอกข้อมูลสมัครและชำระด้วยการโอนเงินเท่านั้น</li>
+              <li>บริษัท / องค์กร: ส่งข้อมูลเพื่อขอใบเสนอราคา และให้ AE ติดต่อกลับ</li>
+              <li>Alumni / Partner: แจ้ง Code และส่งตรวจสอบสิทธิ์ก่อนยืนยันส่วนลด</li>
+              <li>ยืนยันที่นั่งหลังเจ้าหน้าที่ตรวจสอบข้อมูลและหลักฐานการชำระเงิน</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="detail-aside">
+          <h3>ค่าเรียนหลักสูตรนี้</h3>
+          <div class="amount" id="detailAmount">฿64,500</div>
+          <div class="muted" id="detailPriceNote">ราคาก่อน VAT 7%</div>
+          <div class="formula" id="detailTaxExample">ตัวอย่างต่อ 1 ที่นั่ง: ค่าเรียน 64,500 + VAT 4,515 − หัก ณ ที่จ่าย 1,935 = ยอดโอน 67,080 บาท ทั้งนี้ต้องยืนยันเงื่อนไขภาษีกับ Accounting</div>
+          <div class="detail-actions">
+            <button class="btn primary" id="detailApplySelf" type="button">สมัครเรียนด้วยตนเอง</button>
+            <button class="btn ghost" style="background:var(--navy);color:white" id="detailApplyCorp" type="button">ขอใบเสนอราคาสำหรับองค์กร</button>
+            <button class="smallbtn" id="detailAsk" type="button">สอบถามทีมงาน</button>
+          </div>
+          <p class="sidehint" id="detailNote">รายละเอียดที่ยังไม่ประกาศจะระบุว่ารอยืนยัน ไม่ใช้ข้อมูลสมมติเป็นข้อมูลจริง</p>
+        </aside>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="register">
@@ -217,7 +315,81 @@
     $("total").textContent=isSOS?fmt(67080):"รอยืนยัน";
     $("selfCourse").value=course;$("corpCourse").value=course;
   }
+  const courseInfo = {
+    "School of Strategist": {
+      eyebrow:"ADCADEMY · MARKETING STRATEGY",
+      description:"หลักสูตรด้านการวางกลยุทธ์การตลาด สำหรับผู้เรียนที่ต้องการพัฒนาความเข้าใจและมุมมองเชิงกลยุทธ์ในการทำงานด้านการตลาด",
+      format:"Onsite",
+      duration:"6 วัน",
+      venue:"กรุงเทพฯ",
+      price:"64,500 บาท",
+      amount:"฿64,500",
+      priceNote:"ราคาก่อน VAT 7% · ข้อมูลราคาอ้างอิง Research",
+      about:"จากข้อมูล Research ของ ADCADEMY ระบุ School of Strategist เป็นหลักสูตร Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน และมีราคาอ้างอิง 64,500 บาทก่อน VAT รายละเอียดเชิงลึกและผลลัพธ์การเรียนรู้ควรให้ทีมหลักสูตรยืนยันก่อนเผยแพร่เป็นข้อมูลทางการ",
+      outlineIntro:"Research ที่มีอยู่ยังไม่ได้ระบุรายชื่อ Module หรือกำหนดการรายวัน จึงแสดงโครงสร้างหัวข้อเป็นช่องสำหรับทีมหลักสูตรเติมข้อมูลก่อนเปิดรับสมัครจริง",
+      modules:[
+        ["Module 01","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"],
+        ["Module 02","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"],
+        ["Module 03","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"],
+        ["Module 04","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"]
+      ],
+      audience:"กลุ่มเป้าหมายที่แนะนำสำหรับใช้จัดทำหน้าเว็บ Mockup: ผู้ทำงานด้านการตลาด การวางแผนแบรนด์ และผู้ที่เกี่ยวข้องกับการกำหนดกลยุทธ์องค์กร ทั้งนี้ควรให้ทีมคอร์สยืนยันกลุ่มผู้เรียนที่เหมาะสมอย่างเป็นทางการ",
+      schedule:"รูปแบบ Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน ตามข้อมูล Research วันเริ่มเรียน เวลาเรียน สถานที่จัดงาน และรอบถัดไปยังต้องใส่ข้อมูลจากทีมจัดอบรม",
+      tax:"ตัวอย่างต่อ 1 ที่นั่ง: ค่าเรียน 64,500 + VAT 4,515 − หัก ณ ที่จ่าย 1,935 = ยอดโอน 67,080 บาท ทั้งนี้ต้องยืนยันเงื่อนไขภาษีกับ Accounting",
+      note:"ข้อมูลราคาและรูปแบบมาจาก Research ณ 11 ธันวาคม 2026 ส่วน Module, วิทยากร, ตารางเรียน และสถานที่แบบเจาะจงยังรอยืนยัน"
+    },
+    "ChatGPT & AI Marketing": {
+      eyebrow:"ADCADEMY · AI & MARKETING",
+      description:"หลักสูตรด้าน ChatGPT และการประยุกต์ใช้ AI ในงานการตลาด สำหรับผู้ที่สนใจนำเครื่องมือ AI มาสนับสนุนการทำงาน",
+      format:"รอยืนยัน",
+      duration:"รอยืนยัน",
+      venue:"รอยืนยัน",
+      price:"สอบถามทีมงาน",
+      amount:"ติดต่อขอราคา",
+      priceNote:"ยังไม่มีข้อมูลราคาและรอบเรียนที่ยืนยันใน Research ที่ใช้ทำ Mockup",
+      about:"Research ของ ADCADEMY ระบุหลักสูตร ChatGPT & AI Marketing และพบข้อมูลการสมัครจากแบบฟอร์มเดิม แต่ยังไม่มีรายละเอียดหลักสูตรอย่างเป็นทางการ เช่น จำนวนวันเรียน วิทยากร ราคา และสถานที่ จึงแสดงเป็นหน้าแนะนำเบื้องต้น",
+      outlineIntro:"หัวข้อการเรียนและ Module ยังไม่มีข้อมูลยืนยันในเอกสารที่ได้รับ ควรให้ทีมหลักสูตรเพิ่มรายละเอียดก่อนเปิดรับสมัคร",
+      modules:[
+        ["หัวข้อการเรียน 01","รอข้อมูลจากทีมหลักสูตร"],
+        ["หัวข้อการเรียน 02","รอข้อมูลจากทีมหลักสูตร"],
+        ["หัวข้อการเรียน 03","รอข้อมูลจากทีมหลักสูตร"],
+        ["หัวข้อการเรียน 04","รอข้อมูลจากทีมหลักสูตร"]
+      ],
+      audience:"ผู้ที่สนใจเรียนรู้การใช้ ChatGPT และ AI ในบริบทของงานการตลาด กลุ่มเป้าหมายและระดับพื้นฐานที่เหมาะสมควรให้ทีมคอร์สยืนยัน",
+      schedule:"วันเรียน เวลา สถานที่ รูปแบบ Onsite / Online และรอบถัดไป: รอทีมหลักสูตรยืนยัน",
+      tax:"ราคาและยอดชำระต้องออกตามใบเสนอราคาหรือเอกสารยืนยันจาก ADCADEMY ก่อนชำระเงิน",
+      note:"หน้า Mockup นี้ไม่ระบุราคา วันเรียน หรือวิทยากรขึ้นเอง เนื่องจากยังไม่มีข้อมูลยืนยัน"
+    }
+  };
+  function openCourseDetail(name){
+    const info=courseInfo[name];
+    if(!info)return;
+    setCourse(name);
+    $("detailTitle").textContent=name;
+    $("detailEyebrow").textContent=info.eyebrow;
+    $("detailDescription").textContent=info.description;
+    $("detailFormat").textContent=info.format;
+    $("detailDuration").textContent=info.duration;
+    $("detailVenue").textContent=info.venue;
+    $("detailPrice").textContent=info.price;
+    $("detailAbout").textContent=info.about;
+    $("detailOutlineIntro").textContent=info.outlineIntro;
+    $("detailModules").innerHTML=info.modules.map((m,i)=>"<div class='detail-module'><b>"+escapeHtml(m[0])+"</b><span>"+escapeHtml(m[1])+"</span></div>").join("");
+    $("detailAudience").textContent=info.audience;
+    $("detailSchedule").textContent=info.schedule;
+    $("detailAmount").textContent=info.amount;
+    $("detailPriceNote").textContent=info.priceNote;
+    $("detailTaxExample").textContent=info.tax;
+    $("detailNote").textContent=info.note;
+    $("courseDetail").classList.remove("hidden");
+    $("courseDetail").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  document.querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>openCourseDetail(b.dataset.detail)));
   document.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{setCourse(b.dataset.course);document.getElementById("register").scrollIntoView({behavior:"smooth"});}));
+  $("detailBack").addEventListener("click",()=>{ $("courseDetail").classList.add("hidden"); document.getElementById("courses").scrollIntoView({behavior:"smooth"}); });
+  $("detailApplySelf").addEventListener("click",()=>{activateTab("self");document.getElementById("register").scrollIntoView({behavior:"smooth"});});
+  $("detailApplyCorp").addEventListener("click",()=>{activateTab("corp");document.getElementById("register").scrollIntoView({behavior:"smooth"});});
+  $("detailAsk").addEventListener("click",()=>{window.location.href="mailto:academy@adaddict.co?subject="+encodeURIComponent("สอบถามหลักสูตร "+$("detailTitle").textContent);});
   $("findCourse").addEventListener("click",()=>{
     const goal=$("goal").value,aud=$("audience").value,seats=$("seatsNeed").value;
     if(!goal||!aud){$("finderResult").classList.add("show");$("finderResult").innerHTML="<b>ขอข้อมูลเพิ่มอีกนิด</b>เลือกเป้าหมายการเรียนและประเภทผู้สมัครก่อน เพื่อให้คำแนะนำตรงขึ้น";return;}
