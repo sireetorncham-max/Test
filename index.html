@@ -576,8 +576,8 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
           <div class="field"><label for="selfLast">นามสกุล <span class="red">*</span></label><input id="selfLast" autocomplete="family-name" placeholder="นามสกุล"></div>
           <div class="field"><label for="selfEmail">อีเมล <span class="red">*</span></label><input id="selfEmail" type="email" autocomplete="email" placeholder="name@email.com"><span class="help">ใช้สำหรับรับรายละเอียดการสมัครและชำระเงิน</span></div>
           <div class="field"><label for="selfPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="selfPhone" type="tel" autocomplete="tel" placeholder="08X-XXX-XXXX"></div>
+          <div class="field full"><label for="selfAddress">ที่อยู่สำหรับติดต่อ <span class="red">*</span></label><textarea id="selfAddress" required autocomplete="street-address" placeholder="บ้านเลขที่ อาคาร/หมู่บ้าน ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด และรหัสไปรษณีย์"></textarea><span class="help">กรอกที่อยู่ให้ครบถ้วนสำหรับเอกสารและการประสานงาน</span></div>
           <div class="hidden" aria-hidden="true"><select id="selfCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option></select></div>
-          <div class="field"><label for="selfCohort">รอบเรียนที่สนใจ</label><select id="selfCohort"><option value="pending">สอบถามรอบเรียนกับทีมงาน</option></select><span class="help">ทีมงานจะแจ้งรอบที่เปิดรับทางอีเมล</span></div>
         </div>
 
         <details class="progressive">
@@ -593,7 +593,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
                 <div class="field"><label for="taxId">เลขผู้เสียภาษี</label><input id="taxId" placeholder="13 หลัก" inputmode="numeric"></div>
                 <div class="field"><label for="taxBranch">สาขา</label><input id="taxBranch" placeholder="สำนักงานใหญ่ / 00000"></div>
                 <div class="field"><label for="taxEmail">อีเมลรับเอกสาร</label><input id="taxEmail" type="email" placeholder="accounting@company.com"></div>
-                <div class="field full"><label for="taxAddress">ที่อยู่ออกเอกสาร</label><textarea id="taxAddress" placeholder="ที่อยู่สำหรับออกใบกำกับภาษี"></textarea></div>
+                <div class="field full"><label for="taxAddress">ที่อยู่ออกใบกำกับภาษี (กรอกเมื่อแตกต่างจากที่อยู่ด้านบน)</label><textarea id="taxAddress" placeholder="ที่อยู่สำหรับออกใบกำกับภาษี หากใช้คนละที่อยู่"></textarea></div>
               </div>
               <label class="check"><input type="checkbox" id="selfWht"> บริษัทมีการหักภาษี ณ ที่จ่าย (ให้เจ้าหน้าที่ตรวจสอบเงื่อนไข)</label>
             </div>
@@ -702,8 +702,8 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
           <div class="field"><label for="corpContact">ชื่อผู้ประสานงาน <span class="red">*</span></label><input id="corpContact" autocomplete="name" placeholder="ชื่อ–นามสกุล"></div>
           <div class="field"><label for="corpEmail">อีเมล <span class="red">*</span></label><input id="corpEmail" type="email" autocomplete="email" placeholder="contact@company.com"></div>
           <div class="field"><label for="corpPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="corpPhone" type="tel" autocomplete="tel" placeholder="เบอร์ที่ติดต่อได้"></div>
+          <div class="field full"><label for="corpAddress">ที่อยู่บริษัท / ที่อยู่ออกเอกสาร <span class="red">*</span></label><textarea id="corpAddress" required autocomplete="street-address" placeholder="ที่อยู่จดทะเบียนบริษัท บ้านเลขที่ อาคาร/หมู่บ้าน ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด และรหัสไปรษณีย์"></textarea><span class="help">กรอกที่อยู่ให้ครบถ้วนสำหรับจัดทำใบเสนอราคาและเอกสาร</span></div>
           <div class="hidden" aria-hidden="true"><select id="corpCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option><option>ต้องการคำแนะนำก่อนเลือก</option></select></div>
-          <div class="field"><label for="corpCohort">รอบเรียนที่สนใจ</label><select id="corpCohort"><option>สอบถามรอบเรียนกับทีมงาน</option><option>ขอให้ AE แนะนำรอบที่เหมาะสม</option></select></div>
           <div class="hidden" aria-hidden="true"><select id="corpSeats"><option selected>ยังไม่แน่ใจ</option><option>1 คน</option><option>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option></select></div>
           <div class="field"><label for="corpNote">รายละเอียดเพิ่มเติม (ถ้ามี)</label><input id="corpNote" placeholder="เช่น ต้องการอบรมเป็นกลุ่ม"></div>
         </div>
@@ -716,7 +716,6 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
               <div class="field"><label for="corpPosition">ตำแหน่ง / แผนก</label><input id="corpPosition" placeholder="เช่น HR / L&D / Procurement"></div>
               <div class="field"><label for="corpPo">สถานะ PO</label><select id="corpPo"><option>ยังไม่แน่ใจ</option><option>ต้องใช้ PO</option><option>ไม่ใช้ PO</option><option>รออนุมัติภายใน</option></select></div>
               <div class="field"><label for="corpWht">การหัก ณ ที่จ่าย</label><select id="corpWht"><option>ขอให้ Accounting ยืนยัน</option><option>บริษัทมีหัก ณ ที่จ่าย 3%</option><option>ไม่หัก / ต้องการคำแนะนำ</option></select></div>
-              <div class="field full"><label for="corpAddress">ที่อยู่ออกเอกสาร</label><textarea id="corpAddress" placeholder="ที่อยู่จดทะเบียนของบริษัท"></textarea></div>
               <div class="field"><label for="corpBranch">สาขา</label><input id="corpBranch" placeholder="สำนักงานใหญ่ / 00000"></div>
               <div class="field"><label for="corpAccEmail">อีเมลฝ่ายบัญชี</label><input id="corpAccEmail" type="email" placeholder="accounting@company.com"></div>
               <div class="field"><label for="corpNeedBy">วันที่ต้องการใบเสนอราคา</label><input id="corpNeedBy" type="date"></div>
@@ -1148,7 +1147,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   }
   $("sendSelf").addEventListener("click",()=>{
     if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");$("courseConfigurator").scrollIntoView({behavior:"smooth"});return;}
-    if(!required(["selfFirst","selfLast","selfEmail","selfPhone"]))return;
+    if(!required(["selfFirst","selfLast","selfEmail","selfPhone","selfAddress"]))return;
     if(!$("selfConsent").checked){alert("กรุณายินยอมให้ใช้ข้อมูลเพื่อดำเนินการสมัครก่อน");return;}
     const calc=calculateCart();
     if(!calc.ready){alert("ยังไม่สามารถคำนวณยอดชำระได้ กรุณาตรวจสอบ Price Rules ก่อน");return;}
@@ -1169,18 +1168,18 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const file=$("slipFile").files[0];
     const chosenPaymentMethod=document.querySelector('input[name="paymentMethod"]:checked')?.value||"bank";
     const paymentMethodLabel=chosenPaymentMethod==="promptpay"?"พร้อมเพย์ / QR (Mockup)":"โอนผ่านบัญชีธนาคาร (Mockup)";
-    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nชื่อผู้สมัคร: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมลผู้สมัคร: "+value("selfEmail")+"\nโทรศัพท์: "+value("selfPhone")+"\nหลักสูตร/จำนวนผู้เรียน:\n"+buildCartPlainText()+"\nช่องทางชำระเงินที่เลือก: "+paymentMethodLabel+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nหมายเหตุ: ช่องทางและข้อมูลรับชำระในหน้าเว็บเป็น Mockup ไม่ใช่บัญชีจริง กรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
-    const detail="<b>ช่องทางที่เลือก:</b> "+escapeHtml(paymentMethodLabel)+"<br><b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>อีเมล:</b> "+escapeHtml(value("selfEmail"))+"<br><b>โทรศัพท์:</b> "+escapeHtml(value("selfPhone"))+"<br><b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ช่องทางรับชำระเป็นข้อมูลสมมติ ไม่ใช่บัญชีจริง และยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
+    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nชื่อผู้สมัคร: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมลผู้สมัคร: "+value("selfEmail")+"\nโทรศัพท์: "+value("selfPhone")+"\nที่อยู่: "+value("selfAddress")+"\nหลักสูตร/จำนวนผู้เรียน:\n"+buildCartPlainText()+"\nช่องทางชำระเงินที่เลือก: "+paymentMethodLabel+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nหมายเหตุ: ช่องทางและข้อมูลรับชำระในหน้าเว็บเป็น Mockup ไม่ใช่บัญชีจริง กรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
+    const detail="<b>ช่องทางที่เลือก:</b> "+escapeHtml(paymentMethodLabel)+"<br><b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>อีเมล:</b> "+escapeHtml(value("selfEmail"))+"<br><b>โทรศัพท์:</b> "+escapeHtml(value("selfPhone"))+"<br><b>ที่อยู่:</b> "+escapeHtml(value("selfAddress"))+"<br><b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ช่องทางรับชำระเป็นข้อมูลสมมติ ไม่ใช่บัญชีจริง และยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
     pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
     openModal("เตรียมแจ้งชำระแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง แล้วส่งให้ Accounting ตรวจสอบยอดเงินจริง",detail,body);
   });
     $("sendCorp").addEventListener("click",()=>{
     if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");$("courseConfigurator").scrollIntoView({behavior:"smooth"});return;}
-    if(!required(["corpName","corpContact","corpEmail","corpPhone"]))return;
+    if(!required(["corpName","corpContact","corpEmail","corpPhone","corpAddress"]))return;
     if(!$("corpConsent").checked){alert("กรุณายินยอมให้ใช้ข้อมูลเพื่อจัดทำใบเสนอราคาและติดต่อกลับ");return;}
-    const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nรอบเรียนที่สนใจ: "+value("corpCohort")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\n"+buildCartPlainText()+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
-    const missingBeforeQuote=[]; if(!value("corpTaxId"))missingBeforeQuote.push("เลขผู้เสียภาษี"); if(!value("corpBranch"))missingBeforeQuote.push("สาขา"); if(!value("corpAddress"))missingBeforeQuote.push("ที่อยู่ออกเอกสาร"); if(!value("corpAccEmail"))missingBeforeQuote.push("อีเมลฝ่ายบัญชี");
-    const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>รอบเรียนที่สนใจ:</b> "+escapeHtml(value("corpCohort"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>รายการหลักสูตรและราคา:</b><br>"+buildCartHtml()+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
+    const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nที่อยู่บริษัท: "+value("corpAddress")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\n"+buildCartPlainText()+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
+    const missingBeforeQuote=[]; if(!value("corpTaxId"))missingBeforeQuote.push("เลขผู้เสียภาษี"); if(!value("corpBranch"))missingBeforeQuote.push("สาขา"); if(!value("corpAccEmail"))missingBeforeQuote.push("อีเมลฝ่ายบัญชี");
+    const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>ที่อยู่บริษัท:</b> "+escapeHtml(value("corpAddress"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>รายการหลักสูตรและราคา:</b><br>"+buildCartHtml()+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
     openModal("เตรียมคำขอใบเสนอราคาแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่งให้ทีม ADCADEMY ทีมงานจะติดต่อกลับเพื่อสอบถามรายละเอียดที่จำเป็น",detail+"<br><br><span class='red'>หมายเหตุ: ในหน้า Demo นี้ยังไม่มีการบันทึก Lead เข้าฐานข้อมูลหรือส่งต่อ AE อัตโนมัติ</span>",body);
   });
   $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,activeTab==="corp"?"ADCADEMY — Corporate Quotation Request":pendingMailSubject);});
