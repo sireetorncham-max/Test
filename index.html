@@ -481,7 +481,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
             <div class="field" style="padding-top:14px">
               <label for="cartPromoCode">Promotion Code</label>
               <input id="cartPromoCode" autocomplete="off" placeholder="กรอกรหัสที่ได้รับ">
-              <span class="help" id="cartPromoStatus">ยังไม่มี Code ที่เปิดใช้ใน Price Rules</span>
+              <span class="help" id="cartPromoStatus">โค้ดทดลอง: DEMO10 ลด 10% · ALUMNI15 ลด 15% · PARTNER5 ลด 5% (ใช้ทดสอบเท่านั้น)</span>
             </div>
           </div>
         </details>
@@ -797,7 +797,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   function calculateCart(){
     const items=cartEntries();
     const pricesReady=items.length>0&&items.every(x=>["approved","demo"].includes(x.priceStatus)&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice))&&Number(x.unitPrice)>=0);
-    const result={items,pricesReady,ready:false,seatCount:cartSeatCount(),subtotal:null,discount:0,discountLabel:"ยังไม่มีส่วนลดที่อนุมัติ",net:null,vat:null,gross:null,withholding:0,total:null,whtRate:0};
+    const result={items,pricesReady,ready:false,seatCount:cartSeatCount(),subtotal:null,discount:0,discountLabel:"ยังไม่มีส่วนลดที่อนุมัติ",promoCode:"",promoDiscount:0,promoLabel:"",net:null,vat:null,gross:null,withholding:0,total:null,whtRate:0};
     if(!pricesReady)return result;
     result.subtotal=items.reduce((sum,x)=>sum+Number(x.unitPrice)*x.quantity,0);
     const eligible=(priceRules.volumeDiscounts||[]).filter(r=>["approved","demo"].includes(r.status)&&result.seatCount>=Number(r.minTotalSeats||0));
@@ -814,7 +814,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     if(promo){
       promoDiscount=promo.type==="percent"?result.subtotal*Number(promo.value||0)/100:Number(promo.value||0);
       promoDiscount=Math.min(result.subtotal,Math.max(0,promoDiscount));
-      promoLabel=promo.label||"Promotion Code";
+      promoLabel=promo.label||"Promotion Code";\n      result.promoCode=String(promo.code||"").toUpperCase();\n      result.promoDiscount=promoDiscount;\n      result.promoLabel=promoLabel;
     }
     if(promo&&promo.stackable){
       result.discount=Math.min(result.subtotal,volumeDiscount+promoDiscount);
@@ -865,9 +865,13 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     $("cartPreWhtTotal").textContent=calc.ready?money(calc.gross):(calc.pricesReady?"รอยืนยัน":(calc.items.length?pending:dash));
     $("cartWht").textContent=calc.ready?(calc.withholding>0?"− "+money(calc.withholding):"฿0.00"):(calc.items.length?pending:dash);
     $("cartTotal").textContent=calc.ready?money(calc.total):(calc.pricesReady?"รอยืนยัน VAT / WHT":(calc.items.length?pending:dash));
-    $("cartPromoStatus").textContent=($("cartPromoCode").value.trim()||$("memberCode").value.trim())?
-      (calc.ready&&calc.discount>0?"ใช้ส่วนลดตาม Price Rule ที่อนุมัติแล้ว":"รับ Code แล้ว แต่ยังไม่พบสิทธิ์ส่วนลดที่อนุมัติในระบบ"):
-      "ใส่ Code ได้ ระบบจะใช้ส่วนลดเมื่อ Code ผ่านเงื่อนไขที่อนุมัติ";
+    const enteredPromoCode=($("cartPromoCode").value||$("memberCode").value||"").trim().toUpperCase();
+    $("cartPromoStatus").textContent=!enteredPromoCode?
+      "โค้ดทดลอง: DEMO10 ลด 10% · ALUMNI15 ลด 15% · PARTNER5 ลด 5% (ใช้ทดสอบเท่านั้น)":
+      !calc.pricesReady?"กรอกโค้ดแล้ว · เลือกหลักสูตรเพื่อทดลองคำนวณ":
+      calc.promoCode===enteredPromoCode?
+        "พบโค้ด "+enteredPromoCode+" · ส่วนลดโค้ด "+money(calc.promoDiscount)+" (Mockup)"+(calc.discountLabel===calc.promoLabel?"":" · ระบบเลือกส่วนลดที่คุ้มค่ากว่า"):
+        "ไม่พบโค้ดนี้ในชุดทดลอง กรุณาตรวจตัวสะกด";
     $("cartStatus").className="cart-status "+(calc.ready?"ready":(calc.items.length?"pending":""));
     $("cartStatus").textContent=!calc.items.length?
       "เลือกหลักสูตรและจำนวนผู้เรียนเพื่อดูสรุปราคา":
