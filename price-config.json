@@ -1,5 +1,5 @@
 {
-  "version": "DEMO-2026-12-17",
+  "version": "DEMO-2026-12-17-PROMO",
   "currency": "THB",
   "vat": {
     "rate": 0.07,
@@ -54,7 +54,38 @@
       "status": "demo"
     }
   ],
-  "promotionCodes": [],
+  "promotionCodes": [
+    {
+      "code": "DEMO10",
+      "label": "Promotion Demo 10%",
+      "type": "percent",
+      "value": 10,
+      "status": "demo",
+      "stackable": false,
+      "requiresEligibilityVerification": false,
+      "isMock": true
+    },
+    {
+      "code": "ALUMNI15",
+      "label": "Alumni Demo 15%",
+      "type": "percent",
+      "value": 15,
+      "status": "demo",
+      "stackable": false,
+      "requiresEligibilityVerification": false,
+      "isMock": true
+    },
+    {
+      "code": "PARTNER5",
+      "label": "Partner Demo 5%",
+      "type": "percent",
+      "value": 5,
+      "status": "demo",
+      "stackable": false,
+      "requiresEligibilityVerification": false,
+      "isMock": true
+    }
+  ],
   "notes": {
     "public": "DEMO MOCK PRICES ONLY — not ADCADEMY selling prices or a quotation. Replace with Finance-approved prices, discount rules, VAT status and withholding tax rules before production.",
     "admin": "All unit prices and group discount tiers in this file are illustrative assumptions created only to test the configurator. Do not use for invoicing or customer quotations."
