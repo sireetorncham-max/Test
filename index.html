@@ -684,7 +684,7 @@ select option{background:#17191f;color:#f6f3f7}
     if(!required(["paymentRef","transferDate","transferAmount"]))return;
     if(!$("slipFile").files[0]){alert("กรุณาเลือกไฟล์หลักฐานการโอน");$("slipFile").focus();return;}
     const file=$("slipFile").files[0];
-    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nกรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
+    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nกรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
     const detail="<b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
     pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
     openModal("เตรียมแจ้งโอนแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง และกดส่งให้ทีมงาน จากนั้น Accounting ต้องตรวจยอดเงินจริง",detail,body);
