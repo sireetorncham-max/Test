@@ -803,6 +803,8 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     <p class="help" id="sendMailHint">กด “ส่งอีเมล” เพื่อเปิดแอปอีเมลพร้อมผู้รับและรายละเอียด จากนั้นกดส่งในแอปอีเมลอีกครั้ง</p>
   </div>
 </div>
+<script src="email-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -810,6 +812,9 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   let mailDraft="";
   let pendingMailSubject="ADCADEMY — Course Registration";
   let pendingMailRecipient=recipient;
+  let pendingDeliveryMode="mailto";
+  let pendingEmailTemplateParams=null;
+  let emailJSInitialized=false;
   let selectedCourse="School of Strategist";
   let activeTab="self";
   const fmt=n=>"฿"+Math.round(n).toLocaleString("th-TH");
@@ -1185,6 +1190,10 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const detail="<b>ช่องทางที่เลือก:</b> "+escapeHtml(paymentMethodLabel)+"<br><b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>อีเมล:</b> "+escapeHtml(value("selfEmail"))+"<br><b>โทรศัพท์:</b> "+escapeHtml(value("selfPhone"))+"<br><b>ที่อยู่:</b> "+escapeHtml(value("selfAddress"))+"<br><b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ช่องทางรับชำระเป็นข้อมูลสมมติ ไม่ใช่บัญชีจริง และยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
     pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
     pendingMailRecipient=recipient;
+    pendingDeliveryMode="mailto";
+    pendingEmailTemplateParams=null;
+    $("openMail").textContent="เปิดแอปอีเมล";
+    $("sendMailHint").textContent="กดเพื่อเปิดแอปอีเมลพร้อมข้อมูล และแนบไฟล์สลิปก่อนส่ง";
     openModal("เตรียมแจ้งชำระแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง แล้วส่งให้ Accounting ตรวจสอบยอดเงินจริง",detail,body);
   });
     $("sendCorp").addEventListener("click",()=>{
@@ -1196,9 +1205,85 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>ที่อยู่บริษัท:</b> "+escapeHtml(value("corpAddress"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>รายการหลักสูตรและราคา:</b><br>"+buildCartHtml()+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
     pendingMailSubject="ADCADEMY — Corporate Quotation Request: "+value("corpName");
     pendingMailRecipient="sireetorn.cham@gmail.com";
-    openModal("เตรียมคำขอใบเสนอราคาแล้ว","อีเมลฉบับร่างจะส่งถึง sireetorn.cham@gmail.com ตรวจสอบข้อมูลก่อนกดส่ง",detail+"<br><br><span class='red'>หมายเหตุ: ในหน้า Demo นี้ยังไม่มีการบันทึก Lead เข้าฐานข้อมูลหรือส่งต่อ AE อัตโนมัติ</span>",body);
+    pendingDeliveryMode="emailjs";
+    pendingEmailTemplateParams={
+      subject:pendingMailSubject,
+      reply_to:value("corpEmail"),
+      from_name:value("corpContact"),
+      company_name:value("corpName"),
+      tax_id:value("corpTaxId"),
+      branch:value("corpBranch"),
+      contact_name:value("corpContact"),
+      position:value("corpPosition"),
+      contact_email:value("corpEmail"),
+      contact_phone:value("corpPhone"),
+      company_address:value("corpAddress"),
+      po_status:value("corpPo"),
+      withholding_tax:value("corpWht"),
+      accounting_email:value("corpAccEmail"),
+      quotation_needed_by:value("corpNeedBy"),
+      additional_requirements:value("corpNote")||"-",
+      course_summary:buildCartPlainText(),
+      message:body
+    };
+    $("openMail").textContent="ส่งอีเมลอัตโนมัติ";
+    $("sendMailHint").textContent="เมื่อกดปุ่ม ระบบจะส่งคำขอไปที่ "+pendingMailRecipient+" โดยไม่เปิดแอปอีเมล";
+    openModal("ตรวจสอบคำขอใบเสนอราคา","ตรวจทานข้อมูลก่อนกดส่ง ระบบจะส่งอีเมลอัตโนมัติไปที่ "+pendingMailRecipient,detail+"<br><br><span class='red'>การส่งจะเกิดขึ้นเมื่อกดปุ่มส่งอีเมลอัตโนมัติ</span>",body);
   });
-  $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,pendingMailSubject,pendingMailRecipient);});
+  async function sendCorporateEmailAutomatically(){
+    const cfg=window.ADCADEMY_EMAIL_CONFIG||{};
+    const missing=[];
+    if(!cfg.serviceId)missing.push("Service ID");
+    if(!cfg.templateId)missing.push("Template ID");
+    if(!cfg.publicKey)missing.push("Public Key");
+    if(missing.length){
+      $("modalTitle").textContent="ยังไม่ได้ตั้งค่าระบบส่งอีเมล";
+      $("modalText").textContent="ต้องกรอก "+missing.join(", ")+" ในไฟล์ email-config.js และตั้งค่า Email Template ให้เรียบร้อยก่อน จึงจะส่งอัตโนมัติได้";
+      $("sendMailHint").textContent="ยังไม่มีการส่งอีเมล กรุณาตั้งค่า EmailJS ก่อนทดลองส่ง";
+      return;
+    }
+    if(!window.emailjs||typeof window.emailjs.send!=="function"){
+      $("modalTitle").textContent="โหลดระบบส่งอีเมลไม่สำเร็จ";
+      $("modalText").textContent="ไม่พบ EmailJS SDK กรุณาตรวจการเชื่อมต่ออินเทอร์เน็ตหรือการโหลดสคริปต์ แล้วลองใหม่";
+      $("sendMailHint").textContent="ยังไม่มีการส่งอีเมล";
+      return;
+    }
+    const button=$("openMail");
+    if(button.disabled)return;
+    button.disabled=true;
+    button.textContent="กำลังส่ง...";
+    $("modalText").textContent="กำลังส่งคำขอใบเสนอราคาไปที่ "+pendingMailRecipient;
+    $("sendMailHint").textContent="กรุณาอย่าปิดหน้าต่างนี้จนกว่าระบบจะแจ้งผล";
+    try{
+      if(!emailJSInitialized){
+        window.emailjs.init({
+          publicKey:cfg.publicKey,
+          limitRate:{id:"adacademy-corporate-quotation",throttle:10000}
+        });
+        emailJSInitialized=true;
+      }
+      const response=await window.emailjs.send(cfg.serviceId,cfg.templateId,pendingEmailTemplateParams);
+      $("modalTitle").textContent="ส่งคำขอใบเสนอราคาเรียบร้อยแล้ว";
+      $("modalText").textContent="ระบบส่งอีเมลไปที่ "+pendingMailRecipient+" สำเร็จแล้ว";
+      $("sendMailHint").textContent="EmailJS ตอบกลับ: "+(response?.text||"OK")+" · ตรวจสอบกล่องจดหมายและ Spam ได้";
+      button.textContent="ส่งสำเร็จ ✓";
+      button.disabled=true;
+    }catch(error){
+      $("modalTitle").textContent="ส่งอีเมลไม่สำเร็จ";
+      $("modalText").textContent="ระบบยังส่งคำขอไม่ได้: "+String(error?.text||error?.message||error||"Unknown error");
+      $("sendMailHint").textContent="ข้อมูลยังอยู่ในหน้านี้ กด “ลองส่งอีกครั้ง” ได้หลังแก้ปัญหา";
+      button.textContent="ลองส่งอีกครั้ง";
+      button.disabled=false;
+    }
+  }
+  $("openMail").addEventListener("click",async()=>{
+    if(!mailDraft)return;
+    if(pendingDeliveryMode==="emailjs"){
+      await sendCorporateEmailAutomatically();
+      return;
+    }
+    window.location.href=mailto(mailDraft,pendingMailSubject,pendingMailRecipient);
+  });
   $("copyDetails").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mailDraft);$("copyDetails").textContent="คัดลอกแล้ว";}catch(e){$("copyDetails").textContent="คัดลอกไม่สำเร็จ";}});
   $("closeModal").addEventListener("click",()=>$("modal").classList.add("hidden"));
   $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.add("hidden");});
