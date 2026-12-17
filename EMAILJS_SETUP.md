@@ -1,54 +1,16 @@
-# ตั้งค่าระบบส่งอีเมล ADCADEMY ด้วย EmailJS
+# ระบบส่งอีเมลคำขอใบเสนอราคา ADCADEMY
 
-เว็บไซต์จะส่งคำขอใบเสนอราคาจากหน้าเว็บโดยตรงเมื่อกดปุ่ม "ส่งอีเมลอัตโนมัติ" ไม่เปิดแอป Mail/Gmail
+เว็บไซต์ใช้ FormSubmit AJAX เพื่อส่งคำขอใบเสนอราคาโดยตรงจากหน้าเว็บ โดยไม่เปิดแอป Mail/Gmail
 
-## 1) เชื่อมบัญชีผู้ส่ง
-1. สมัคร/เข้าสู่ระบบที่ https://www.emailjs.com/
-2. ไปที่ Email Services แล้วเพิ่มบริการอีเมล โดยเชื่อมบัญชี Gmail ที่ได้รับอนุญาตให้ใช้ส่งอีเมล
-3. คัดลอก Service ID
+- ปลายทาง: `sireetorn.cham@gmail.com`
+- Endpoint: `https://formsubmit.co/ajax/sireetorn.cham@gmail.com`
+- ไม่ต้องสร้าง Service ID, Template ID หรือ Public Key
+- FormSubmit จะส่งอีเมลขอเปิดใช้งานครั้งแรกไปยังกล่องปลายทาง เจ้าของกล่องต้องเปิดอีเมลและกด Activate ก่อนที่คำขอจะถูกส่งต่อเข้ากล่องตามปกติ
+- ตรวจอีเมลยืนยันใน Inbox และ Spam/Junk
+- ระบบคง reCAPTCHA / ระบบคัดกรอง spam ของ FormSubmit ไว้ตามค่าเริ่มต้น และส่ง Reply-To เป็นอีเมลผู้ประสานงานของบริษัท
+- การแจ้งชำระของบุคคลทั่วไปยังคงเปิดแอปอีเมล เนื่องจากผู้สมัครต้องแนบไฟล์สลิปด้วยตนเอง
 
-## 2) สร้าง Template
-1. ไปที่ Email Templates แล้วสร้าง Template ใหม่
-2. กำหนด **To Email** เป็น `sireetorn.cham@gmail.com` แบบคงที่
-3. กำหนด Subject เป็น `{{subject}}`
-4. กำหนด Reply-To เป็น `{{reply_to}}`
-5. วางเนื้อหา Template เป็น:
+## ข้อควรทราบด้านข้อมูล
+คำขอมีข้อมูลบริษัท เลขผู้เสียภาษี ที่อยู่ และข้อมูลผู้ประสานงาน ซึ่งจะถูกส่งผ่านผู้ให้บริการ FormSubmit เพื่อส่งอีเมล ควรให้ผู้ดูแลข้อมูลส่วนบุคคลของ ADCADEMY ตรวจสอบการใช้บริการและปรับ Privacy Notice ก่อนเปิดใช้งานจริง
 
-```text
-{{message}}
-```
-
-6. บันทึกและคัดลอก Template ID
-
-Template params เพิ่มเติมที่ระบบส่งไปให้ (นำไปจัดรูปแบบอีเมลได้):
-- `company_name`
-- `tax_id`
-- `branch`
-- `contact_name`
-- `position`
-- `contact_email`
-- `contact_phone`
-- `company_address`
-- `po_status`
-- `withholding_tax`
-- `accounting_email`
-- `quotation_needed_by`
-- `additional_requirements`
-- `course_summary`
-- `message`
-
-## 3) ใส่ค่าตั้งค่าในเว็บ
-เปิดไฟล์ `email-config.js` แล้วใส่:
-- `serviceId`: Service ID จากข้อ 1
-- `templateId`: Template ID จากข้อ 2
-- `publicKey`: Public Key จากหน้า Account ของ EmailJS
-
-ห้ามใส่ Gmail password หรือ EmailJS Private Key ในไฟล์หน้าเว็บ
-
-## 4) ป้องกันการใช้งานผิดวัตถุประสงค์
-- ตั้ง Domain Allowlist ใน EmailJS หากแพ็กเกจรองรับ โดยใช้ origin: `https://sireetorncham-max.github.io`
-- เปิด reCAPTCHA v2 ใน Template และกำหนดค่าใน EmailJS ก่อนเปิดใช้จริง หากต้องการการป้องกันบอตเพิ่มเติม
-- โค้ดนี้จำกัดการกดส่งซ้ำด้วยการปิดปุ่มระหว่างส่ง และตั้ง SDK throttle 10 วินาที
-
-## หมายเหตุ
-เมื่อยังไม่มี Service ID, Template ID และ Public Key ระบบจะแจ้งว่ายังไม่ได้ตั้งค่า และจะไม่แสดงว่าส่งสำเร็จหรือเปิดแอปอีเมลแทน
+เอกสารอ้างอิง: https://formsubmit.co/documentation และ https://formsubmit.co/ajax-documentation
