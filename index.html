@@ -370,6 +370,34 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
 .payment-step-actions{display:flex;justify-content:flex-start;margin-top:14px}
 .payment-step-actions .smallbtn{background:transparent}
 
+ 
+/* Mock transfer channels */
+.mock-pill{margin-left:auto;padding:5px 9px;border-radius:20px;background:#4a302a;color:#ffc0a8;font-size:8px;font-weight:900;letter-spacing:.08em}
+.payment-method-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.payment-method-option{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #55505a;border-radius:11px;background:#191b22;cursor:pointer;min-width:0}
+.payment-method-option:has(input:checked){border-color:#ff9878;background:#302322;box-shadow:inset 0 0 0 1px #ff9878}
+.payment-method-option input{width:15px;height:15px;min-height:15px;accent-color:#ff9878;flex:none}
+.payment-method-option>span:last-child{min-width:0}
+.payment-method-option b{display:block;font-size:10px;color:#f7f2f4}
+.payment-method-option small{display:block;font-size:9px;color:#aaa8b5}
+.payment-method-icon{width:30px;height:30px;border-radius:9px;background:#302932;display:grid;place-items:center;color:#ffb59b;font-size:16px;flex:none}
+.payment-channel-detail{margin-top:12px;padding:14px;border:1px solid #47404a;border-radius:12px;background:#13151b}
+.mock-channel-label{display:inline-flex;margin-bottom:11px;padding:5px 8px;border-radius:7px;background:#422b26;color:#ffc1aa;font-size:9px;font-weight:800}
+.mock-account-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.mock-account-grid small,.mock-qr-copy>small{display:block;color:#9999a6;font-size:9px;margin-bottom:3px}
+.mock-account-grid b,.mock-qr-copy>b{display:block;color:#fff2ec;font-size:11px;overflow-wrap:anywhere}
+.mock-account-number{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px!important;letter-spacing:.08em;color:#ffb59b!important}
+.mock-qr-layout{display:flex;align-items:center;gap:16px}
+.mock-qr-placeholder{width:112px;height:112px;flex:none;border:1px dashed #8a6c60;border-radius:10px;background:repeating-linear-gradient(45deg,#29232a,#29232a 7px,#201d24 7px,#201d24 14px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffb59b}
+.mock-qr-placeholder span{font-size:26px;font-weight:900;line-height:1}
+.mock-qr-placeholder b{font-size:13px;letter-spacing:.16em}
+.mock-qr-placeholder small{font-size:7px;letter-spacing:.06em;margin-top:4px}
+.mock-qr-copy p{font-size:9px;line-height:1.5;color:#aaa8b5;margin:8px 0 0}
+.mock-payment-warning{display:flex;flex-direction:column;gap:3px;margin-top:13px;padding:10px 12px;border:1px solid #775244;border-radius:10px;background:#332622}
+.mock-payment-warning b{font-size:10px;color:#ffc1aa}
+.mock-payment-warning span{font-size:9px;color:#d8b9ad;line-height:1.55}
+@media(max-width:560px){.payment-method-grid{grid-template-columns:1fr}.mock-account-grid{grid-template-columns:1fr 1fr}.mock-qr-layout{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -605,19 +633,49 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
           <div class="payment-step-heading">
             <span class="eyebrow">STEP 2 · PAYMENT</span>
             <h3>ชำระเงินเพื่อยืนยันการสมัคร</h3>
-            <p>ตรวจสอบรายการและยอดชำระสุทธิ ก่อนโอนเงินตามรายละเอียดบัญชีของ ADCADEMY</p>
+            <p>ตรวจสอบยอดชำระและเลือกช่องทางตัวอย่างสำหรับดูขั้นตอนการโอน</p>
           </div>
           <div class="payment-order-card">
             <div class="payment-order-top"><b>สรุปคำสั่งสมัคร</b><span id="paymentOrderReference">DEMO ORDER</span></div>
             <div id="individualPaymentSummary"></div>
           </div>
           <div class="bank-payment-card">
-            <div class="bank-payment-title"><span>฿</span><div><b>ชำระผ่านบัญชีธนาคาร</b><small>Bank Transfer</small></div></div>
-            <div class="bank-placeholder">
-              <b>ข้อมูลบัญชีรับชำระยังไม่ถูกตั้งค่า</b>
-              <p>ก่อนเปิดใช้งานจริง ให้ทีม Finance ใส่ชื่อบัญชี ธนาคาร เลขที่บัญชี และ QR รับชำระที่ได้รับอนุมัติในระบบ</p>
-              <small>Demo นี้ยังไม่มีบัญชีธนาคารจริง กรุณาอย่าโอนเงินจากข้อมูลในหน้านี้</small>
+            <div class="bank-payment-title"><span>฿</span><div><b>เลือกช่องทางชำระเงิน</b><small>Payment Channels · Mockup</small></div><span class="mock-pill">DEMO ONLY</span></div>
+            <div class="payment-method-grid" role="group" aria-label="เลือกช่องทางชำระเงินตัวอย่าง">
+              <label class="payment-method-option">
+                <input type="radio" name="paymentMethod" value="bank" checked>
+                <span class="payment-method-icon">🏦</span>
+                <span><b>โอนผ่านบัญชีธนาคาร</b><small>Bank Transfer</small></span>
+              </label>
+              <label class="payment-method-option">
+                <input type="radio" name="paymentMethod" value="promptpay">
+                <span class="payment-method-icon">▦</span>
+                <span><b>พร้อมเพย์ / QR</b><small>PromptPay QR</small></span>
+              </label>
             </div>
+            <div class="payment-channel-detail" id="bankMockDetails">
+              <div class="mock-channel-label">บัญชีธนาคารตัวอย่าง · ไม่ใช่บัญชีจริง</div>
+              <div class="mock-account-grid">
+                <div><small>ธนาคาร</small><b>ธนาคารตัวอย่าง (Mock Bank)</b></div>
+                <div><small>ชื่อบัญชี</small><b>ADCADEMY — MOCKUP ONLY</b></div>
+                <div><small>เลขที่บัญชี</small><b class="mock-account-number">XXX-X-XXXXX-X</b></div>
+                <div><small>สาขา</small><b>สำนักงานใหญ่ (ตัวอย่าง)</b></div>
+              </div>
+            </div>
+            <div class="payment-channel-detail hidden" id="promptpayMockDetails">
+              <div class="mock-qr-layout">
+                <div class="mock-qr-placeholder" aria-label="พื้นที่ QR ตัวอย่างที่ไม่สามารถสแกนได้">
+                  <span>QR</span><b>DEMO</b><small>NOT SCANNABLE</small>
+                </div>
+                <div class="mock-qr-copy">
+                  <div class="mock-channel-label">พร้อมเพย์ตัวอย่าง · ไม่ใช่หมายเลขจริง</div>
+                  <small>หมายเลขพร้อมเพย์</small>
+                  <b class="mock-account-number">XXX-XXX-XXXX</b>
+                  <p>พื้นที่นี้แสดงตำแหน่ง QR สำหรับหน้าจริงเท่านั้น ยังไม่ได้เชื่อมต่อ QR รับชำระ</p>
+                </div>
+              </div>
+            </div>
+            <div class="mock-payment-warning"><b>⚠ ใช้สำหรับทดสอบหน้าจอเท่านั้น</b><span>ข้อมูลบัญชีและ QR ทั้งหมดเป็นข้อมูลสมมติ ไม่สามารถใช้โอนหรือสแกนจ่ายเงินจริงได้ กรุณาอย่าโอนเงินจริง</span></div>
           </div>
           <div class="notice-inline"><span class="notice-icon">i</span><p>หลังโอนเงินแล้ว ให้กรอกวันที่และจำนวนเงิน พร้อมแนบสลิปด้านล่าง จากนั้น Accounting จะตรวจสอบก่อนยืนยันที่นั่ง</p></div>
           <div class="payment-step-actions">
@@ -1075,6 +1133,11 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   $("detailAsk").addEventListener("click",()=>{window.location.href="mailto:academy@adaddict.co?subject="+encodeURIComponent("สอบถามหลักสูตร "+$("detailTitle").textContent);});
   $("invoiceType").addEventListener("change",()=>$("taxFields").classList.toggle("hidden",$("invoiceType").value!=="company"));
   $("slipFile").addEventListener("change",()=>{$("slipName").textContent=$("slipFile").files[0]?"เลือกไฟล์แล้ว: "+$("slipFile").files[0].name+" · ยังไม่ได้อัปโหลด":"ยังไม่ได้เลือกไฟล์ · Demo ยังไม่อัปโหลดไฟล์";});
+  document.querySelectorAll('input[name="paymentMethod"]').forEach(el=>el.addEventListener("change",()=>{
+    const isPromptPay=el.value==="promptpay"&&el.checked;
+    $("bankMockDetails").classList.toggle("hidden",isPromptPay);
+    $("promptpayMockDetails").classList.toggle("hidden",!isPromptPay);
+  }));
   $("checkCode").addEventListener("click",()=>{
     const code=value("memberCode");
     $("codeResult").textContent=code?"รับรหัสแล้ว แต่ยังยืนยันสิทธิ์หรือส่วนลดไม่ได้ใน Demo ต้องตรวจอีเมลเดิมและประวัติผู้เรียนกับฐานข้อมูลก่อน":"กรุณากรอก Promotion Code ก่อน";
@@ -1120,8 +1183,10 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     if(!required(["paymentRef","transferDate","transferAmount"]))return;
     if(!$("slipFile").files[0]){alert("กรุณาเลือกไฟล์หลักฐานการโอน");$("slipFile").focus();return;}
     const file=$("slipFile").files[0];
-    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nชื่อผู้สมัคร: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมลผู้สมัคร: "+value("selfEmail")+"\nโทรศัพท์: "+value("selfPhone")+"\nหลักสูตร/จำนวนผู้เรียน:\n"+buildCartPlainText()+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nกรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
-    const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>อีเมล:</b> "+escapeHtml(value("selfEmail"))+"<br><b>โทรศัพท์:</b> "+escapeHtml(value("selfPhone"))+"<br><b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
+    const chosenPaymentMethod=document.querySelector('input[name="paymentMethod"]:checked')?.value||"bank";
+    const paymentMethodLabel=chosenPaymentMethod==="promptpay"?"พร้อมเพย์ / QR (Mockup)":"โอนผ่านบัญชีธนาคาร (Mockup)";
+    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nชื่อผู้สมัคร: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมลผู้สมัคร: "+value("selfEmail")+"\nโทรศัพท์: "+value("selfPhone")+"\nหลักสูตร/จำนวนผู้เรียน:\n"+buildCartPlainText()+"\nช่องทางชำระเงินที่เลือก: "+paymentMethodLabel+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nหมายเหตุ: ช่องทางและข้อมูลรับชำระในหน้าเว็บเป็น Mockup ไม่ใช่บัญชีจริง กรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
+    const detail="<b>ช่องทางที่เลือก:</b> "+escapeHtml(paymentMethodLabel)+"<br><b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>อีเมล:</b> "+escapeHtml(value("selfEmail"))+"<br><b>โทรศัพท์:</b> "+escapeHtml(value("selfPhone"))+"<br><b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ช่องทางรับชำระเป็นข้อมูลสมมติ ไม่ใช่บัญชีจริง และยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
     pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
     openModal("เตรียมแจ้งชำระแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง แล้วส่งให้ Accounting ตรวจสอบยอดเงินจริง",detail,body);
   });
