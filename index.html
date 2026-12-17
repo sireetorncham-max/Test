@@ -280,6 +280,64 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
 @media(max-width:900px){.register-layout{grid-template-columns:1fr}.side{position:static;order:0}.detail-columns{grid-template-columns:1fr}.detail-aside{position:static}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.side-divider{display:none}.side h4,.side-payment,.sidehint{grid-column:2}.side-top{grid-row:span 4}}
 @media(max-width:620px){.topin{padding:11px 15px;min-height:62px}.brand{font-size:13px}.nav{gap:6px}.nav a:not(.contact){display:none}.nav .contact{font-size:10px;padding:8px 11px}.wrap{padding:20px 13px 46px}.section{margin-top:19px}.section-title h2{font-size:21px}.detail-shell{padding:13px}.detail-head{align-items:flex-start}.detail-hero{padding:22px 19px}.detail-hero h2{font-size:29px}.detail-hero p{font-size:12px}.detail-facts{grid-template-columns:1fr 1fr;gap:8px}.detail-fact{padding:10px}.detail-fact b{font-size:12px}.detail-card{padding:15px}.detail-columns{gap:10px}.main{padding:16px 13px}.form-intro h3{font-size:19px}.choice-grid{grid-template-columns:1fr;padding:5px}.choice{min-height:70px}.choice small{margin-left:34px}.path-flow{grid-template-columns:1fr;gap:7px}.path-step{min-height:0;padding:10px 12px}.path-step small{display:block}.fields{grid-template-columns:1fr;gap:12px}.field.full{grid-column:auto}.side{display:block;padding:16px}.side-divider{display:block}.side h4,.side-payment,.sidehint{grid-column:auto}.actions{flex-direction:column}.actions .btn{width:100%}.footer{flex-direction:column}.chat-launcher{right:13px;bottom:13px}.chat-widget{right:13px;bottom:72px}}
 
+
+/* Course configurator / live price summary */
+.configurator-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:14px;align-items:start}
+.course-configurator{margin:0 0 23px;padding:22px;border:1px solid #343f4e;border-radius:18px;background:linear-gradient(135deg,#191f29,#151a23)}
+.configurator-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:17px}
+.configurator-heading h3{font-size:19px;color:#fff;margin:5px 0 3px}
+.configurator-heading p{font-size:11px;color:#aeb8c5;margin:0}
+.configurator-tag{flex:none;border:1px solid #4a5260;border-radius:999px;padding:6px 10px;color:#d4dbe4;font-size:9px;letter-spacing:.1em}
+.config-course-list{display:grid;gap:10px}
+.config-course{border:1px solid #394555;border-radius:14px;background:#202734;padding:15px;transition:border-color .16s,background .16s}
+.config-course.selected{border-color:#f29a78;background:#29232a;box-shadow:inset 0 0 0 1px #f29a7820}
+.config-course-top,.config-course-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.config-course-name{display:flex;align-items:flex-start;gap:10px;cursor:pointer;min-width:0}
+.config-course-name input{width:18px;height:18px;min-height:18px;flex:none;margin:2px 0 0;accent-color:#f29a78}
+.config-course-name span{display:flex;flex-direction:column;gap:3px}
+.config-course-name b{font-size:13px;color:#fff}
+.config-course-name small{font-size:10px;color:#aab5c4}
+.config-price{font-size:10px;font-weight:700;color:#ffc09f;text-align:right;white-space:nowrap}
+.config-course-bottom{padding-top:13px;margin-top:12px;border-top:1px solid #3a4554}
+.config-price-label{font-size:10px;color:#929eae}
+.qty-control{display:flex;align-items:center;gap:7px}
+.qty-control button{width:29px;height:29px;border:1px solid #4a5667;border-radius:8px;background:#2a3341;color:#fff;font-size:17px;line-height:1}
+.qty-control button:disabled{opacity:.35;cursor:not-allowed}
+.qty-control input{width:50px;min-height:31px;height:31px;padding:3px;text-align:center;font-size:12px;font-weight:800;border-radius:8px;background:#111720}
+.qty-control input::-webkit-inner-spin-button,.qty-control input::-webkit-outer-spin-button{opacity:1}
+.config-promo{margin-top:2px}
+.config-help{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border:1px solid #333f4d;border-radius:11px;background:#1c232e}
+.config-help>span{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:50%;background:#3a302e;color:#ffb49a;font-size:10px;font-weight:800}
+.config-help p{font-size:10px;color:#aeb8c5;line-height:1.6;margin:0}
+.cart-summary{position:sticky;top:92px;border:1px solid #465064;border-radius:15px;padding:17px;background:#222a37;color:#f7f4ef}
+.cart-summary-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.cart-summary-head h4{font-size:15px;margin:3px 0 0;color:#fff}
+.cart-count{border-radius:999px;padding:5px 8px;background:#343d4c;color:#dce2e9;font-size:9px;white-space:nowrap}
+.cart-selected-list{display:grid;gap:8px;padding-bottom:13px;border-bottom:1px solid #424c5c}
+.cart-empty{font-size:11px;color:#aeb8c5;padding:10px 0}
+.cart-line{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cart-line b{display:block;font-size:11px;color:#f3f1ed}
+.cart-line small{display:block;font-size:10px;color:#aeb8c5;margin-top:2px}
+.cart-line strong{font-size:11px;color:#fff;text-align:right;white-space:nowrap}
+.cart-breakdown{padding-top:8px}
+.cart-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0;font-size:10px;color:#b6c0cd}
+.cart-row b{color:#f4f2ed;font-size:11px;text-align:right}
+.cart-wht{align-items:flex-start}
+.cart-wht b{max-width:145px;font-size:9px;color:#b6c0cd;font-weight:500}
+.cart-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding-top:13px;border-top:1px solid #465064;font-size:12px;font-weight:800;color:#fff}
+.cart-total b{font-size:21px;color:#ffb18e;white-space:nowrap}
+.cart-total-caption{font-size:9px;line-height:1.55;color:#929eae;margin:8px 0 0}
+.cart-status{padding:10px 11px;margin-top:12px;border-radius:10px;background:#2d3543;border:1px solid #465064;color:#d9dfe7;font-size:10px;line-height:1.6}
+.cart-status.pending{background:#342c2a;border-color:#665044;color:#f1c8b4}
+.cart-status.ready{background:#233831;border-color:#3f6657;color:#bde5d3}
+.cart-continue{width:100%;margin-top:12px;min-height:46px}
+.cart-continue:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.cart-version{font-size:9px;color:#828f9f;text-align:center;margin:8px 0 0}
+.selected-cart-preview{margin:-3px 0 16px;padding:11px 13px;border:1px solid #394555;border-radius:11px;background:#202734;color:#d9e0e8;font-size:11px;line-height:1.65}
+.selected-cart-preview b{color:#fff}
+@media(max-width:900px){.configurator-grid{grid-template-columns:1fr}.cart-summary{position:static}}
+@media(max-width:620px){.course-configurator{padding:14px}.configurator-heading{flex-direction:column;gap:8px}.configurator-heading h3{font-size:17px}.config-course{padding:12px}.config-course-name b{font-size:12px}.config-price{font-size:9px}.cart-summary{padding:14px}.cart-total b{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -338,6 +396,86 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
 
 <section class="section" id="register">
   <div class="section-title"><div><h2>สมัครเรียน</h2><p>เลือกประเภทผู้สมัคร แล้วกรอกข้อมูลที่จำเป็น</p></div><span class="tag">REGISTRATION</span></div>
+
+  <div class="course-configurator" id="courseConfigurator">
+    <div class="configurator-heading">
+      <div>
+        <span class="eyebrow">BUILD YOUR COURSE PLAN</span>
+        <h3>เลือกหลักสูตรและจำนวนผู้เรียน</h3>
+        <p>เพิ่มได้มากกว่าหนึ่งหลักสูตร แล้วปรับจำนวนผู้เรียนแยกแต่ละหลักสูตรได้เลย</p>
+      </div>
+      <span class="configurator-tag">PRICE PREVIEW</span>
+    </div>
+    <div class="configurator-grid">
+      <div class="config-course-list">
+        <article class="config-course" data-course-card="school-of-strategist">
+          <div class="config-course-top">
+            <label class="config-course-name" for="pickSOS">
+              <input id="pickSOS" type="checkbox" data-cart-check="school-of-strategist">
+              <span><b>School of Strategist</b><small>Marketing Strategy · Onsite · 6 วัน</small></span>
+            </label>
+            <span class="config-price" data-course-price="school-of-strategist">รออนุมัติราคา</span>
+          </div>
+          <div class="config-course-bottom">
+            <span class="config-price-label">ราคาต่อผู้เรียน</span>
+            <div class="qty-control">
+              <button type="button" data-cart-step="-1" data-course="school-of-strategist" aria-label="ลดจำนวน School of Strategist">−</button>
+              <input id="qtySOS" type="number" min="0" max="50" step="1" value="0" inputmode="numeric" data-cart-qty="school-of-strategist" aria-label="จำนวนผู้เรียน School of Strategist">
+              <button type="button" data-cart-step="1" data-course="school-of-strategist" aria-label="เพิ่มจำนวน School of Strategist">+</button>
+            </div>
+          </div>
+        </article>
+        <article class="config-course" data-course-card="chatgpt-ai-marketing">
+          <div class="config-course-top">
+            <label class="config-course-name" for="pickAI">
+              <input id="pickAI" type="checkbox" data-cart-check="chatgpt-ai-marketing">
+              <span><b>ChatGPT &amp; AI Marketing</b><small>AI for Marketing · รายละเอียดรอบเรียนสอบถามทีมงาน</small></span>
+            </label>
+            <span class="config-price" data-course-price="chatgpt-ai-marketing">รออนุมัติราคา</span>
+          </div>
+          <div class="config-course-bottom">
+            <span class="config-price-label">ราคาต่อผู้เรียน</span>
+            <div class="qty-control">
+              <button type="button" data-cart-step="-1" data-course="chatgpt-ai-marketing" aria-label="ลดจำนวน ChatGPT & AI Marketing">−</button>
+              <input id="qtyAI" type="number" min="0" max="50" step="1" value="0" inputmode="numeric" data-cart-qty="chatgpt-ai-marketing" aria-label="จำนวนผู้เรียน ChatGPT & AI Marketing">
+              <button type="button" data-cart-step="1" data-course="chatgpt-ai-marketing" aria-label="เพิ่มจำนวน ChatGPT & AI Marketing">+</button>
+            </div>
+          </div>
+        </article>
+        <details class="progressive config-promo">
+          <summary><span><b>มี Promotion / Alumni / Partner Code?</b><small>กรอกได้ ระบบจะใช้ส่วนลดเมื่อ Code ผ่านเงื่อนไขที่อนุมัติ</small></span><span class="summary-plus">＋</span></summary>
+          <div class="progressive-body">
+            <div class="field" style="padding-top:14px">
+              <label for="cartPromoCode">Promotion Code</label>
+              <input id="cartPromoCode" autocomplete="off" placeholder="กรอกรหัสที่ได้รับ">
+              <span class="help" id="cartPromoStatus">ยังไม่มี Code ที่เปิดใช้ใน Price Rules</span>
+            </div>
+          </div>
+        </details>
+        <div class="config-help"><span>i</span><p>จำนวนที่เลือกจะถูกแนบไปกับคำขอสมัครหรือขอใบเสนอราคา ไม่ต้องกรอกจำนวนซ้ำในฟอร์ม</p></div>
+      </div>
+      <aside class="cart-summary" aria-live="polite">
+        <div class="cart-summary-head">
+          <div><span class="side-kicker">YOUR SELECTION</span><h4>สรุปรายการและราคา</h4></div>
+          <span class="cart-count" id="cartCount">0 รายการ</span>
+        </div>
+        <div class="cart-selected-list" id="cartSelectedList"><div class="cart-empty">เลือกหลักสูตรทางซ้ายเพื่อเริ่มคำนวณ</div></div>
+        <div class="cart-breakdown">
+          <div class="cart-row"><span>รวมก่อนส่วนลด</span><b id="cartSubtotal">—</b></div>
+          <div class="cart-row"><span>ส่วนลด</span><b id="cartDiscount">—</b></div>
+          <div class="cart-row"><span>ราคาหลังหักส่วนลด</span><b id="cartNet">—</b></div>
+          <div class="cart-row"><span id="cartVatLabel">VAT 7%</span><b id="cartVat">—</b></div>
+          <div class="cart-row cart-wht"><span>ภาษีหัก ณ ที่จ่าย (ถ้ามี)</span><b id="cartWht">ตรวจสอบตามเงื่อนไข</b></div>
+          <div class="cart-total"><span>ยอดรวมเบื้องต้น</span><b id="cartTotal">—</b></div>
+          <p class="cart-total-caption">ยอดรวมแสดง VAT แล้ว ส่วน WHT จะพิจารณาแยกตามเงื่อนไขของผู้ชำระและเอกสารจริง</p>
+        </div>
+        <div class="cart-status" id="cartStatus">เลือกหลักสูตรและจำนวนผู้เรียนเพื่อดูสรุปราคา</div>
+        <button class="btn primary cart-continue" id="cartContinue" type="button" disabled>ดำเนินการต่อ <span>→</span></button>
+        <p class="cart-version" id="cartVersion">Price Rules · Loading</p>
+      </aside>
+    </div>
+  </div>
+  
   <div class="register-layout">
     <section class="card main">
       <div class="form-intro">
@@ -345,7 +483,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
         <h3>สมัครเรียนกับ ADCADEMY</h3>
         <p>เริ่มต้นด้วยการเลือกว่าคุณสมัครในนามบุคคลหรือบริษัท</p>
       </div>
-      <div class="choice-grid" role="tablist" aria-label="ประเภทผู้สมัคร">
+      <div class="choice-grid" id="applicantTypePicker" role="tablist" aria-label="ประเภทผู้สมัคร">
         <button class="choice active" id="tabSelf" type="button" role="tab" aria-selected="true" aria-controls="selfFlow">
           <span class="choice-label"><span class="choice-number">01</span><b>บุคคลทั่วไป</b></span>
           <small>สมัครด้วยตนเองและชำระเงินผ่านการโอน</small>
@@ -365,12 +503,13 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
         <div class="form-head">
           <h3>ข้อมูลผู้สมัคร</h3><p>ช่องที่มีเครื่องหมาย * จำเป็นต้องกรอก</p>
         </div>
+        <div class="selected-cart-preview" id="selfCartPreview">รายการหลักสูตรจะแสดงที่นี่</div>
         <div class="fields">
           <div class="field"><label for="selfFirst">ชื่อ <span class="red">*</span></label><input id="selfFirst" autocomplete="given-name" placeholder="ชื่อจริง"></div>
           <div class="field"><label for="selfLast">นามสกุล <span class="red">*</span></label><input id="selfLast" autocomplete="family-name" placeholder="นามสกุล"></div>
           <div class="field"><label for="selfEmail">อีเมล <span class="red">*</span></label><input id="selfEmail" type="email" autocomplete="email" placeholder="name@email.com"><span class="help">ใช้สำหรับรับรายละเอียดการสมัครและชำระเงิน</span></div>
           <div class="field"><label for="selfPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="selfPhone" type="tel" autocomplete="tel" placeholder="08X-XXX-XXXX"></div>
-          <div class="field"><label for="selfCourse">หลักสูตร</label><select id="selfCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option></select></div>
+          <div class="hidden" aria-hidden="true"><select id="selfCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option></select></div>
           <div class="field"><label for="selfCohort">รอบเรียนที่สนใจ</label><select id="selfCohort"><option value="pending">สอบถามรอบเรียนกับทีมงาน</option></select><span class="help">ทีมงานจะแจ้งรอบที่เปิดรับทางอีเมล</span></div>
         </div>
 
@@ -447,14 +586,15 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
         <div class="form-head">
           <h3>ข้อมูลบริษัทและผู้ประสานงาน</h3><p>ขอข้อมูลเบื้องต้นเพื่อให้ทีมงานติดต่อกลับและจัดทำใบเสนอราคา</p>
         </div>
+        <div class="selected-cart-preview" id="corpCartPreview">รายการหลักสูตรจะแสดงที่นี่</div>
         <div class="fields">
           <div class="field"><label for="corpName">ชื่อบริษัท <span class="red">*</span></label><input id="corpName" autocomplete="organization" placeholder="ชื่อนิติบุคคล"></div>
           <div class="field"><label for="corpContact">ชื่อผู้ประสานงาน <span class="red">*</span></label><input id="corpContact" autocomplete="name" placeholder="ชื่อ–นามสกุล"></div>
           <div class="field"><label for="corpEmail">อีเมล <span class="red">*</span></label><input id="corpEmail" type="email" autocomplete="email" placeholder="contact@company.com"></div>
           <div class="field"><label for="corpPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="corpPhone" type="tel" autocomplete="tel" placeholder="เบอร์ที่ติดต่อได้"></div>
-          <div class="field"><label for="corpCourse">หลักสูตรที่สนใจ</label><select id="corpCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option><option>ต้องการคำแนะนำก่อนเลือก</option></select></div>
+          <div class="hidden" aria-hidden="true"><select id="corpCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option><option>ต้องการคำแนะนำก่อนเลือก</option></select></div>
           <div class="field"><label for="corpCohort">รอบเรียนที่สนใจ</label><select id="corpCohort"><option>สอบถามรอบเรียนกับทีมงาน</option><option>ขอให้ AE แนะนำรอบที่เหมาะสม</option></select></div>
-          <div class="field"><label for="corpSeats">จำนวนผู้เรียน</label><select id="corpSeats"><option selected>ยังไม่แน่ใจ</option><option>1 คน</option><option>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option></select></div>
+          <div class="hidden" aria-hidden="true"><select id="corpSeats"><option selected>ยังไม่แน่ใจ</option><option>1 คน</option><option>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option></select></div>
           <div class="field"><label for="corpNote">รายละเอียดเพิ่มเติม (ถ้ามี)</label><input id="corpNote" placeholder="เช่น ต้องการอบรมเป็นกลุ่ม"></div>
         </div>
 
@@ -571,6 +711,175 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     return true;
   }
   function mailto(body,subject){return "mailto:"+recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+
+  // Centralized approved Price Rules are loaded from price-config.json.
+  const fallbackPriceRules={
+    version:"unavailable",
+    vat:{rate:0.07,label:"VAT 7%",validThrough:"2027-09-30"},
+    courses:[
+      {id:"school-of-strategist",name:"School of Strategist",unitPrice:null,priceStatus:"pending_approval"},
+      {id:"chatgpt-ai-marketing",name:"ChatGPT & AI Marketing",unitPrice:null,priceStatus:"pending_approval"}
+    ],
+    volumeDiscounts:[],promotionCodes:[]
+  };
+  let priceRules=JSON.parse(JSON.stringify(fallbackPriceRules));
+  const cart={ "school-of-strategist":0, "chatgpt-ai-marketing":0 };
+  const cartNames={"school-of-strategist":"School of Strategist","chatgpt-ai-marketing":"ChatGPT & AI Marketing"};
+  const money=n=>"฿"+Number(n||0).toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const cartEntries=()=>Object.keys(cart).filter(id=>cart[id]>0).map(id=>{
+    const rule=(priceRules.courses||[]).find(c=>c.id===id)||{};
+    return {id,name:rule.name||cartNames[id],quantity:cart[id],unitPrice:rule.unitPrice,priceStatus:rule.priceStatus};
+  });
+  const cartSeatCount=()=>cartEntries().reduce((sum,item)=>sum+item.quantity,0);
+  function calculateCart(){
+    const items=cartEntries();
+    const ready=items.length>0&&items.every(x=>x.priceStatus==="approved"&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice))&&Number(x.unitPrice)>=0);
+    const result={items,ready,seatCount:cartSeatCount(),subtotal:null,discount:0,discountLabel:"ยังไม่มีส่วนลดที่อนุมัติ",net:null,vat:null,total:null};
+    if(!ready)return result;
+    result.subtotal=items.reduce((sum,x)=>sum+Number(x.unitPrice)*x.quantity,0);
+    const eligible=(priceRules.volumeDiscounts||[]).filter(r=>r.status==="approved"&&result.seatCount>=Number(r.minTotalSeats||0));
+    let volumeDiscount=0,volumeLabel="";
+    if(eligible.length){
+      const rule=eligible.sort((a,b)=>Number(b.value||0)-Number(a.value||0))[0];
+      volumeDiscount=rule.type==="percent"?result.subtotal*Number(rule.value||0)/100:Number(rule.value||0);
+      volumeDiscount=Math.min(result.subtotal,Math.max(0,volumeDiscount));
+      volumeLabel=rule.label||"ส่วนลดตามจำนวนผู้เรียน";
+    }
+    const code=($("cartPromoCode")?.value||$("memberCode")?.value||"").trim().toUpperCase();
+    const promo=(priceRules.promotionCodes||[]).find(r=>String(r.code||"").toUpperCase()===code&&r.status==="approved"&&!r.requiresEligibilityVerification);
+    let promoDiscount=0,promoLabel="";
+    if(promo){
+      promoDiscount=promo.type==="percent"?result.subtotal*Number(promo.value||0)/100:Number(promo.value||0);
+      promoDiscount=Math.min(result.subtotal,Math.max(0,promoDiscount));
+      promoLabel=promo.label||"Promotion Code";
+    }
+    if(promo&&promo.stackable){
+      result.discount=Math.min(result.subtotal,volumeDiscount+promoDiscount);
+      result.discountLabel=[volumeLabel,promoLabel].filter(Boolean).join(" + ")||"ส่วนลด";
+    }else if(promoDiscount>volumeDiscount){
+      result.discount=promoDiscount;result.discountLabel=promoLabel;
+    }else if(volumeDiscount>0){
+      result.discount=volumeDiscount;result.discountLabel=volumeLabel;
+    }
+    result.net=Math.max(0,result.subtotal-result.discount);
+    const rate=Number(priceRules.vat?.rate);
+    result.vat=Number.isFinite(rate)?result.net*rate:null;
+    result.total=result.vat===null?null:result.net+result.vat;
+    return result;
+  }
+  function renderCart(){
+    const calc=calculateCart();
+    document.querySelectorAll("[data-cart-check]").forEach(el=>{el.checked=cart[el.dataset.cartCheck]>0;});
+    document.querySelectorAll("[data-cart-qty]").forEach(el=>{
+      const id=el.dataset.cartQty;el.value=cart[id];
+      const card=document.querySelector('[data-course-card="'+id+'"]');
+      if(card)card.classList.toggle("selected",cart[id]>0);
+      const price=(priceRules.courses||[]).find(c=>c.id===id);
+      const priceEl=document.querySelector('[data-course-price="'+id+'"]');
+      if(priceEl)priceEl.textContent=price&&price.priceStatus==="approved"&&price.unitPrice!==null&&price.unitPrice!==undefined&&Number.isFinite(Number(price.unitPrice))?money(price.unitPrice)+" / คน":"รออนุมัติราคา";
+      document.querySelectorAll('[data-course="'+id+'"]').forEach(btn=>{btn.disabled=(Number(btn.dataset.cartStep)<0&&cart[id]<=0)||(Number(btn.dataset.cartStep)>0&&cart[id]>=50);});
+    });
+    $("cartCount").textContent=calc.items.length+" หลักสูตร · "+calc.seatCount+" ที่นั่ง";
+    $("cartSelectedList").innerHTML=calc.items.length?calc.items.map(x=>{
+      const priceReady=x.priceStatus==="approved"&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice));
+      const lineTotal=priceReady?money(Number(x.unitPrice)*x.quantity):"รอราคา";
+      return "<div class='cart-line'><div><b>"+escapeHtml(x.name)+"</b><small>"+x.quantity+" คน"+(priceReady?" × "+money(x.unitPrice)+" / คน":" · ราคาต่อคนรออนุมัติ")+"</small></div><strong>"+lineTotal+"</strong></div>";
+    }).join(""):"<div class='cart-empty'>เลือกหลักสูตรทางซ้ายเพื่อเริ่มคำนวณ</div>";
+    const dash="—",pending="รออนุมัติราคา";
+    $("cartSubtotal").textContent=calc.ready?money(calc.subtotal):(calc.items.length?pending:dash);
+    $("cartDiscount").textContent=calc.ready?(calc.discount>0?"− "+money(calc.discount):"฿0.00"):(calc.items.length?"รอ Price Rule":dash);
+    $("cartNet").textContent=calc.ready?money(calc.net):(calc.items.length?pending:dash);
+    $("cartVatLabel").textContent=priceRules.vat?.label||"VAT";
+    $("cartVat").textContent=calc.ready&&calc.vat!==null?money(calc.vat):(calc.items.length?pending:dash);
+    $("cartTotal").textContent=calc.ready&&calc.total!==null?money(calc.total):(calc.items.length?pending:dash);
+    $("cartPromoStatus").textContent=($("cartPromoCode").value.trim()||$("memberCode").value.trim())?
+      (calc.ready&&calc.discount>0?"ใช้ส่วนลดตาม Price Rule ที่อนุมัติแล้ว":"รับ Code แล้ว แต่ยังไม่พบสิทธิ์ส่วนลดที่อนุมัติในระบบ"):
+      "ใส่ Code ได้ ระบบจะใช้ส่วนลดเมื่อ Code ผ่านเงื่อนไขที่อนุมัติ";
+    $("cartStatus").className="cart-status "+(calc.ready?"ready":(calc.items.length?"pending":""));
+    $("cartStatus").textContent=!calc.items.length?
+      "เลือกหลักสูตรและจำนวนผู้เรียนเพื่อดูสรุปราคา":
+      calc.ready?
+      "คำนวณจาก Price Rules เวอร์ชัน "+(priceRules.version||"ปัจจุบัน")+" แล้ว สามารถส่งคำขอพร้อมรายละเอียดราคาได้":
+      "รายการที่เลือกบันทึกในคำขอได้แล้ว แต่ราคาต่อคนยังรอ Finance อนุมัติ จึงยังไม่แสดงยอดสมมติ";
+    $("cartContinue").disabled=!calc.items.length;
+    $("cartContinue").textContent=calc.items.length?"ไปเลือกประเภทผู้สมัครและกรอกข้อมูล →":"เลือกหลักสูตรก่อนดำเนินการต่อ";
+    $("cartVersion").textContent="Price Rules · "+(priceRules.version||"ยังไม่ระบุเวอร์ชัน")+" · VAT อ้างอิงอัตรา 7% ถึง 30 ก.ย. 2570";
+    const preview=calc.items.length?"<b>รายการที่เลือก:</b> "+calc.items.map(x=>escapeHtml(x.name)+" × "+x.quantity).join(" · "):"ยังไม่ได้เลือกรายการหลักสูตร";
+    if($("selfCartPreview"))$("selfCartPreview").innerHTML=preview;
+    if($("corpCartPreview"))$("corpCartPreview").innerHTML=preview;
+    if(calc.items.length){
+      const first=calc.items[0].name;
+      if([...$("selfCourse").options].some(o=>o.value===first))$("selfCourse").value=first;
+      if([...$("corpCourse").options].some(o=>o.value===first))$("corpCourse").value=first;
+    }
+  }
+  function setCartQuantity(id,value){
+    if(!(id in cart))return;
+    cart[id]=Math.max(0,Math.min(50,Math.floor(Number(value)||0)));
+    renderCart();
+  }
+  function buildCartPlainText(){
+    const calc=calculateCart();
+    if(!calc.items.length)return "ยังไม่ได้เลือกรายการหลักสูตร";
+    const rows=calc.items.map(x=>{
+      const ready=x.priceStatus==="approved"&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice));
+      return "- "+x.name+" × "+x.quantity+" คน"+(ready?" · "+money(x.unitPrice)+" / คน · รวม "+money(Number(x.unitPrice)*x.quantity):" · รอราคาอนุมัติ");
+    });
+    const lines=["รายการหลักสูตรและจำนวนผู้เรียน:",...rows];
+    if(calc.ready){
+      lines.push("รวมก่อนส่วนลด: "+money(calc.subtotal));
+      lines.push("ส่วนลด ("+(calc.discountLabel||"ไม่มีส่วนลด")+"): -"+money(calc.discount));
+      lines.push("ราคาหลังหักส่วนลด: "+money(calc.net));
+      lines.push((priceRules.vat?.label||"VAT")+": "+money(calc.vat));
+      lines.push("ยอดรวมเบื้องต้น: "+money(calc.total));
+    }else{
+      lines.push("ราคา ส่วนลด VAT และยอดรวม: รอ Finance อนุมัติ Price Rules");
+    }
+    lines.push("ภาษีหัก ณ ที่จ่าย: ยังไม่หักในยอดประมาณการ · ตรวจสอบแยกตามเงื่อนไข");
+    lines.push("Price Rules Version: "+(priceRules.version||"ไม่ระบุ"));
+    return lines.join("\n");
+  }
+  function buildCartHtml(){
+    const calc=calculateCart();
+    if(!calc.items.length)return "ยังไม่ได้เลือกรายการหลักสูตร";
+    let html=calc.items.map(x=>"<div>"+escapeHtml(x.name)+" × "+x.quantity+" คน</div>").join("");
+    if(calc.ready){
+      html+="<hr><div>รวมก่อนส่วนลด: "+money(calc.subtotal)+"</div>";
+      html+="<div>ส่วนลด: −"+money(calc.discount)+"</div><div>ราคาหลังหักส่วนลด: "+money(calc.net)+"</div>";
+      html+="<div>"+escapeHtml(priceRules.vat?.label||"VAT")+": "+money(calc.vat)+"</div><b>ยอดรวมเบื้องต้น: "+money(calc.total)+"</b>";
+    }else{
+      html+="<p>ราคาต่อคนและยอดรวมรอ Finance อนุมัติ Price Rules</p>";
+    }
+    html+="<p>ภาษีหัก ณ ที่จ่ายตรวจสอบแยกตามเงื่อนไข</p>";
+    return html;
+  }
+  async function loadPriceRules(){
+    try{
+      const response=await fetch("./price-config.json",{cache:"no-store"});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const config=await response.json();
+      if(!Array.isArray(config.courses)||!config.vat)throw new Error("Invalid Price Rules");
+      priceRules={...fallbackPriceRules,...config};
+    }catch(error){
+      priceRules=JSON.parse(JSON.stringify(fallbackPriceRules));
+    }
+    renderCart();
+  }
+  document.querySelectorAll("[data-cart-check]").forEach(el=>el.addEventListener("change",()=>{
+    setCartQuantity(el.dataset.cartCheck,el.checked?Math.max(1,cart[el.dataset.cartCheck]):0);
+  }));
+  document.querySelectorAll("[data-cart-step]").forEach(el=>el.addEventListener("click",()=>{
+    setCartQuantity(el.dataset.course,cart[el.dataset.course]+Number(el.dataset.cartStep));
+  }));
+  document.querySelectorAll("[data-cart-qty]").forEach(el=>el.addEventListener("change",()=>setCartQuantity(el.dataset.cartQty,el.value)));
+  $("cartPromoCode").addEventListener("input",()=>{if($("memberCode"))$("memberCode").value=$("cartPromoCode").value;renderCart();});
+  $("cartContinue").addEventListener("click",()=>{
+    if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");return;}
+    $("applicantTypePicker").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  loadPriceRules();
+  renderCart();
+
   function activateTab(tab){
     activeTab=tab;
     ["self","corp"].forEach(x=>{
@@ -672,11 +981,12 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     $("codeResult").className="help "+(code?"":"red");
   });
   $("sendSelf").addEventListener("click",()=>{
+    if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");$("courseConfigurator").scrollIntoView({behavior:"smooth"});return;}
     if(!required(["selfFirst","selfLast","selfEmail","selfPhone"]))return;
     if(!$("selfConsent").checked){alert("กรุณาอ่านประกาศความเป็นส่วนตัวและยินยอมให้ใช้ข้อมูลก่อนส่งคำขอ");return;}
     const isCompany=$("invoiceType").value==="company";
-    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nรอบเรียนที่สนใจ: "+value("selfCohort")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nอีเมลรับเอกสาร: "+(value("taxEmail")||"-")+"\nหัก ณ ที่จ่าย: "+($("selfWht").checked?"ขอให้เจ้าหน้าที่ตรวจสอบ":"ไม่ระบุ")+"\n\nDemo: นี่เป็นคำขอสมัครเท่านั้น ยังไม่มี Registration ID จริง ทีมงานต้องตรวจข้อมูลและส่งรายละเอียดบัญชี/ยอดชำระกลับทางอีเมล";
-    const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("selfCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("selfCohort"))+"<br><b>ประเภทใบกำกับ:</b> "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"<br><br><span class='red'>Demo: ยังไม่มี Registration ID หรือการบันทึกข้อมูล ระบบจริงจะส่งเลขอ้างอิงและยอดชำระทางอีเมลหลังรับคำขอ</span>";
+    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nรอบเรียนที่สนใจ: "+value("selfCohort")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nอีเมลรับเอกสาร: "+(value("taxEmail")||"-")+"\nหัก ณ ที่จ่าย: "+($("selfWht").checked?"ขอให้เจ้าหน้าที่ตรวจสอบ":"ไม่ระบุ")+"\n\n"+buildCartPlainText()+"\n\nDemo: นี่เป็นคำขอสมัครเท่านั้น ยังไม่มี Registration ID จริง ทีมงานต้องตรวจข้อมูลและส่งรายละเอียดบัญชี/ยอดชำระกลับทางอีเมล";
+    const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("selfCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("selfCohort"))+"<br><b>ประเภทใบกำกับ:</b> "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"<br><br><b>สรุปรายการและราคา:</b><br>"+buildCartHtml()+"<br><br><span class='red'>Demo: ยังไม่มี Registration ID หรือการบันทึกข้อมูล ระบบจริงจะส่งเลขอ้างอิงและยอดชำระทางอีเมลหลังรับคำขอ</span>";
     pendingMailSubject="ADCADEMY — Individual Registration Request";
     openModal("เตรียมคำขอสมัครแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่ง ทีมงานจะใช้ข้อมูลเพื่อติดต่อกลับและแจ้งรายละเอียดการชำระเงิน",detail,body);
   });
@@ -690,11 +1000,12 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     openModal("เตรียมแจ้งโอนแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง และกดส่งให้ทีมงาน จากนั้น Accounting ต้องตรวจยอดเงินจริง",detail,body);
   });
     $("sendCorp").addEventListener("click",()=>{
+    if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");$("courseConfigurator").scrollIntoView({behavior:"smooth"});return;}
     if(!required(["corpName","corpContact","corpEmail","corpPhone"]))return;
     if(!$("corpConsent").checked){alert("กรุณายินยอมให้ใช้ข้อมูลเพื่อจัดทำใบเสนอราคาและติดต่อกลับ");return;}
-    const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nหลักสูตร: "+value("corpCourse")+"\nรอบเรียน: "+value("corpCohort")+"\nจำนวนที่นั่ง: "+value("corpSeats")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
+    const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nรอบเรียนที่สนใจ: "+value("corpCohort")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\n"+buildCartPlainText()+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
     const missingBeforeQuote=[]; if(!value("corpTaxId"))missingBeforeQuote.push("เลขผู้เสียภาษี"); if(!value("corpBranch"))missingBeforeQuote.push("สาขา"); if(!value("corpAddress"))missingBeforeQuote.push("ที่อยู่ออกเอกสาร"); if(!value("corpAccEmail"))missingBeforeQuote.push("อีเมลฝ่ายบัญชี");
-    const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("corpCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("corpCohort"))+"<br><b>จำนวน:</b> "+escapeHtml(value("corpSeats"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
+    const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("corpCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("corpCohort"))+"<br><b>จำนวน:</b> "+escapeHtml(value("corpSeats"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>รายการหลักสูตรและราคา:</b><br>"+buildCartHtml()+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
     openModal("เตรียมคำขอใบเสนอราคาแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่งให้ทีม ADCADEMY ทีมงานจะติดต่อกลับเพื่อสอบถามรายละเอียดที่จำเป็น",detail+"<br><br><span class='red'>หมายเหตุ: ในหน้า Demo นี้ยังไม่มีการบันทึก Lead เข้าฐานข้อมูลหรือส่งต่อ AE อัตโนมัติ</span>",body);
   });
   $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,activeTab==="corp"?"ADCADEMY — Corporate Quotation Request":pendingMailSubject);});
