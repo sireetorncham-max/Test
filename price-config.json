@@ -1,38 +1,63 @@
 {
-  "version": "2026-12-17",
+  "version": "DEMO-2026-12-17",
   "currency": "THB",
   "vat": {
     "rate": 0.07,
     "label": "VAT 7%",
     "validThrough": "2027-09-30",
-    "enabled": null,
-    "status": "pending_accounting_approval",
-    "note": "Accounting must confirm ADCADEMY VAT registration and whether VAT should be charged before publishing totals."
+    "enabled": true,
+    "status": "demo",
+    "note": "Mockup assumption only. Confirm the provider VAT registration and the correct VAT treatment before production."
   },
   "withholdingTax": {
-    "enabled": false,
-    "note": "Do not estimate WHT automatically. Confirm applicability, base and rate with Accounting for each payer/payee case."
+    "enabled": true,
+    "rate": 0.03,
+    "label": "WHT 3%",
+    "taxableBase": "after_discount_before_vat",
+    "appliesWhen": "corporate_payer_selects_withholding",
+    "status": "demo",
+    "note": "Mockup assumption only. Actual withholding rate and applicability depend on payment type, payer, payee and remittance method; confirm with Accounting before production."
   },
   "courses": [
     {
       "id": "school-of-strategist",
       "name": "School of Strategist",
-      "unitPrice": null,
-      "priceStatus": "pending_approval",
-      "priceBasis": "per_person"
+      "unitPrice": 64500,
+      "priceStatus": "demo",
+      "priceBasis": "per_person",
+      "isMock": true
     },
     {
       "id": "chatgpt-ai-marketing",
       "name": "ChatGPT & AI Marketing",
-      "unitPrice": null,
-      "priceStatus": "pending_approval",
-      "priceBasis": "per_person"
+      "unitPrice": 32000,
+      "priceStatus": "demo",
+      "priceBasis": "per_person",
+      "isMock": true
     }
   ],
-  "volumeDiscounts": [],
+  "volumeDiscounts": [
+    {
+      "id": "demo-volume-3-4",
+      "label": "ส่วนลดกลุ่ม 3–4 คน (Demo)",
+      "minTotalSeats": 3,
+      "type": "percent",
+      "value": 5,
+      "status": "demo"
+    },
+    {
+      "id": "demo-volume-5-plus",
+      "label": "ส่วนลดกลุ่ม 5 คนขึ้นไป (Demo)",
+      "minTotalSeats": 5,
+      "type": "percent",
+      "value": 10,
+      "status": "demo"
+    }
+  ],
   "promotionCodes": [],
   "notes": {
-    "public": "Prices remain unpublished until Finance approves the price rules.",
-    "admin": "Set unitPrice in THB, set priceStatus to approved, and add approved volumeDiscounts or promotionCodes only after authorized approval."
-  }
+    "public": "DEMO MOCK PRICES ONLY — not ADCADEMY selling prices or a quotation. Replace with Finance-approved prices, discount rules, VAT status and withholding tax rules before production.",
+    "admin": "All unit prices and group discount tiers in this file are illustrative assumptions created only to test the configurator. Do not use for invoicing or customer quotations."
+  },
+  "mode": "mockup"
 }
