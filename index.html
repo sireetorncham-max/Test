@@ -222,6 +222,10 @@ select option{background:#17191f;color:#f6f3f7}
 .chat-widget-foot small{flex-basis:100%;font-size:9px;color:#858592}
 @media(max-width:560px){.chat-launcher{right:14px;bottom:14px}.chat-widget{right:14px;bottom:76px}}
 
+.method-note{margin:0 0 14px;padding:11px 13px;border:1px solid #49414a;border-radius:10px;background:#211e23;color:#ddd5dc;font-size:11px;line-height:1.6}
+.method-note b{color:#ffb39a}
+.method-note a{color:#ffb39a;font-weight:700;text-decoration:none;margin-left:5px}
+.scholarship-note{margin-top:10px}
 .privacy-details{margin:10px 0 14px;padding:11px 12px;border:1px solid #3a3c46;border-radius:10px;background:#191b22;color:#d6d2dc;font-size:10px}
 .privacy-details summary{cursor:pointer;color:#ffb39a;font-weight:600}
 .privacy-details .note{margin-top:10px}
@@ -277,8 +281,9 @@ select option{background:#17191f;color:#f6f3f7}
             <ul>
               <li>บุคคลทั่วไป: กรอกข้อมูลสมัครและชำระด้วยการโอนเงินเท่านั้น</li>
               <li>บริษัท / องค์กร: ส่งข้อมูลเพื่อขอใบเสนอราคา และให้ AE ติดต่อกลับ</li>
-              <li>Alumni / Partner: แจ้ง Code และส่งตรวจสอบสิทธิ์ก่อนยืนยันส่วนลด</li>
-              <li>ยืนยันที่นั่งหลังเจ้าหน้าที่ตรวจสอบข้อมูลและหลักฐานการชำระเงิน</li>
+              <li>Alumni / Partner: ใช้ Code ในฟอร์มสมัครบุคคลทั่วไป และตรวจสอบสิทธิ์ก่อนใช้ส่วนลด</li>
+              <li>ทุนการศึกษา: ส่งคำขอทางอีเมลเพื่อให้เจ้าหน้าที่พิจารณาเป็นกรณีไป</li>
+              <li>ยืนยันที่นั่งหลังตรวจสอบข้อมูลและหลักฐานการชำระเงิน</li>
             </ul>
           </div>
         </div>
@@ -299,22 +304,23 @@ select option{background:#17191f;color:#f6f3f7}
   </section>
 
   <section class="section" id="register">
-    <div class="section-title"><div><h2>สมัครเรียน / ขอใบเสนอราคา</h2><p>เลือกเส้นทางตามผู้ชำระเงินและเอกสารที่ต้องใช้</p></div><span class="tag">REGISTRATION</span></div>
+    <div class="section-title"><div><h2>เลือกวิธีสมัครเรียน</h2><p>เลือกวิธีสมัครตามลักษณะผู้เรียนและผู้ชำระเงิน</p></div><span class="tag">HOW TO REGISTER</span></div>
     <div class="register-layout">
       <section class="card main">
         <div class="choice-grid">
-          <button class="choice active" id="tabSelf" type="button"><span class="symbol">♙</span><b>สมัครเอง</b><small>กรอกข้อมูลและโอนเงินด้วยตนเอง</small></button>
-          <button class="choice" id="tabCorp" type="button"><span class="symbol">▤</span><b>บริษัท / องค์กร</b><small>ส่ง Lead เพื่อขอใบเสนอราคา</small></button>
+          <button class="choice active" id="tabSelf" type="button"><span class="symbol">♙</span><b>บุคคลทั่วไป</b><small>สมัครเอง รับยอดทางอีเมล แล้วโอนเงิน</small></button>
+          <button class="choice" id="tabCorp" type="button"><span class="symbol">▤</span><b>บริษัท / องค์กร</b><small>ส่งคำขอให้ AE ติดต่อและออกใบเสนอราคา</small></button>
         </div>
 
         <div id="selfFlow">
+          <div class="method-note"><b>วิธีนี้เหมาะกับ:</b> ผู้เรียนที่สมัครและชำระค่าเรียนด้วยตนเอง · Alumni / Partner ใช้ Code ภายในฟอร์มเดียวกัน</div>
           <div class="path-flow" aria-label="ขั้นตอนสมัครบุคคลทั่วไป">
-            <div class="path-step"><span class="num">01 · APPLY</span><b>กรอกฟอร์มสั้น</b><small>เลือกคอร์สและผู้รับใบกำกับภาษี</small></div>
-            <div class="path-step"><span class="num">02 · BENEFIT</span><b>ใช้ Code (ถ้ามี)</b><small>Alumni / Partner / Promotion</small></div>
-            <div class="path-step"><span class="num">03 · TRANSFER</span><b>โอนเงิน</b><small>โอนเข้าบัญชีตามยอดที่แจ้ง</small></div>
-            <div class="path-step"><span class="num">04 · SLIP</span><b>แนบสลิป</b><small>ส่งหลักฐานให้ Accounting ตรวจสอบ</small></div>
-            <div class="path-step"><span class="num">05 · VERIFY</span><b>ตรวจและยืนยัน</b><small>ตรวจยอดและข้อมูลเอกสาร</small></div>
-            <div class="path-step"><span class="num">06 · LEARN</span><b>เตรียมเข้าเรียน</b><small>อีเมลรายละเอียดเรียน · แบบสอบถามโปรไฟล์ · แจ้งเตือน D-7 / D-1 · ใบประกาศ</small></div>
+            <div class="path-step"><span class="num">01 · APPLY</span><b>ส่งใบสมัคร</b><small>เลือกคอร์ส กรอกข้อมูลผู้เรียนและข้อมูลออกเอกสาร</small></div>
+            <div class="path-step"><span class="num">02 · CODE</span><b>แจ้งสิทธิ์ (ถ้ามี)</b><small>กรอก Alumni / Partner / Promotion Code เพื่อตรวจสอบ</small></div>
+            <div class="path-step"><span class="num">03 · EMAIL</span><b>รับเลขอ้างอิงและยอด</b><small>ทีมงานส่ง Reference และรายละเอียดบัญชีทางอีเมล</small></div>
+            <div class="path-step"><span class="num">04 · TRANSFER</span><b>โอนและแจ้งชำระ</b><small>โอนเงิน แล้วส่ง Reference พร้อมหลักฐานการโอน</small></div>
+            <div class="path-step"><span class="num">05 · VERIFY</span><b>Accounting ตรวจสอบ</b><small>ตรวจยอดเงินเข้าจริงและเอกสารที่เกี่ยวข้อง</small></div>
+            <div class="path-step"><span class="num">06 · CONFIRM</span><b>ยืนยันที่นั่ง</b><small>Admin ส่งอีเมลยืนยัน รายละเอียดเรียน และแจ้งเตือน</small></div>
           </div>
           <div class="form-head" style="border-top:0;padding-top:0;margin-top:0"><h3>ข้อมูลผู้สมัคร</h3><p>กรอกข้อมูลที่จำเป็นสำหรับการติดต่อและยืนยันการสมัคร</p></div>
           <div class="fields">
@@ -325,14 +331,14 @@ select option{background:#17191f;color:#f6f3f7}
             <div class="field"><label for="selfCourse">หลักสูตร</label><select id="selfCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option></select></div>
             <div class="field"><label for="selfCohort">รอบเรียนที่สนใจ</label><select id="selfCohort"><option value="pending">ยังไม่มีรอบที่ยืนยัน — รอข้อมูลจากทีมหลักสูตร</option></select><span class="help">ระบบจริงจะแสดงเฉพาะ Cohort ที่เปิดรับสมัคร</span></div>
           </div>
-          <div class="form-head"><h3>สิทธิ์ Alumni / Promotion / Partner</h3><p>กรอกรหัสที่ได้รับ ระบบจริงจะตรวจสอบกับฐานข้อมูลสิทธิ์ก่อนยืนยันส่วนลด</p></div>
+          <div class="form-head"><h3>สิทธิ์ Alumni / Partner / Promotion</h3><p>ไม่ต้องสมัครแยกเส้นทาง ให้กรอก Code ในฟอร์มนี้ ระบบจะตรวจสอบสิทธิ์ก่อนคำนวณส่วนลด</p></div>
           <div class="fields">
             <div class="field"><label for="memberCode">Alumni / Partner / Promotion Code</label><input id="memberCode" placeholder="กรอกรหัส เช่น ALUMNI2027"></div>
             <div class="field"><label for="memberEmail">อีเมลเดิมที่ใช้เรียน (สำหรับ Alumni)</label><input id="memberEmail" type="email" placeholder="อีเมลที่เคยลงทะเบียน"></div>
             <div class="field full"><button class="smallbtn" id="checkCode" type="button">ตรวจสอบ Code เบื้องต้น</button></div>
           </div>
           <div id="codeResult" class="help" style="margin-top:7px" aria-live="polite">Demo: ยังตรวจสอบสิทธิ์ไม่ได้จนกว่าจะเชื่อมฐานข้อมูล Alumni / Partner</div>
-          <p class="help">Scholarship เป็นการสมัครและคัดเลือกโดยเจ้าหน้าที่ แยกจาก Promotion Code <a href="mailto:academy@adaddict.co?subject=สอบถามทุนการศึกษา%20ADCADEMY">สอบถามเรื่องทุนทางอีเมล</a></p>
+          <div class="method-note scholarship-note"><b>ทุนการศึกษา:</b> ไม่ใช้ Promotion Code และไม่ยืนยันสิทธิ์อัตโนมัติ ผู้สนใจส่งประวัติและเหตุผลในการสมัครทางอีเมล เพื่อให้ทีมงานพิจารณา <a href="mailto:academy@adaddict.co?subject=สมัครทุนการศึกษา%20ADCADEMY">ส่งอีเมลสอบถามทุน ↗</a></div>
           <div class="form-head"><h3>ข้อมูลออกเอกสารภาษี</h3><p>เลือกผู้รับใบกำกับภาษีและกรอกข้อมูลเมื่อจำเป็น</p></div>
           <div class="fields">
             <div class="field full"><label for="invoiceType">ออกใบกำกับภาษีในนาม</label><select id="invoiceType"><option value="person">บุคคลธรรมดา</option><option value="company">นิติบุคคล / บริษัท</option></select></div>
@@ -380,15 +386,16 @@ select option{background:#17191f;color:#f6f3f7}
         </div>
 
         <div id="corpFlow" class="hidden">
+          <div class="method-note"><b>วิธีนี้เหมาะกับ:</b> บริษัทที่ต้องใช้ใบเสนอราคา เอกสารจัดซื้อ หรือสมัครผู้เรียนหลายคนในครั้งเดียว</div>
           <div class="path-flow" aria-label="ขั้นตอนบริษัทขอใบเสนอราคา">
-            <div class="path-step"><span class="num">01 · REQUEST</span><b>ขอใบเสนอราคา</b><small>ข้อมูลบริษัท ข้อมูลออกบิล และจำนวนที่นั่ง</small></div>
-            <div class="path-step"><span class="num">02 · AE</span><b>AE ติดต่อกลับ</b><small>เป้าหมายส่ง Quotation ภายใน 1 วันทำการ</small></div>
-            <div class="path-step"><span class="num">03 · PO</span><b>สำรองที่นั่ง</b><small>เสนอให้กันที่นั่ง 10 วันทำการระหว่างรอ PO</small></div>
-            <div class="path-step"><span class="num">04 · INVOICE</span><b>Invoice และโอนเงิน</b><small>บริษัทโอนยอดสุทธิและส่งหลักฐาน</small></div>
-            <div class="path-step"><span class="num">05 · TAX</span><b>ตรวจเอกสารภาษี</b><small>ตรวจยอด ออก e-Tax และติดตาม 50 ทวิ</small></div>
-            <div class="path-step"><span class="num">06 · LEARNERS</span><b>พนักงานลงทะเบียน</b><small>ส่งลิงก์รายบุคคล เตรียมเข้าเรียนและใบรับรอง</small></div>
+            <div class="path-step"><span class="num">01 · REQUEST</span><b>ส่งคำขอองค์กร</b><small>แจ้งคอร์ส จำนวนที่นั่ง และข้อมูลบริษัท</small></div>
+            <div class="path-step"><span class="num">02 · AE</span><b>AE ติดต่อกลับ</b><small>ตรวจความต้องการและข้อมูลสำหรับออกเอกสาร</small></div>
+            <div class="path-step"><span class="num">03 · QUOTATION</span><b>รับใบเสนอราคา</b><small>บริษัทพิจารณาและส่ง PO หากมี</small></div>
+            <div class="path-step"><span class="num">04 · INVOICE</span><b>รับ Invoice และโอน</b><small>Accounting ออกเอกสารและแจ้งยอดชำระ</small></div>
+            <div class="path-step"><span class="num">05 · VERIFY</span><b>ตรวจสอบการชำระ</b><small>Accounting ตรวจยอดและเอกสารภาษี</small></div>
+            <div class="path-step"><span class="num">06 · SEATS</span><b>จัดสรรที่นั่ง</b><small>ส่งอีเมลเชิญพนักงานลงทะเบียนรายบุคคล</small></div>
           </div>
-          <div class="form-head" style="border-top:0;padding-top:0;margin-top:15px"><h3>ข้อมูลบริษัทและผู้ประสานงาน</h3><p>กรอกครั้งเดียวเพื่อให้ AE เตรียมใบเสนอราคา</p></div>
+          <div class="form-head" style="border-top:0;padding-top:0;margin-top:15px"><h3>ข้อมูลบริษัทและผู้ประสานงาน</h3><p>ส่งข้อมูลครั้งเดียวเพื่อให้ AE ติดต่อกลับและจัดทำใบเสนอราคา</p></div>
           <div class="fields">
             <div class="field"><label for="corpName">ชื่อบริษัท <span class="red">*</span></label><input id="corpName" placeholder="ชื่อนิติบุคคล"></div>
             <div class="field"><label for="corpTaxId">เลขผู้เสียภาษี</label><input id="corpTaxId" inputmode="numeric" placeholder="13 หลัก"></div>
