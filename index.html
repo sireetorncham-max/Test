@@ -581,17 +581,6 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
         </div>
 
         <details class="progressive">
-          <summary><span><b>มีสิทธิ์ Alumni / Partner หรือ Promotion Code?</b><small>กรอกเฉพาะกรณีที่มีรหัส</small></span><span class="summary-plus">＋</span></summary>
-          <div class="progressive-body">
-            <div class="fields">
-              <div class="field"><label for="memberCode">Promotion Code</label><input id="memberCode" placeholder="กรอกรหัสที่ได้รับ"></div>
-              <div class="field"><label for="memberEmail">อีเมลเดิมที่ใช้เรียน (สำหรับ Alumni)</label><input id="memberEmail" type="email" placeholder="อีเมลที่เคยลงทะเบียน"></div>
-              <div class="field full"><button class="smallbtn inline-button" id="checkCode" type="button">ตรวจสอบ Code เบื้องต้น</button><span id="codeResult" class="help" style="margin-top:6px" aria-live="polite">การใช้ Code ต้องตรวจสอบสิทธิ์กับทีมงานก่อนยืนยันส่วนลด</span></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="progressive">
           <summary><span><b>ต้องการใบกำกับภาษีในนามบริษัท?</b><small>ไม่จำเป็นต้องกรอกในขั้นตอนแรก</small></span><span class="summary-plus">＋</span></summary>
           <div class="progressive-body">
             <div class="field">
@@ -866,7 +855,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
       volumeDiscount=Math.min(result.subtotal,Math.max(0,volumeDiscount));
       volumeLabel=rule.label||"ส่วนลดตามจำนวนผู้เรียน";
     }
-    const code=($("cartPromoCode")?.value||$("memberCode")?.value||"").trim().toUpperCase();
+    const code=($("cartPromoCode")?.value||"").trim().toUpperCase();
     const promo=(priceRules.promotionCodes||[]).find(r=>String(r.code||"").toUpperCase()===code&&["approved","demo"].includes(r.status)&&!r.requiresEligibilityVerification);
     let promoDiscount=0,promoLabel="";
     if(promo){
@@ -926,7 +915,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     $("cartPreWhtTotal").textContent=calc.ready?money(calc.gross):(calc.pricesReady?"รอยืนยัน":(calc.items.length?pending:dash));
     $("cartWht").textContent=calc.ready?(calc.withholding>0?"− "+money(calc.withholding):"฿0.00"):(calc.items.length?pending:dash);
     $("cartTotal").textContent=calc.ready?money(calc.total):(calc.pricesReady?"รอยืนยัน VAT / WHT":(calc.items.length?pending:dash));
-    const enteredPromoCode=($("cartPromoCode").value||$("memberCode").value||"").trim().toUpperCase();
+    const enteredPromoCode=$("cartPromoCode").value.trim().toUpperCase();
     $("cartPromoStatus").textContent=!enteredPromoCode?
       "โค้ดทดลอง: DEMO10 ลด 10% · ALUMNI15 ลด 15% · PARTNER5 ลด 5% (ใช้ทดสอบเท่านั้น)":
       !calc.pricesReady?"กรอกโค้ดแล้ว · เลือกหลักสูตรเพื่อทดลองคำนวณ":
@@ -1026,7 +1015,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     setCartQuantity(el.dataset.course,cart[el.dataset.course]+Number(el.dataset.cartStep));
   }));
   document.querySelectorAll("[data-cart-qty]").forEach(el=>el.addEventListener("change",()=>setCartQuantity(el.dataset.cartQty,el.value)));
-  $("cartPromoCode").addEventListener("input",()=>{if($("memberCode"))$("memberCode").value=$("cartPromoCode").value;renderCart();});
+  $("cartPromoCode").addEventListener("input",renderCart);
   $("cartWhtEnabled").addEventListener("change",renderCart);
   $("cartContinue").addEventListener("click",()=>{
     if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");return;}
@@ -1138,11 +1127,6 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     $("bankMockDetails").classList.toggle("hidden",isPromptPay);
     $("promptpayMockDetails").classList.toggle("hidden",!isPromptPay);
   }));
-  $("checkCode").addEventListener("click",()=>{
-    const code=value("memberCode");
-    $("codeResult").textContent=code?"รับรหัสแล้ว แต่ยังยืนยันสิทธิ์หรือส่วนลดไม่ได้ใน Demo ต้องตรวจอีเมลเดิมและประวัติผู้เรียนกับฐานข้อมูลก่อน":"กรุณากรอก Promotion Code ก่อน";
-    $("codeResult").className="help "+(code?"":"red");
-  });
   function renderIndividualPayment(){
     const calc=calculateCart();
     let html=calc.items.map(x=>{
