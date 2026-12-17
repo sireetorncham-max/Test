@@ -401,7 +401,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
 
 .procurement-heading{margin-top:24px;padding-top:18px;border-top:1px solid #30313a}
 .procurement-fields{margin-top:12px}
-</style>
+\n#sendMailHint{margin:10px 0 0;text-align:center;line-height:1.5}\n</style>
 </head>
 <body>
 <header class="top"><div class="topin">
@@ -799,7 +799,8 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     <h2 id="modalTitle">เตรียมข้อมูลเรียบร้อย</h2>
     <p id="modalText">ตรวจทานอีเมลฉบับร่างก่อนส่ง ทีมงานจะได้รับข้อมูลเมื่อกดส่งอีเมลเท่านั้น</p>
     <div class="formula" id="modalDetail"></div>
-    <div class="actions"><button class="btn primary" id="openMail" type="button">เปิดอีเมลฉบับร่าง</button><button class="smallbtn" id="copyDetails" type="button">คัดลอกข้อมูล</button><button class="smallbtn" id="closeModal" type="button">ปิด</button></div>
+    <div class="actions"><button class="btn primary" id="openMail" type="button">ส่งอีเมล <span>→</span></button><button class="smallbtn" id="copyDetails" type="button">คัดลอกข้อมูล</button><button class="smallbtn" id="closeModal" type="button">ปิด</button></div>
+    <p class="help" id="sendMailHint">กด “ส่งอีเมล” เพื่อเปิดแอปอีเมลพร้อมผู้รับและรายละเอียด จากนั้นกดส่งในแอปอีเมลอีกครั้ง</p>
   </div>
 </div>
 <script>
