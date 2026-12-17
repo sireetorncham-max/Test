@@ -454,7 +454,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
           <div class="field"><label for="corpPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="corpPhone" type="tel" autocomplete="tel" placeholder="เบอร์ที่ติดต่อได้"></div>
           <div class="field"><label for="corpCourse">หลักสูตรที่สนใจ</label><select id="corpCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option><option>ต้องการคำแนะนำก่อนเลือก</option></select></div>
           <div class="field"><label for="corpCohort">รอบเรียนที่สนใจ</label><select id="corpCohort"><option>สอบถามรอบเรียนกับทีมงาน</option><option>ขอให้ AE แนะนำรอบที่เหมาะสม</option></select></div>
-          <div class="field"><label for="corpSeats">จำนวนผู้เรียน</label><select id="corpSeats"><option>1 คน</option><option selected>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option><option>ยังไม่แน่ใจ</option></select></div>
+          <div class="field"><label for="corpSeats">จำนวนผู้เรียน</label><select id="corpSeats"><option selected>ยังไม่แน่ใจ</option><option>1 คน</option><option>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option></select></div>
           <div class="field"><label for="corpNote">รายละเอียดเพิ่มเติม (ถ้ามี)</label><input id="corpNote" placeholder="เช่น ต้องการอบรมเป็นกลุ่ม"></div>
         </div>
 
@@ -575,7 +575,9 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   function activateTab(tab){
     activeTab=tab;
     ["self","corp"].forEach(x=>{
-      $("tab"+(x==="self"?"Self":"Corp")).classList.toggle("active",x===tab);
+      const tabButton=$("tab"+(x==="self"?"Self":"Corp"));
+      tabButton.classList.toggle("active",x===tab);
+      tabButton.setAttribute("aria-selected",x===tab?"true":"false");
       $(""+x+"Flow").classList.toggle("hidden",x!==tab);
     });
   }
@@ -694,7 +696,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nหลักสูตร: "+value("corpCourse")+"\nรอบเรียน: "+value("corpCohort")+"\nจำนวนที่นั่ง: "+value("corpSeats")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
     const missingBeforeQuote=[]; if(!value("corpTaxId"))missingBeforeQuote.push("เลขผู้เสียภาษี"); if(!value("corpBranch"))missingBeforeQuote.push("สาขา"); if(!value("corpAddress"))missingBeforeQuote.push("ที่อยู่ออกเอกสาร"); if(!value("corpAccEmail"))missingBeforeQuote.push("อีเมลฝ่ายบัญชี");
     const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("corpCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("corpCohort"))+"<br><b>จำนวน:</b> "+escapeHtml(value("corpSeats"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
-    openModal("เตรียมคำขอ Lead แล้ว","Demo: ตรวจอีเมลฉบับร่างและกดส่งเอง ทีมงานต้องรับ Lead และ Assign AE ด้วยคนจนกว่าจะเชื่อม Backend จริง",detail+"<br><br><b>Workflow ระบบจริง:</b> Lead → Assign AE → Contact / Next Follow-up → Quotation Version → PO → Invoice → Bank Transfer → Accounting Verify → Seat Allocation → Learner Invite ทาง Email<br><br><span class='red'>SLA 1 วันทำการและ Seat Hold 10 วันเป็นข้อเสนอรออนุมัติ ไม่ใช่นโยบายยืนยัน</span>",body);
+    openModal("เตรียมคำขอใบเสนอราคาแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่งให้ทีม ADCADEMY ทีมงานจะติดต่อกลับเพื่อสอบถามรายละเอียดที่จำเป็น",detail+"<br><br><span class='red'>หมายเหตุ: ในหน้า Demo นี้ยังไม่มีการบันทึก Lead เข้าฐานข้อมูลหรือส่งต่อ AE อัตโนมัติ</span>",body);
   });
   $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,activeTab==="corp"?"ADCADEMY — Corporate Quotation Request":pendingMailSubject);});
   $("copyDetails").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mailDraft);$("copyDetails").textContent="คัดลอกแล้ว";}catch(e){$("copyDetails").textContent="คัดลอกไม่สำเร็จ";}});
@@ -702,10 +704,10 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.add("hidden");});
   let chatTopic="ยังไม่ได้เลือกหัวข้อ";
   const chatAnswers={
-    course:"School of Strategist เป็นหลักสูตรด้านกลยุทธ์การตลาด รูปแบบ Onsite ระยะเวลา 6 วัน ราคาอ้างอิงจาก Research 64,500 บาทก่อน VAT แต่ยังต้องยืนยันราคาขาย รอบเรียน Module และวิทยากรกับทีมหลักสูตรก่อน หากไม่มีข้อมูลยืนยัน Bot จะไม่เดา",
+    course:"School of Strategist เป็นหลักสูตรด้านการวางกลยุทธ์การตลาด หากต้องการรายละเอียดหัวข้อการเรียน รอบถัดไป หรือค่าใช้จ่าย สามารถส่งอีเมลสอบถามทีม ADCADEMY ได้",
     schedule:"ข้อมูลวัน เวลา สถานที่แบบเจาะจง และรอบถัดไปยังไม่มีการยืนยันในข้อมูลที่เผยแพร่ กรุณาส่งอีเมลให้ทีมงานตรวจสอบ",
-    individual:"เลือกคอร์สและรอบที่เปิดรับ กรอกข้อมูลผู้สมัครและข้อมูลใบกำกับภาษี (ถ้ามี) ใส่ Code (ถ้ามี) จากนั้นโอนเงินและส่งสลิป Accounting ต้องตรวจเงินจริงก่อน Admin ยืนยันที่นั่ง",
-    corporate:"เลือกบริษัท / องค์กร กรอกชื่อบริษัท ผู้ประสานงาน คอร์ส/รอบ จำนวนที่นั่ง ข้อมูลออกบิล สถานะ PO และ WHT จากนั้นส่ง Lead ให้ AE ติดต่อกลับและจัดทำ Quotation",
+    individual:"กรอกข้อมูลติดต่อและเลือกหลักสูตรก่อนส่งคำขอ ทีมงานจะแจ้งรายละเอียดบัญชีและยอดชำระทางอีเมล หลังโอนเงินจึงกลับมาแจ้งโอนและแนบสลิปเพื่อให้ Accounting ตรวจสอบ",
+    corporate:"กรอกชื่อบริษัท ผู้ประสานงาน ช่องทางติดต่อ และหลักสูตรที่สนใจ จากนั้นส่งคำขอให้ทีม AE ติดต่อกลับเพื่อสอบถามจำนวนผู้เรียนและรายละเอียดเอกสารก่อนจัดทำใบเสนอราคา",
     pricing:"ราคาและส่วนลดต้องตอบจาก Price Rule ที่ Management/Finance อนุมัติเท่านั้น ขณะนี้ยังไม่มี Group Tier ที่อนุมัติ และ VAT/WHT ต้องให้ Accounting ยืนยัน",
     alumni:"Alumni Code ต้องตรวจร่วมกับอีเมลเดิมหรือประวัติผู้เรียนในฐานข้อมูล การกรอก Code อย่างเดียวไม่ยืนยันสิทธิ์ หากยังไม่พบประวัติให้ส่งอีเมลตรวจสอบ",
     payment:"รับชำระด้วยการโอนเงินเท่านั้น ไม่มีบัตรเครดิต หลังโอนต้องแนบสลิป แต่สถานะจะเป็น Payment Review จนกว่า Accounting จะตรวจเงินเข้าจริง",
