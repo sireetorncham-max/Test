@@ -225,6 +225,61 @@ select option{background:#17191f;color:#f6f3f7}
 .privacy-details{margin:10px 0 14px;padding:11px 12px;border:1px solid #3a3c46;border-radius:10px;background:#191b22;color:#d6d2dc;font-size:10px}
 .privacy-details summary{cursor:pointer;color:#ffb39a;font-weight:600}
 .privacy-details .note{margin-top:10px}
+
+/* ADCADEMY UX refresh — clear hierarchy, contrast and progressive disclosure */
+:root{
+ --navy:#171c29;--navy2:#252d3d;--orange:#f29a78;--orange-soft:#3a2927;
+ --paper:#0e1117;--ink:#f5f3f0;--muted:#aeb5c2;--line:#303847;
+ --green:#83d8b8;--blue:#242d3b;--shadow:0 20px 54px rgba(0,0,0,.28);--r:20px;
+}
+html{scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 80% 0%,#1c202b 0%,#0e1117 44%);color:var(--ink);font-size:15px;line-height:1.65}
+.top{position:sticky;top:0;z-index:15;background:rgba(10,13,19,.92);backdrop-filter:blur(16px);border-bottom:1px solid #252d39}
+.topin{max-width:1160px;min-height:72px;padding:13px 28px}
+.brand{font-size:15px;letter-spacing:.1em}.mark{width:39px;height:39px;border-radius:12px;border-color:var(--orange);font-size:18px}
+.brand small{font-size:9px;letter-spacing:.2em}.nav{font-size:12px;gap:24px}.nav .contact{border-radius:999px;padding:9px 15px;color:#fff;border-color:#465064}
+.wrap{max-width:1160px;padding:32px 28px 72px}.crumb{font-size:11px;color:#8993a3;margin:3px 0 20px}
+.section{margin-top:26px}.section-title{align-items:center;margin-bottom:16px}.section-title h2{font-size:24px;letter-spacing:-.02em}.section-title p{font-size:12px;color:#a9b1be}.tag{background:#242a36;color:#d7dce3;padding:7px 12px;border:1px solid #343d4c;font-size:10px;letter-spacing:.08em}
+.card{background:#171c25;border:1px solid #303847;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.detail-shell{padding:26px}.detail-head{margin-bottom:15px}.detail-status{background:#302522;color:#ffc0a8;padding:7px 11px;font-size:10px;letter-spacing:.06em}
+.detail-back{border:1px solid #414b5b;background:#202633;color:#e8eaf0;border-radius:999px;padding:9px 14px;font-size:11px;transition:.18s}
+.detail-hero{background:linear-gradient(115deg,#252c3a 0%,#1c222e 63%,#302421 100%);border:1px solid #3a4352;border-radius:18px;padding:32px 34px}
+.detail-hero .eyebrow,.eyebrow{color:#ffad8f;font-size:10px;letter-spacing:.14em}
+.detail-hero h2{font-size:clamp(30px,4vw,42px);font-weight:700;letter-spacing:-.035em;margin:10px 0 8px;color:#fff}
+.detail-hero p{font-size:14px;line-height:1.8;color:#c8cfda;max-width:680px}
+.detail-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.detail-fact{background:#171c26;border:1px solid #3b4554;border-radius:13px;padding:13px 14px}
+.detail-fact small{font-size:10px;color:#aeb8c7}.detail-fact b{font-size:14px;color:#fff;margin-top:5px}
+.detail-columns{grid-template-columns:minmax(0,1.45fr) minmax(250px,.7fr);gap:14px;margin-top:14px}
+.detail-content{gap:12px}.detail-card{padding:20px;background:#191e28;border:1px solid #303a49;border-radius:16px}
+.detail-card h3{font-size:15px;margin:0 0 10px;color:#fff}.detail-card p{font-size:12px;line-height:1.8;color:#b7bfcb}
+.route-preview{display:grid;gap:12px}.route-preview>div{display:flex;gap:12px;align-items:flex-start}.route-icon{flex:0 0 30px;height:30px;border-radius:10px;background:#382b2a;color:#ffb297;display:grid;place-items:center;font-size:10px;font-weight:800}.route-preview b{font-size:12px;color:#f5f3f0}.route-preview p{margin:2px 0 0;font-size:11px;color:#aeb7c4;line-height:1.6}
+.detail-aside{position:sticky;top:95px;background:#202633;border:1px solid #3a4555;border-radius:16px;padding:20px;color:#f4f2ee}
+.detail-aside h3{font-size:17px;margin:0 0 5px}.aside-copy,.aside-note{font-size:11px;color:#afb8c5;line-height:1.7}.detail-actions{gap:9px}.detail-actions .btn{font-size:12px;padding:13px 15px}.detail-actions .primary{background:#f29a78;color:#241818}.btn.secondary{background:#303949;color:#f7f4ef;border:1px solid #4a5668}.detail-aside .smallbtn{background:transparent;border-color:#4b5666;color:#d8dde5}.aside-note{border-top:1px solid #3a4351;padding-top:12px;margin:13px 0 0}
+.register-layout{grid-template-columns:minmax(0,1fr) 280px;gap:16px}.main{padding:26px}.form-intro{margin-bottom:18px}.form-intro .eyebrow{font-size:9px}.form-intro h3{font-size:22px;margin:4px 0 2px;color:#fff}.form-intro p{font-size:12px;color:#aeb6c3;margin:0}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:6px;background:#11151d;border:1px solid #303847;border-radius:15px;margin:18px 0 20px}
+.choice{min-height:82px;background:transparent;border:1px solid transparent;border-radius:11px;padding:13px 16px;color:#e8eaf0;display:flex;flex-direction:column;justify-content:center;gap:5px;transition:background .16s,border-color .16s}
+.choice.active{background:#29232a;border:1px solid #ed9b7b;padding:13px 16px;box-shadow:inset 0 0 0 1px #ed9b7b22}
+.choice-label{display:flex;align-items:center;gap:10px}.choice .choice-number{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#303948;color:#c7d0dd;font-size:9px;font-weight:800}.choice.active .choice-number{background:#4b302c;color:#ffb69a}
+.choice b{font-size:14px;color:#fff}.choice small{font-size:10px;color:#aeb7c4;margin:0 0 0 34px}.choice:hover{border-color:#657184}
+.path-flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;background:transparent;border:0;margin:0 0 24px}
+.path-step{background:#202633;border:1px solid #343e4d;border-radius:12px;padding:12px;min-height:94px}.path-step .num{font-size:9px;color:#ffad8f;letter-spacing:.08em}.path-step b{font-size:11px;color:#f6f4f0;margin:5px 0 3px}.path-step small{font-size:10px;color:#aeb7c3;line-height:1.5}
+.form-head{padding-top:19px;margin-top:20px;border-color:#303847}.form-head h3{font-size:16px;color:#fff;margin:0 0 4px}.form-head p{font-size:11px;color:#aab3c0;margin:0 0 14px}
+.fields{gap:14px 12px}.field{gap:7px}.field label,label{font-size:11px;color:#e0e4ea;font-weight:650}.field input,.field select,.field textarea,input,select,textarea{min-height:47px;padding:12px 13px;border:1px solid #394454;border-radius:10px;background:#111720;color:#f5f3f0;font-size:13px}
+input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus{border-color:#f29a78;box-shadow:0 0 0 3px #f29a7820}
+.help{font-size:10px;color:#929eae}.check{font-size:11px;color:#c5cbd4;gap:9px;margin-top:13px}.check input{width:17px;height:17px;min-height:17px;accent-color:#f29a78}.consent{margin:18px 0 8px}
+.progressive{margin-top:12px;border:1px solid #35404f;border-radius:13px;background:#1c222d;overflow:hidden}.progressive summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 15px}.progressive summary::-webkit-details-marker{display:none}.progressive summary>span:first-child{display:flex;flex-direction:column;gap:2px}.progressive summary b{font-size:12px;color:#f1f0ee}.progressive summary small{font-size:10px;color:#9faaba}.summary-plus{color:#ffae91;font-size:18px;line-height:1}.progressive[open] .summary-plus{transform:rotate(45deg)}.progressive-body{padding:0 15px 16px;border-top:1px solid #343e4b}.progressive-body>.field:first-child{margin-top:14px}.progressive-body .fields{padding-top:14px}
+.taxbox,.bankbox,.note{background:#202633;border:1px solid #374252;border-radius:12px;padding:14px;margin-top:12px}.taxbox{margin-top:14px}.notice-inline{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border-radius:12px;background:#242b37;border:1px solid #394454;margin-top:17px}.notice-icon{flex:0 0 23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#3a302e;color:#ffb59a;font-weight:800;font-size:11px}.notice-inline p{font-size:11px;color:#c5ccd6;line-height:1.65;margin:0}.notice-inline b{color:#fff}
+.privacy-details{margin:12px 0;padding:12px 14px;border-radius:12px;background:#141923;border:1px solid #323b49;color:#c4cbd5;font-size:11px}.privacy-details summary{cursor:pointer;color:#d8dce4;font-weight:650}.privacy-details .note{font-size:10px;line-height:1.7}
+.actions{margin-top:18px}.submit-button{min-height:50px;font-size:13px;padding:13px 18px}.actions .btn{flex:1}.primary{background:#f29a78;color:#211717;box-shadow:0 9px 24px #f29a7826}.primary:hover{background:#ffad8f;transform:translateY(-1px)}.demo-hint{margin:8px 0 0;text-align:center;font-size:10px;color:#8f9aaa}
+.smallbtn{background:#242b36;border:1px solid #455164;color:#e5e8ed;border-radius:9px;padding:9px 13px;font-size:11px}.inline-button{margin-top:5px}.file-name{font-size:10px;color:#aeb7c4}.transfer-panel{margin-top:22px;border-color:#745044;background:#211e21}.transfer-panel summary b{color:#ffd1bd}.transfer-panel summary small{color:#c0a99f}
+.side{position:sticky;top:94px;padding:20px;height:fit-content;background:#191f29;border-color:#343f4e}.side-kicker{font-size:9px;letter-spacing:.14em;color:#ffad8f;font-weight:800}.side h3{font-size:17px;margin:6px 0;color:#fff}.side-top p{font-size:11px;color:#b0bac7;line-height:1.7}.side-contact{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;margin-top:13px;border-radius:10px;background:#2b303a;color:#ffd0bb;text-decoration:none;font-size:11px;font-weight:700}.side-divider{height:1px;background:#343e4d;margin:19px 0}.side h4{font-size:12px;margin:0 0 12px;color:#f1f0ed}.side-payment{display:flex;gap:10px;align-items:flex-start;margin:11px 0}.side-payment>span{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#382b2a;color:#ffb49a;font-weight:800}.side-payment b{display:block;font-size:11px;color:#f1f1ef}.side-payment small{display:block;font-size:10px;line-height:1.55;color:#9faaba;margin-top:2px}.sidehint{color:#929dad;font-size:10px;margin-top:14px}
+.footer{border-color:#2b3442;color:#8792a2;font-size:10px;padding:22px 0;margin-top:34px}.modal{background:rgba(3,5,9,.82);backdrop-filter:blur(8px)}.modalbox{background:#1b222d;color:#f5f3f0;border:1px solid #3a4555}.modalbox h2{color:#fff}.modalbox p{color:#b5bfcc}.formula{background:#242d3a;color:#c8d0dc;font-size:11px}
+.chat-launcher{right:24px;bottom:22px;background:#f29a78;color:#211717;border:1px solid #ffbd9f;font-size:12px}.chat-launcher-icon{background:#2a2020;color:#ffb49a}.chat-widget{background:#191f29;border-color:#3a4554}.chat-widget-head{background:#242b37}.chat-widget-body{background:#171c25}.chat-message.bot{background:#252c37;border-color:#3c4655}.chat-message.user{background:#59392f}.chat-options button{background:#242b36;border-color:#455164;color:#f1ece8}
+.hidden{display:none!important}
+@media(max-width:900px){.register-layout{grid-template-columns:1fr}.side{position:static;order:0}.detail-columns{grid-template-columns:1fr}.detail-aside{position:static}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.side-divider{display:none}.side h4,.side-payment,.sidehint{grid-column:2}.side-top{grid-row:span 4}}
+@media(max-width:620px){.topin{padding:11px 15px;min-height:62px}.brand{font-size:13px}.nav{gap:6px}.nav a:not(.contact){display:none}.nav .contact{font-size:10px;padding:8px 11px}.wrap{padding:20px 13px 46px}.section{margin-top:19px}.section-title h2{font-size:21px}.detail-shell{padding:13px}.detail-head{align-items:flex-start}.detail-hero{padding:22px 19px}.detail-hero h2{font-size:29px}.detail-hero p{font-size:12px}.detail-facts{grid-template-columns:1fr 1fr;gap:8px}.detail-fact{padding:10px}.detail-fact b{font-size:12px}.detail-card{padding:15px}.detail-columns{gap:10px}.main{padding:16px 13px}.form-intro h3{font-size:19px}.choice-grid{grid-template-columns:1fr;padding:5px}.choice{min-height:70px}.choice small{margin-left:34px}.path-flow{grid-template-columns:1fr;gap:7px}.path-step{min-height:0;padding:10px 12px}.path-step small{display:block}.fields{grid-template-columns:1fr;gap:12px}.field.full{grid-column:auto}.side{display:block;padding:16px}.side-divider{display:block}.side h4,.side-payment,.sidehint{grid-column:auto}.actions{flex-direction:column}.actions .btn{width:100%}.footer{flex-direction:column}.chat-launcher{right:13px;bottom:13px}.chat-widget{right:13px;bottom:72px}}
+
 </style>
 </head>
 <body>
@@ -234,216 +289,227 @@ select option{background:#17191f;color:#f6f3f7}
 </div></header>
 <main class="wrap">
   <div class="crumb">หน้าแรก　/　School of Strategist　/　ลงทะเบียนเรียน</div>
-  <section class="section" id="courseDetail">
-    <div class="section-title"><div><h2>ลงทะเบียนเรียนคอร์สนี้</h2><p>รายละเอียดหลักสูตรและข้อมูลสำคัญก่อนสมัครเรียน</p></div><span class="tag">COURSE DETAILS</span></div>
-    <div class="card detail-shell">
-      <div class="detail-head"><span class="detail-status" id="detailStatus">ADCADEMY · PUBLIC TRAINING</span><button class="detail-back" id="detailBack" type="button">↓ ไปยังแบบฟอร์มสมัคร</button></div>
-      <div class="detail-hero">
-        <div class="eyebrow" id="detailEyebrow">ADCADEMY · MARKETING STRATEGY</div>
-        <h2 id="detailTitle">School of Strategist</h2>
-        <p id="detailDescription">หลักสูตรด้านกลยุทธ์การตลาด สำหรับผู้ที่ต้องการพัฒนามุมมองและความเข้าใจเชิงกลยุทธ์ในการทำงานด้านการตลาด</p>
-        <div class="detail-facts">
-          <div class="detail-fact"><small>รูปแบบการเรียน</small><b id="detailFormat">Onsite</b></div>
-          <div class="detail-fact"><small>ระยะเวลา</small><b id="detailDuration">6 วัน</b></div>
-          <div class="detail-fact"><small>สถานที่</small><b id="detailVenue">กรุงเทพฯ</b></div>
-          <div class="detail-fact"><small>ค่าเรียน</small><b id="detailPrice">64,500 บาท*</b></div>
-        </div>
-      </div>
-      <div class="detail-columns">
-        <div class="detail-content">
-          <div class="detail-card">
-            <h3>เกี่ยวกับหลักสูตร</h3>
-            <p id="detailAbout">จากข้อมูล Research ของ ADCADEMY ระบุ School of Strategist เป็นหลักสูตร Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน และมีราคาอ้างอิง 64,500 บาทก่อน VAT รายละเอียดเชิงลึกและผลลัพธ์การเรียนรู้ควรให้ทีมหลักสูตรยืนยันก่อนเผยแพร่เป็นข้อมูลทางการ</p>
-          </div>
-          <div class="detail-card">
-            <h3>วัตถุประสงค์และผลลัพธ์การเรียนรู้</h3>
-            <p>รายละเอียดวัตถุประสงค์และ Learning Outcomes ต้องได้รับการยืนยันจาก Course Owner ก่อนเผยแพร่</p>
-          </div>
-          <div class="detail-card">
-            <h3>หัวข้อและเนื้อหาการเรียน</h3>
-            <p id="detailOutlineIntro">Research ที่มีอยู่ยังไม่ได้ระบุรายชื่อ Module หรือกำหนดการรายวัน จึงแสดงโครงสร้างหัวข้อเป็นช่องสำหรับทีมหลักสูตรเติมข้อมูลก่อนเปิดรับสมัครจริง</p>
-            <div class="detail-modules" id="detailModules"><div class="detail-module"><b>Module 01</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div><div class="detail-module"><b>Module 02</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div><div class="detail-module"><b>Module 03</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div><div class="detail-module"><b>Module 04</b><span>ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน</span></div></div>
-          </div>
-          <div class="detail-card">
-            <h3>เหมาะสำหรับใคร</h3>
-            <p id="detailAudience">Mockup นี้ออกแบบสำหรับผู้ทำงานด้านการตลาด การวางแผนแบรนด์ และผู้ที่เกี่ยวข้องกับการกำหนดกลยุทธ์องค์กร โดยกลุ่มเป้าหมายอย่างเป็นทางการควรได้รับการยืนยันจากทีมหลักสูตร</p>
-          </div>
-          <div class="detail-card">
-            <h3>วันเรียนและสถานที่</h3>
-            <p id="detailSchedule">รูปแบบ Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน ตามข้อมูล Research ส่วนวันเริ่มเรียน เวลาเรียน สถานที่จัดงานแบบเจาะจง และรอบถัดไปยังต้องใส่ข้อมูลจากทีมจัดอบรม</p>
-          </div>
-          <div class="detail-card">
-            <h3>การสมัครและชำระเงิน</h3>
-            <ul>
-              <li>บุคคลทั่วไป: กรอกข้อมูลสมัครและชำระด้วยการโอนเงินเท่านั้น</li>
-              <li>บริษัท / องค์กร: ส่งข้อมูลเพื่อขอใบเสนอราคา และให้ AE ติดต่อกลับ</li>
-              <li>Alumni / Partner: แจ้ง Code และส่งตรวจสอบสิทธิ์ก่อนยืนยันส่วนลด</li>
-              <li>ยืนยันที่นั่งหลังเจ้าหน้าที่ตรวจสอบข้อมูลและหลักฐานการชำระเงิน</li>
-            </ul>
-          </div>
-        </div>
-        <aside class="detail-aside">
-          <h3>ค่าเรียนหลักสูตรนี้</h3>
-          <div class="amount" id="detailAmount">฿64,500</div>
-          <div class="muted" id="detailPriceNote">ราคาก่อน VAT 7% · ราคาอ้างอิงจาก Research</div>
-          <div class="formula" id="detailTaxExample">VAT, WHT, ส่วนลด และยอดโอนสุทธิจะคำนวณจาก Price Rule ที่ Accounting อนุมัติเท่านั้น ขณะนี้ยังไม่มีข้อมูลยืนยันสำหรับแสดงยอดโอนจริง</div>
-          <div class="detail-actions">
-            <button class="btn primary" id="detailApplySelf" type="button">สมัครเรียนด้วยตนเอง</button>
-            <button class="btn ghost" style="background:var(--navy);color:white" id="detailApplyCorp" type="button">ขอใบเสนอราคาสำหรับองค์กร</button>
-            <button class="smallbtn" id="detailAsk" type="button">สอบถามทีมงาน</button>
-          </div>
-          <p class="sidehint" id="detailNote">* 64,500 บาทเป็นราคาอ้างอิงจาก Research ณ 11 ธันวาคม 2026 ยังไม่ใช่ราคาขายที่ยืนยันแล้ว รอบเรียน วิทยากร Module และสถานที่แบบเจาะจงต้องให้ Course Owner อนุมัติก่อนเปิดรับสมัคร</p>
-        </aside>
+<section class="section" id="courseDetail">
+  <div class="section-title"><div><h2>School of Strategist</h2><p>รายละเอียดหลักสูตรและข้อมูลก่อนลงทะเบียน</p></div><span class="tag">ADCADEMY · PUBLIC TRAINING</span></div>
+  <div class="card detail-shell">
+    <div class="detail-head"><span class="detail-status" id="detailStatus">ADCADEMY · PUBLIC TRAINING</span><button class="detail-back" id="detailBack" type="button">ดูวิธีสมัคร ↓</button></div>
+    <div class="detail-hero">
+      <div class="eyebrow" id="detailEyebrow">ADCADEMY · MARKETING STRATEGY</div>
+      <h2 id="detailTitle">School of Strategist</h2>
+      <p id="detailDescription">หลักสูตรด้านการวางกลยุทธ์การตลาด สำหรับผู้เรียนที่ต้องการพัฒนาความเข้าใจและมุมมองเชิงกลยุทธ์ในการทำงานด้านการตลาด</p>
+      <div class="detail-facts">
+        <div class="detail-fact"><small>รูปแบบการเรียน</small><b id="detailFormat">Onsite</b></div>
+        <div class="detail-fact"><small>ระยะเวลา</small><b id="detailDuration">6 วัน</b></div>
+        <div class="detail-fact"><small>สถานที่</small><b id="detailVenue">กรุงเทพฯ</b></div>
+        <div class="detail-fact"><small>รอบเรียนและค่าใช้จ่าย</small><b id="detailPrice">สอบถามทีมงาน</b></div>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="register">
-    <div class="section-title"><div><h2>สมัครเรียน / ขอใบเสนอราคา</h2><p>เลือกเส้นทางตามผู้ชำระเงินและเอกสารที่ต้องใช้</p></div><span class="tag">REGISTRATION</span></div>
-    <div class="register-layout">
-      <section class="card main">
-        <div class="choice-grid">
-          <button class="choice active" id="tabSelf" type="button"><span class="symbol">♙</span><b>สมัครเอง</b><small>กรอกข้อมูลและโอนเงินด้วยตนเอง</small></button>
-          <button class="choice" id="tabCorp" type="button"><span class="symbol">▤</span><b>บริษัท / องค์กร</b><small>ส่ง Lead เพื่อขอใบเสนอราคา</small></button>
+    <div class="detail-columns">
+      <div class="detail-content">
+        <div class="detail-card">
+          <h3>เกี่ยวกับหลักสูตร</h3>
+          <p id="detailAbout">หลักสูตรด้านการวางกลยุทธ์การตลาด สำหรับผู้เรียนที่ต้องการพัฒนาความเข้าใจและมุมมองเชิงกลยุทธ์ในการทำงานด้านการตลาด</p>
         </div>
-
-        <div id="selfFlow">
-          <div class="path-flow" aria-label="ขั้นตอนสมัครบุคคลทั่วไป">
-            <div class="path-step"><span class="num">01 · APPLY</span><b>กรอกฟอร์มสั้น</b><small>เลือกคอร์สและผู้รับใบกำกับภาษี</small></div>
-            <div class="path-step"><span class="num">02 · BENEFIT</span><b>ใช้ Code (ถ้ามี)</b><small>Alumni / Partner / Promotion</small></div>
-            <div class="path-step"><span class="num">03 · TRANSFER</span><b>โอนเงิน</b><small>โอนเข้าบัญชีตามยอดที่แจ้ง</small></div>
-            <div class="path-step"><span class="num">04 · SLIP</span><b>แนบสลิป</b><small>ส่งหลักฐานให้ Accounting ตรวจสอบ</small></div>
-            <div class="path-step"><span class="num">05 · VERIFY</span><b>ตรวจและยืนยัน</b><small>ตรวจยอดและข้อมูลเอกสาร</small></div>
-            <div class="path-step"><span class="num">06 · LEARN</span><b>เตรียมเข้าเรียน</b><small>อีเมลรายละเอียดเรียน · แบบสอบถามโปรไฟล์ · แจ้งเตือน D-7 / D-1 · ใบประกาศ</small></div>
+        <div class="detail-card">
+          <h3>เลือกวิธีสมัครให้ตรงกับคุณ</h3>
+          <div class="route-preview">
+            <div><span class="route-icon">01</span><div><b>สมัครในนามบุคคล</b><p>ส่งข้อมูลผู้สมัคร รับรายละเอียดการชำระเงินทางอีเมล แล้วโอนเงินและแจ้งหลักฐาน</p></div></div>
+            <div><span class="route-icon">02</span><div><b>สมัครในนามบริษัท / องค์กร</b><p>ส่งข้อมูลเบื้องต้นให้ทีม AE ติดต่อกลับเพื่อจัดทำใบเสนอราคา</p></div></div>
           </div>
-          <div class="form-head" style="border-top:0;padding-top:0;margin-top:0"><h3>ข้อมูลผู้สมัคร</h3><p>กรอกข้อมูลที่จำเป็นสำหรับการติดต่อและยืนยันการสมัคร</p></div>
-          <div class="fields">
-            <div class="field"><label for="selfFirst">ชื่อ <span class="red">*</span></label><input id="selfFirst" placeholder="ชื่อจริง"></div>
-            <div class="field"><label for="selfLast">นามสกุล <span class="red">*</span></label><input id="selfLast" placeholder="นามสกุล"></div>
-            <div class="field"><label for="selfEmail">อีเมล <span class="red">*</span></label><input id="selfEmail" type="email" placeholder="name@email.com"></div>
-            <div class="field"><label for="selfPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="selfPhone" type="tel" placeholder="08X-XXX-XXXX"></div>
-            <div class="field"><label for="selfCourse">หลักสูตร</label><select id="selfCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option></select></div>
-            <div class="field"><label for="selfCohort">รอบเรียนที่สนใจ</label><select id="selfCohort"><option value="pending">ยังไม่มีรอบที่ยืนยัน — รอข้อมูลจากทีมหลักสูตร</option></select><span class="help">ระบบจริงจะแสดงเฉพาะ Cohort ที่เปิดรับสมัคร</span></div>
-          </div>
-          <div class="form-head"><h3>สิทธิ์ Alumni / Promotion / Partner</h3><p>กรอกรหัสที่ได้รับ ระบบจริงจะตรวจสอบกับฐานข้อมูลสิทธิ์ก่อนยืนยันส่วนลด</p></div>
-          <div class="fields">
-            <div class="field"><label for="memberCode">Alumni / Partner / Promotion Code</label><input id="memberCode" placeholder="กรอกรหัส เช่น ALUMNI2027"></div>
-            <div class="field"><label for="memberEmail">อีเมลเดิมที่ใช้เรียน (สำหรับ Alumni)</label><input id="memberEmail" type="email" placeholder="อีเมลที่เคยลงทะเบียน"></div>
-            <div class="field full"><button class="smallbtn" id="checkCode" type="button">ตรวจสอบ Code เบื้องต้น</button></div>
-          </div>
-          <div id="codeResult" class="help" style="margin-top:7px" aria-live="polite">Demo: ยังตรวจสอบสิทธิ์ไม่ได้จนกว่าจะเชื่อมฐานข้อมูล Alumni / Partner</div>
-          <p class="help">Scholarship เป็นการสมัครและคัดเลือกโดยเจ้าหน้าที่ แยกจาก Promotion Code <a href="mailto:academy@adaddict.co?subject=สอบถามทุนการศึกษา%20ADCADEMY">สอบถามเรื่องทุนทางอีเมล</a></p>
-          <div class="form-head"><h3>ข้อมูลออกเอกสารภาษี</h3><p>เลือกผู้รับใบกำกับภาษีและกรอกข้อมูลเมื่อจำเป็น</p></div>
-          <div class="fields">
-            <div class="field full"><label for="invoiceType">ออกใบกำกับภาษีในนาม</label><select id="invoiceType"><option value="person">บุคคลธรรมดา</option><option value="company">นิติบุคคล / บริษัท</option></select></div>
-          </div>
-          <div class="taxbox hidden" id="taxFields">
-            <div class="fields">
-              <div class="field"><label for="taxCompany">ชื่อนิติบุคคล</label><input id="taxCompany" placeholder="ชื่อบริษัท"></div>
-              <div class="field"><label for="taxId">เลขผู้เสียภาษี</label><input id="taxId" placeholder="13 หลัก" inputmode="numeric"></div>
-              <div class="field"><label for="taxBranch">สาขา</label><input id="taxBranch" placeholder="สำนักงานใหญ่ / 00000"></div>
-              <div class="field"><label for="taxEmail">อีเมลรับเอกสาร</label><input id="taxEmail" type="email" placeholder="accounting@company.com"></div>
-              <div class="field full"><label for="taxAddress">ที่อยู่ออกเอกสาร</label><textarea id="taxAddress" placeholder="ที่อยู่สำหรับออกใบกำกับภาษี"></textarea></div>
-            </div>
-            <label class="check"><input type="checkbox" id="selfWht"> ต้องการหักภาษี ณ ที่จ่าย 3% (เจ้าหน้าที่ตรวจสอบเงื่อนไขอีกครั้ง)</label>
-          </div>
-          <div class="form-head"><h3>ขั้นตอนที่ 1 · ส่งคำขอสมัคร</h3><p>หลังส่งคำขอ ระบบจริงจะสร้าง Registration ID และส่งอีเมลแจ้งรายละเอียดบัญชีและยอดชำระที่ผ่านการอนุมัติ</p></div>
-          <div class="bankbox"><b>ชำระด้วยการโอนเงินผ่านบัญชีธนาคารเท่านั้น</b><p>ไม่มีบัตรเครดิต ในระบบจริงจะแสดงชื่อบัญชี ธนาคาร เลขที่บัญชี และยอดสุทธิหลังสร้าง Registration ID แล้ว Demo นี้ยังไม่มีข้อมูลบัญชี จึงไม่ควรโอนเงินจากหน้านี้</p></div>
-          <label class="check"><input type="checkbox" id="selfConsent"> ข้าพเจ้าได้อ่านและรับทราบรายละเอียดการใช้ข้อมูลเพื่อดำเนินการสมัครและติดต่อเกี่ยวกับหลักสูตรนี้ <span class="red">*</span></label>
-          <details class="privacy-details">
-            <summary>อ่านรายละเอียดการใช้ข้อมูล (ฉบับร่างสำหรับตรวจสอบ)</summary>
-            <div class="note">
-              <b>วัตถุประสงค์:</b> ใช้ข้อมูลเพื่อรับคำขอสมัคร ติดต่อผู้สมัคร จัดการรอบเรียน เอกสารการชำระเงิน และการสื่อสารเกี่ยวกับหลักสูตร<br>
-              <b>ข้อมูลที่เกี่ยวข้อง:</b> ชื่อ อีเมล เบอร์โทร ข้อมูลใบกำกับภาษี รหัสสิทธิ์ และข้อมูลการชำระเงินที่ผู้สมัครส่งมา<br>
-              <b>ผู้เข้าถึง:</b> ทีม ADCADEMY ตามหน้าที่ และผู้ให้บริการระบบที่จำเป็นต่อการดำเนินงาน<br>
-              <b>ระยะเวลาเก็บรักษา:</b> รอ ADCADEMY กำหนดและอนุมัติระยะเวลาจริง<br>
-              <b>ฐานกฎหมายและผู้ควบคุมข้อมูล:</b> ต้องให้ผู้รับผิดชอบด้าน PDPA ยืนยันชื่อนิติบุคคล ฐานกฎหมาย สิทธิของเจ้าของข้อมูล และช่องทางติดต่อก่อนเปิด Production<br>
-              <b>ช่องทางสอบถาม:</b> academy@adaddict.co<br>
-              <span class="red">หมายเหตุ: ข้อความนี้เป็น Draft ไม่ใช่ Privacy Notice ฉบับกฎหมายที่อนุมัติแล้ว ใน Demo นี้ข้อมูลจะไม่ถูกบันทึกในฐานข้อมูลเว็บไซต์ แต่หากกดส่งอีเมล ข้อมูลจะถูกส่งไปยังกล่องอีเมลของทีมงาน</span>
-            </div>
-          </details>
-          <div class="note">ขั้นตอนจริง: ส่งใบสมัคร → ได้ Registration ID และอีเมลแจ้งยอด → โอนเงิน → กลับมาแจ้งโอนและแนบสลิป → Accounting ตรวจสอบเงินเข้าจริง → Admin ยืนยันที่นั่ง</div>
-          <div class="actions"><button class="btn primary" id="sendSelf" type="button">ส่งคำขอสมัคร (เตรียมอีเมล) →</button></div>
-          <p class="help">Demo: ปุ่มนี้เปิดอีเมลฉบับร่างสำหรับใบสมัครเท่านั้น ยังไม่มี Database หรือ Registration ID จริง</p>
-
-          <div class="form-head"><h3>ขั้นตอนที่ 2 · แจ้งโอนและส่งหลักฐาน</h3><p>ใช้หลังจากได้รับ Registration Reference และรายละเอียดบัญชีจากทีมงานแล้วเท่านั้น</p></div>
-          <div class="fields">
-            <div class="field"><label for="paymentRef">Registration Reference <span class="red">*</span></label><input id="paymentRef" placeholder="เลขอ้างอิงจากอีเมลยืนยันสมัคร"></div>
-            <div class="field"><label for="transferDate">วันที่และเวลาโอน <span class="red">*</span></label><input id="transferDate" type="datetime-local"></div>
-            <div class="field"><label for="transferAmount">จำนวนเงินที่โอน (บาท) <span class="red">*</span></label><input id="transferAmount" type="number" min="1" step="0.01" placeholder="ยอดตามอีเมลแจ้งชำระ"></div>
-            <div class="field"><label for="bankRef">หมายเหตุ / เลขอ้างอิงธนาคาร</label><input id="bankRef" placeholder="ถ้ามี"></div>
-            <div class="field full"><label for="slipFile">ไฟล์หลักฐานการโอน (JPG / PNG / PDF) <span class="red">*</span></label><input type="file" id="slipFile" accept=".jpg,.jpeg,.png,.pdf"><span class="file-name" id="slipName">ยังไม่ได้เลือกไฟล์ · Demo ยังไม่อัปโหลดไฟล์</span></div>
-          </div>
-          <div class="note">สถานะหลังแจ้งโอนในระบบจริงควรเป็น “Slip Submitted / Payment Review” ไม่ใช่ Paid จนกว่า Accounting จะตรวจสอบเงินเข้าบัญชีจริง</div>
-          <div class="actions"><button class="btn" id="sendSlip" type="button">เตรียมอีเมลแจ้งโอนและส่งสลิป →</button></div>
-          <p class="help">Demo: อีเมลจะบันทึกชื่อไฟล์ไว้ในข้อความเท่านั้น ผู้สมัครต้องแนบไฟล์สลิปในอีเมลด้วยตนเอง ไม่มีการอัปโหลดหรือบันทึกไฟล์บนเว็บไซต์</p>
         </div>
-
-        <div id="corpFlow" class="hidden">
-          <div class="path-flow" aria-label="ขั้นตอนบริษัทขอใบเสนอราคา">
-            <div class="path-step"><span class="num">01 · REQUEST</span><b>ขอใบเสนอราคา</b><small>ข้อมูลบริษัท ข้อมูลออกบิล และจำนวนที่นั่ง</small></div>
-            <div class="path-step"><span class="num">02 · AE</span><b>AE ติดต่อกลับ</b><small>เป้าหมายส่ง Quotation ภายใน 1 วันทำการ</small></div>
-            <div class="path-step"><span class="num">03 · PO</span><b>สำรองที่นั่ง</b><small>เสนอให้กันที่นั่ง 10 วันทำการระหว่างรอ PO</small></div>
-            <div class="path-step"><span class="num">04 · INVOICE</span><b>Invoice และโอนเงิน</b><small>บริษัทโอนยอดสุทธิและส่งหลักฐาน</small></div>
-            <div class="path-step"><span class="num">05 · TAX</span><b>ตรวจเอกสารภาษี</b><small>ตรวจยอด ออก e-Tax และติดตาม 50 ทวิ</small></div>
-            <div class="path-step"><span class="num">06 · LEARNERS</span><b>พนักงานลงทะเบียน</b><small>ส่งลิงก์รายบุคคล เตรียมเข้าเรียนและใบรับรอง</small></div>
-          </div>
-          <div class="form-head" style="border-top:0;padding-top:0;margin-top:15px"><h3>ข้อมูลบริษัทและผู้ประสานงาน</h3><p>กรอกครั้งเดียวเพื่อให้ AE เตรียมใบเสนอราคา</p></div>
-          <div class="fields">
-            <div class="field"><label for="corpName">ชื่อบริษัท <span class="red">*</span></label><input id="corpName" placeholder="ชื่อนิติบุคคล"></div>
-            <div class="field"><label for="corpTaxId">เลขผู้เสียภาษี</label><input id="corpTaxId" inputmode="numeric" placeholder="13 หลัก"></div>
-            <div class="field"><label for="corpContact">ชื่อผู้ประสานงาน <span class="red">*</span></label><input id="corpContact" placeholder="ชื่อ–นามสกุล"></div>
-            <div class="field"><label for="corpPosition">ตำแหน่ง / แผนก</label><input id="corpPosition" placeholder="เช่น HR / L&D / Procurement"></div>
-            <div class="field"><label for="corpEmail">อีเมล <span class="red">*</span></label><input id="corpEmail" type="email" placeholder="contact@company.com"></div>
-            <div class="field"><label for="corpPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="corpPhone" type="tel" placeholder="08X-XXX-XXXX"></div>
-            <div class="field"><label for="corpCourse">หลักสูตรที่สนใจ <span class="red">*</span></label><select id="corpCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option><option>ต้องการคำแนะนำก่อนเลือก</option></select></div>
-            <div class="field"><label for="corpCohort">รอบเรียนที่สนใจ <span class="red">*</span></label><select id="corpCohort"><option>รอบถัดไปที่เปิดรับ (รอยืนยันจากทีมหลักสูตร)</option><option>ขอให้ AE แนะนำรอบที่เหมาะสม</option></select></div>
-            <div class="field"><label for="corpSeats">จำนวนที่นั่ง <span class="red">*</span></label><select id="corpSeats"><option>1 คน</option><option selected>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option><option>ยังไม่แน่ใจ</option></select></div>
-            <div class="field"><label for="corpPo">สถานะ PO <span class="red">*</span></label><select id="corpPo"><option>ต้องใช้ PO</option><option>ไม่ใช้ PO</option><option>รออนุมัติภายใน</option><option>ยังไม่แน่ใจ</option></select></div>
-            <div class="field"><label for="corpWht">การหัก ณ ที่จ่าย <span class="red">*</span></label><select id="corpWht"><option>ขอให้ Accounting ยืนยัน</option><option>บริษัทมีหัก ณ ที่จ่าย 3%</option><option>ไม่หัก / ต้องการคำแนะนำ</option></select></div>
-            <div class="field full"><label for="corpAddress">ที่อยู่ออกใบเสนอราคา / ใบกำกับภาษี</label><textarea id="corpAddress" placeholder="ที่อยู่จดทะเบียนของบริษัท"></textarea></div>
-            <div class="field"><label for="corpBranch">สาขา</label><input id="corpBranch" placeholder="สำนักงานใหญ่ / 00000"></div>
-            <div class="field"><label for="corpAccEmail">อีเมลฝ่ายบัญชี</label><input id="corpAccEmail" type="email" placeholder="accounting@company.com"></div>
-            <div class="field"><label for="corpNeedBy">ต้องการใบเสนอราคาภายใน</label><input id="corpNeedBy" type="date"></div>
-            <div class="field full"><label for="corpNote">ความต้องการเพิ่มเติม</label><textarea id="corpNote" placeholder="เช่น ต้องการเอกสารสำหรับจัดซื้อ สอบถามราคากลุ่ม หรือมีผู้เรียนหลายหน่วยงาน"></textarea></div>
-          </div>
-          <label class="check"><input type="checkbox" id="corpConsent"> ข้าพเจ้าได้อ่านและรับทราบรายละเอียดการใช้ข้อมูลบริษัทและผู้ประสานงานเพื่อจัดทำใบเสนอราคาและติดต่อกลับ <span class="red">*</span></label>
-          <details class="privacy-details">
-            <summary>อ่านรายละเอียดการใช้ข้อมูล (ฉบับร่างสำหรับตรวจสอบ)</summary>
-            <div class="note">
-              <b>วัตถุประสงค์:</b> ใช้ข้อมูลบริษัทและผู้ประสานงานเพื่อรับ Lead ประเมินความต้องการ จัดทำ/ติดตาม Quotation และประสานงานเอกสาร PO, Invoice และการชำระเงิน<br>
-              <b>ข้อมูลที่เกี่ยวข้อง:</b> ชื่อบริษัท เลขผู้เสียภาษี สาขา ที่อยู่ ผู้ประสานงาน อีเมล โทรศัพท์ จำนวนที่นั่ง และข้อมูลจัดซื้อ/ภาษีที่ส่งมา<br>
-              <b>ผู้เข้าถึง:</b> AE, Accounting และผู้ดูแลหลักสูตรตามหน้าที่ รวมถึงผู้ให้บริการระบบที่จำเป็น<br>
-              <b>ระยะเวลาเก็บรักษา:</b> รอ ADCADEMY กำหนดและอนุมัติระยะเวลาจริง<br>
-              <b>ฐานกฎหมายและผู้ควบคุมข้อมูล:</b> ต้องให้ผู้รับผิดชอบด้าน PDPA ยืนยันชื่อนิติบุคคล ฐานกฎหมาย สิทธิของเจ้าของข้อมูล และช่องทางติดต่อก่อนเปิด Production<br>
-              <b>ช่องทางสอบถาม:</b> academy@adaddict.co<br>
-              <span class="red">หมายเหตุ: ข้อความนี้เป็น Draft ไม่ใช่ Privacy Notice ฉบับกฎหมายที่อนุมัติแล้ว ใน Demo นี้ข้อมูลจะไม่ถูกบันทึกในฐานข้อมูลเว็บไซต์ แต่หากกดส่งอีเมล ข้อมูลจะถูกส่งไปยังกล่องอีเมลของทีมงาน</span>
-            </div>
-          </details>
-          <div class="note"><b>ข้อมูลที่ต้องครบก่อนออก Quotation:</b> เลขผู้เสียภาษี สาขา ที่อยู่ออกเอกสาร และอีเมลฝ่ายบัญชี หากยังไม่พร้อมสามารถส่ง Lead เพื่อให้ AE ติดตามได้ แต่ยังไม่ควรออก Quotation จนกว่าจะครบ</div>
-          <div class="note"><b>Workflow ระบบจริง:</b> Lead ID → Assign AE → บันทึก Contact / Next Follow-up → Quotation Version → PO → Invoice → Bank Transfer → Accounting Verification → Seat Allocation → ส่ง Learner Invite Link ทาง Email</div>
-          <div class="note orange"><b>ข้อเสนอที่ต้องอนุมัติก่อนใช้งานจริง:</b> (1) สำรองที่นั่ง 10 วันทำการระหว่างรอ PO (2) เปลี่ยนชื่อผู้เรียนภายในบริษัทเดียวกันได้ถึง D-1 (3) ออก e-Tax ตามกระบวนการบัญชีโดยไม่ต้องรอ 50 ทวิ และติดตามเอกสารภายหลัง (4) ออกใบประกาศและใบรับรองการเข้าเรียนสำหรับกองทุนพัฒนาฝีมือแรงงาน เฉพาะเมื่อหลักสูตรและผู้เรียนเข้าเกณฑ์</div>
-          <div class="actions"><button class="btn primary" id="sendCorp" type="button">เตรียมอีเมลขอใบเสนอราคา →</button></div>
-          <p class="help">Demo: ปุ่มจะเปิดอีเมลฉบับร่าง ผู้ส่งต้องตรวจและกดส่งเอง ขณะนี้ยังไม่มีการสร้าง Lead ID, บันทึก Database หรือ Assign AE อัตโนมัติ</p>
+      </div>
+      <aside class="detail-aside">
+        <h3>สนใจหลักสูตรนี้?</h3>
+        <p class="aside-copy">เลือกช่องทางสมัครที่ตรงกับรูปแบบการชำระเงินของคุณได้เลย</p>
+        <div class="detail-actions">
+          <button class="btn primary" id="detailApplySelf" type="button">สมัครในนามบุคคล <span>→</span></button>
+          <button class="btn secondary" id="detailApplyCorp" type="button">สมัครในนามบริษัท</button>
+          <button class="smallbtn" id="detailAsk" type="button">สอบถามทีมงานทางอีเมล ↗</button>
         </div>
-
-      </section>
-
-      <aside class="card side">
-        <h3 class="summary-title">สรุปค่าเรียนเบื้องต้น</h3>
-        <div class="course-mini"><small>SELECTED COURSE</small><b id="summaryCourse">School of Strategist</b><p>ราคาอ้างอิงตัวอย่าง ไม่ใช่ใบเสนอราคา</p></div>
-        <div class="price-row"><span>ราคาอ้างอิงก่อน VAT</span><strong id="sub">฿64,500*</strong></div>
-        <div class="price-row"><span>VAT</span><strong id="vat">รอยืนยัน</strong></div>
-        <div class="price-row"><span>WHT</span><strong id="wht">รอยืนยัน</strong></div>
-        <div class="price-row total"><span>ยอดโอนสุทธิ</span><strong id="total">รอยืนยัน</strong></div>
-        <div class="formula">ระบบจริงจะคำนวณจาก Price Rule ที่อนุมัติ โดยแสดง Base Price, Discount, VAT, WHT และ Net Transfer Amount พร้อมบันทึก Version ของราคา</div>
-        <div class="sidehint">* 64,500 บาทเป็นราคาอ้างอิงจาก Research ไม่ใช่ราคาปัจจุบันที่ยืนยันแล้ว ห้ามใช้ยอดตัวอย่าง 67,080 บาทเป็นสูตรตายตัว ต้องให้ Accounting ตรวจตามกรณี</div>
-        <div class="note orange">ไม่มีบัตรเครดิต ใช้การโอนเงินและตรวจสอบหลักฐานโดย Accounting เท่านั้น</div>
+        <p class="aside-note">วันเรียน รอบถัดไป และค่าใช้จ่าย กรุณาตรวจสอบกับทีมงานก่อนชำระเงิน</p>
       </aside>
     </div>
-  </section>
+    <div class="hidden" aria-hidden="true">
+      <span id="detailOutlineIntro"></span><div id="detailModules"></div><span id="detailAudience"></span><span id="detailSchedule"></span>
+      <span id="detailAmount"></span><span id="detailPriceNote"></span><span id="detailTaxExample"></span><span id="detailNote"></span>
+    </div>
+  </div>
+</section>
 
-  <footer class="footer"><span>© ADCADEMY BY AD ADDICT · REGISTRATION DEMO</span><span><a href="admin-demo.html">Admin Preview สำหรับ Developer (Demo)</a> · ก่อน Production ต้องเชื่อม Backend / Database / Email Service</span></footer>
+<section class="section" id="register">
+  <div class="section-title"><div><h2>สมัครเรียน</h2><p>เลือกประเภทผู้สมัคร แล้วกรอกข้อมูลที่จำเป็น</p></div><span class="tag">REGISTRATION</span></div>
+  <div class="register-layout">
+    <section class="card main">
+      <div class="form-intro">
+        <span class="eyebrow">START YOUR REGISTRATION</span>
+        <h3>สมัครเรียนกับ ADCADEMY</h3>
+        <p>เริ่มต้นด้วยการเลือกว่าคุณสมัครในนามบุคคลหรือบริษัท</p>
+      </div>
+      <div class="choice-grid" role="tablist" aria-label="ประเภทผู้สมัคร">
+        <button class="choice active" id="tabSelf" type="button" role="tab" aria-selected="true" aria-controls="selfFlow">
+          <span class="choice-label"><span class="choice-number">01</span><b>บุคคลทั่วไป</b></span>
+          <small>สมัครด้วยตนเองและชำระเงินผ่านการโอน</small>
+        </button>
+        <button class="choice" id="tabCorp" type="button" role="tab" aria-selected="false" aria-controls="corpFlow">
+          <span class="choice-label"><span class="choice-number">02</span><b>บริษัท / องค์กร</b></span>
+          <small>ขอใบเสนอราคาและให้ทีม AE ติดต่อกลับ</small>
+        </button>
+      </div>
+
+      <div id="selfFlow" role="tabpanel" aria-labelledby="tabSelf">
+        <div class="path-flow" aria-label="ขั้นตอนสมัครบุคคลทั่วไป">
+          <div class="path-step"><span class="num">STEP 1</span><b>ส่งข้อมูลสมัคร</b><small>กรอกข้อมูลติดต่อและเลือกหลักสูตร</small></div>
+          <div class="path-step"><span class="num">STEP 2</span><b>รับอีเมลแจ้งชำระ</b><small>ตรวจรายละเอียดบัญชีและยอดชำระ</small></div>
+          <div class="path-step"><span class="num">STEP 3</span><b>โอนเงินและแจ้งสลิป</b><small>ทีมงานตรวจสอบก่อนยืนยันที่นั่ง</small></div>
+        </div>
+        <div class="form-head">
+          <h3>ข้อมูลผู้สมัคร</h3><p>ช่องที่มีเครื่องหมาย * จำเป็นต้องกรอก</p>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="selfFirst">ชื่อ <span class="red">*</span></label><input id="selfFirst" autocomplete="given-name" placeholder="ชื่อจริง"></div>
+          <div class="field"><label for="selfLast">นามสกุล <span class="red">*</span></label><input id="selfLast" autocomplete="family-name" placeholder="นามสกุล"></div>
+          <div class="field"><label for="selfEmail">อีเมล <span class="red">*</span></label><input id="selfEmail" type="email" autocomplete="email" placeholder="name@email.com"><span class="help">ใช้สำหรับรับรายละเอียดการสมัครและชำระเงิน</span></div>
+          <div class="field"><label for="selfPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="selfPhone" type="tel" autocomplete="tel" placeholder="08X-XXX-XXXX"></div>
+          <div class="field"><label for="selfCourse">หลักสูตร</label><select id="selfCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option></select></div>
+          <div class="field"><label for="selfCohort">รอบเรียนที่สนใจ</label><select id="selfCohort"><option value="pending">สอบถามรอบเรียนกับทีมงาน</option></select><span class="help">ทีมงานจะแจ้งรอบที่เปิดรับทางอีเมล</span></div>
+        </div>
+
+        <details class="progressive">
+          <summary><span><b>มีสิทธิ์ Alumni / Partner หรือ Promotion Code?</b><small>กรอกเฉพาะกรณีที่มีรหัส</small></span><span class="summary-plus">＋</span></summary>
+          <div class="progressive-body">
+            <div class="fields">
+              <div class="field"><label for="memberCode">Promotion Code</label><input id="memberCode" placeholder="กรอกรหัสที่ได้รับ"></div>
+              <div class="field"><label for="memberEmail">อีเมลเดิมที่ใช้เรียน (สำหรับ Alumni)</label><input id="memberEmail" type="email" placeholder="อีเมลที่เคยลงทะเบียน"></div>
+              <div class="field full"><button class="smallbtn inline-button" id="checkCode" type="button">ตรวจสอบ Code เบื้องต้น</button><span id="codeResult" class="help" style="margin-top:6px" aria-live="polite">การใช้ Code ต้องตรวจสอบสิทธิ์กับทีมงานก่อนยืนยันส่วนลด</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="progressive">
+          <summary><span><b>ต้องการใบกำกับภาษีในนามบริษัท?</b><small>ไม่จำเป็นต้องกรอกในขั้นตอนแรก</small></span><span class="summary-plus">＋</span></summary>
+          <div class="progressive-body">
+            <div class="field">
+              <label for="invoiceType">ประเภทผู้รับใบกำกับภาษี</label>
+              <select id="invoiceType"><option value="person">บุคคลธรรมดา</option><option value="company">นิติบุคคล / บริษัท</option></select>
+            </div>
+            <div class="taxbox hidden" id="taxFields">
+              <div class="fields">
+                <div class="field"><label for="taxCompany">ชื่อนิติบุคคล</label><input id="taxCompany" placeholder="ชื่อบริษัท"></div>
+                <div class="field"><label for="taxId">เลขผู้เสียภาษี</label><input id="taxId" placeholder="13 หลัก" inputmode="numeric"></div>
+                <div class="field"><label for="taxBranch">สาขา</label><input id="taxBranch" placeholder="สำนักงานใหญ่ / 00000"></div>
+                <div class="field"><label for="taxEmail">อีเมลรับเอกสาร</label><input id="taxEmail" type="email" placeholder="accounting@company.com"></div>
+                <div class="field full"><label for="taxAddress">ที่อยู่ออกเอกสาร</label><textarea id="taxAddress" placeholder="ที่อยู่สำหรับออกใบกำกับภาษี"></textarea></div>
+              </div>
+              <label class="check"><input type="checkbox" id="selfWht"> บริษัทมีการหักภาษี ณ ที่จ่าย (ให้เจ้าหน้าที่ตรวจสอบเงื่อนไข)</label>
+            </div>
+          </div>
+        </details>
+
+        <div class="notice-inline"><span class="notice-icon">i</span><p>หลังส่งคำขอ ทีมงานจะติดต่อกลับทางอีเมลพร้อมรายละเอียดการชำระเงิน <b>ยังไม่ต้องโอนเงินจนกว่าจะได้รับยอดและข้อมูลบัญชีจากทีมงาน</b></p></div>
+        <label class="check consent"><input type="checkbox" id="selfConsent"> รับทราบการใช้ข้อมูลเพื่อดำเนินการสมัครและติดต่อเกี่ยวกับหลักสูตรนี้ <span class="red">*</span></label>
+        <details class="privacy-details">
+          <summary>อ่านรายละเอียดการใช้ข้อมูลส่วนบุคคล</summary>
+          <div class="note">
+            <b>วัตถุประสงค์:</b> ใช้ข้อมูลเพื่อรับคำขอสมัคร ติดต่อผู้สมัคร จัดการรอบเรียน เอกสารการชำระเงิน และการสื่อสารเกี่ยวกับหลักสูตร<br>
+            <b>ข้อมูลที่เกี่ยวข้อง:</b> ชื่อ อีเมล เบอร์โทร ข้อมูลใบกำกับภาษี รหัสสิทธิ์ และข้อมูลการชำระเงินที่ผู้สมัครส่งมา<br>
+            <b>ผู้เข้าถึง:</b> ทีม ADCADEMY ตามหน้าที่ และผู้ให้บริการระบบที่จำเป็นต่อการดำเนินงาน<br>
+            <b>ระยะเวลาเก็บรักษา:</b> รอ ADCADEMY กำหนดและอนุมัติระยะเวลาจริง<br>
+            <b>ฐานกฎหมายและผู้ควบคุมข้อมูล:</b> ต้องให้ผู้รับผิดชอบด้าน PDPA ยืนยันก่อนเปิด Production<br>
+            <b>ช่องทางสอบถาม:</b> academy@adaddict.co<br>
+            <span class="red">หมายเหตุ: ข้อความนี้ยังเป็นฉบับร่างสำหรับ Demo ไม่ใช่ Privacy Notice ที่อนุมัติแล้ว</span>
+          </div>
+        </details>
+        <div class="actions"><button class="btn primary submit-button" id="sendSelf" type="button">ส่งคำขอสมัคร <span>→</span></button></div>
+        <p class="help demo-hint">หน้า Demo จะเปิดอีเมลฉบับร่างให้ตรวจสอบและกดส่งด้วยตนเอง</p>
+
+        <details class="progressive transfer-panel">
+          <summary><span><b>ได้รับอีเมลแจ้งยอดแล้ว? แจ้งโอนและส่งสลิปที่นี่</b><small>กรอกส่วนนี้หลังจากโอนเงินตามยอดที่ทีมงานแจ้งแล้วเท่านั้น</small></span><span class="summary-plus">＋</span></summary>
+          <div class="progressive-body">
+            <div class="fields">
+              <div class="field"><label for="paymentRef">Registration Reference <span class="red">*</span></label><input id="paymentRef" placeholder="เลขอ้างอิงจากอีเมล"></div>
+              <div class="field"><label for="transferDate">วันที่และเวลาโอน <span class="red">*</span></label><input id="transferDate" type="datetime-local"></div>
+              <div class="field"><label for="transferAmount">จำนวนเงินที่โอน (บาท) <span class="red">*</span></label><input id="transferAmount" type="number" min="1" step="0.01" placeholder="ยอดตามอีเมลแจ้งชำระ"></div>
+              <div class="field"><label for="bankRef">หมายเหตุจากธนาคาร (ถ้ามี)</label><input id="bankRef" placeholder="ถ้ามี"></div>
+              <div class="field full"><label for="slipFile">แนบหลักฐานการโอน <span class="red">*</span></label><input type="file" id="slipFile" accept=".jpg,.jpeg,.png,.pdf"><span class="file-name" id="slipName">ยังไม่ได้เลือกไฟล์</span></div>
+            </div>
+            <div class="notice-inline"><span class="notice-icon">i</span><p>ใน Demo นี้ยังไม่มีระบบอัปโหลดไฟล์ กรุณาแนบสลิปในอีเมลฉบับร่างด้วยตนเอง</p></div>
+            <div class="actions"><button class="btn primary submit-button" id="sendSlip" type="button">เตรียมอีเมลแจ้งโอน <span>→</span></button></div>
+          </div>
+        </details>
+      </div>
+
+      <div id="corpFlow" class="hidden" role="tabpanel" aria-labelledby="tabCorp">
+        <div class="path-flow" aria-label="ขั้นตอนบริษัทขอใบเสนอราคา">
+          <div class="path-step"><span class="num">STEP 1</span><b>ส่งข้อมูลบริษัท</b><small>แจ้งหลักสูตรและจำนวนผู้เรียน</small></div>
+          <div class="path-step"><span class="num">STEP 2</span><b>AE ติดต่อกลับ</b><small>พูดคุยรายละเอียดและเอกสาร</small></div>
+          <div class="path-step"><span class="num">STEP 3</span><b>รับใบเสนอราคา</b><small>ดำเนินการตามขั้นตอนจัดซื้อของบริษัท</small></div>
+        </div>
+        <div class="form-head">
+          <h3>ข้อมูลบริษัทและผู้ประสานงาน</h3><p>ขอข้อมูลเบื้องต้นเพื่อให้ทีมงานติดต่อกลับและจัดทำใบเสนอราคา</p>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="corpName">ชื่อบริษัท <span class="red">*</span></label><input id="corpName" autocomplete="organization" placeholder="ชื่อนิติบุคคล"></div>
+          <div class="field"><label for="corpContact">ชื่อผู้ประสานงาน <span class="red">*</span></label><input id="corpContact" autocomplete="name" placeholder="ชื่อ–นามสกุล"></div>
+          <div class="field"><label for="corpEmail">อีเมล <span class="red">*</span></label><input id="corpEmail" type="email" autocomplete="email" placeholder="contact@company.com"></div>
+          <div class="field"><label for="corpPhone">เบอร์โทรศัพท์ <span class="red">*</span></label><input id="corpPhone" type="tel" autocomplete="tel" placeholder="เบอร์ที่ติดต่อได้"></div>
+          <div class="field"><label for="corpCourse">หลักสูตรที่สนใจ</label><select id="corpCourse"><option>School of Strategist</option><option>ChatGPT & AI Marketing</option><option>ต้องการคำแนะนำก่อนเลือก</option></select></div>
+          <div class="field"><label for="corpCohort">รอบเรียนที่สนใจ</label><select id="corpCohort"><option>สอบถามรอบเรียนกับทีมงาน</option><option>ขอให้ AE แนะนำรอบที่เหมาะสม</option></select></div>
+          <div class="field"><label for="corpSeats">จำนวนผู้เรียน</label><select id="corpSeats"><option>1 คน</option><option selected>2 คน</option><option>3–4 คน</option><option>5–9 คน</option><option>10 คนขึ้นไป</option><option>ยังไม่แน่ใจ</option></select></div>
+          <div class="field"><label for="corpNote">รายละเอียดเพิ่มเติม (ถ้ามี)</label><input id="corpNote" placeholder="เช่น ต้องการอบรมเป็นกลุ่ม"></div>
+        </div>
+
+        <details class="progressive">
+          <summary><span><b>ข้อมูลสำหรับจัดซื้อและออกเอกสาร</b><small>กรอกภายหลังก็ได้ หากยังไม่มีข้อมูลตอนนี้</small></span><span class="summary-plus">＋</span></summary>
+          <div class="progressive-body">
+            <div class="fields">
+              <div class="field"><label for="corpTaxId">เลขผู้เสียภาษี</label><input id="corpTaxId" inputmode="numeric" placeholder="13 หลัก"></div>
+              <div class="field"><label for="corpPosition">ตำแหน่ง / แผนก</label><input id="corpPosition" placeholder="เช่น HR / L&D / Procurement"></div>
+              <div class="field"><label for="corpPo">สถานะ PO</label><select id="corpPo"><option>ยังไม่แน่ใจ</option><option>ต้องใช้ PO</option><option>ไม่ใช้ PO</option><option>รออนุมัติภายใน</option></select></div>
+              <div class="field"><label for="corpWht">การหัก ณ ที่จ่าย</label><select id="corpWht"><option>ขอให้ Accounting ยืนยัน</option><option>บริษัทมีหัก ณ ที่จ่าย 3%</option><option>ไม่หัก / ต้องการคำแนะนำ</option></select></div>
+              <div class="field full"><label for="corpAddress">ที่อยู่ออกเอกสาร</label><textarea id="corpAddress" placeholder="ที่อยู่จดทะเบียนของบริษัท"></textarea></div>
+              <div class="field"><label for="corpBranch">สาขา</label><input id="corpBranch" placeholder="สำนักงานใหญ่ / 00000"></div>
+              <div class="field"><label for="corpAccEmail">อีเมลฝ่ายบัญชี</label><input id="corpAccEmail" type="email" placeholder="accounting@company.com"></div>
+              <div class="field"><label for="corpNeedBy">วันที่ต้องการใบเสนอราคา</label><input id="corpNeedBy" type="date"></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="notice-inline"><span class="notice-icon">i</span><p>ส่งข้อมูลเบื้องต้นก่อนได้ ทีม AE จะติดต่อกลับเพื่อสอบถามรายละเอียดที่จำเป็นก่อนจัดทำใบเสนอราคา</p></div>
+        <label class="check consent"><input type="checkbox" id="corpConsent"> ยินยอมให้ใช้ข้อมูลเพื่อจัดทำใบเสนอราคาและติดต่อกลับ <span class="red">*</span></label>
+        <details class="privacy-details">
+          <summary>อ่านรายละเอียดการใช้ข้อมูล</summary>
+          <div class="note">
+            <b>วัตถุประสงค์:</b> ใช้ข้อมูลบริษัทและผู้ประสานงานเพื่อรับคำขอ จัดทำ/ติดตามใบเสนอราคา และประสานงานเอกสารที่เกี่ยวข้อง<br>
+            <b>ผู้เข้าถึง:</b> ทีม AE, Accounting และผู้ดูแลหลักสูตรตามหน้าที่<br>
+            <b>ช่องทางสอบถาม:</b> academy@adaddict.co<br>
+            <span class="red">หมายเหตุ: ข้อความนี้ยังเป็นฉบับร่างสำหรับ Demo ไม่ใช่ Privacy Notice ที่อนุมัติแล้ว</span>
+          </div>
+        </details>
+        <div class="actions"><button class="btn primary submit-button" id="sendCorp" type="button">ส่งคำขอใบเสนอราคา <span>→</span></button></div>
+        <p class="help demo-hint">หน้า Demo จะเปิดอีเมลฉบับร่างให้ตรวจสอบและกดส่งด้วยตนเอง</p>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <div class="side-top">
+        <span class="side-kicker">NEED A HAND?</span>
+        <h3>มีคำถามก่อนสมัคร?</h3>
+        <p>สอบถามเรื่องรอบเรียน ค่าใช้จ่าย หรือเอกสารที่ต้องใช้กับทีมงานได้โดยตรง</p>
+        <a class="side-contact" href="mailto:academy@adaddict.co?subject=สอบถามหลักสูตร%20ADCADEMY">ส่งอีเมลถึงทีม ADCADEMY <span>↗</span></a>
+      </div>
+      <div class="side-divider"></div>
+      <h4>ช่องทางชำระเงิน</h4>
+      <div class="side-payment"><span>฿</span><div><b>โอนเงินผ่านบัญชีธนาคาร</b><small>ทีมงานจะแจ้งรายละเอียดและยอดชำระทางอีเมล</small></div></div>
+      <div class="side-payment"><span>✓</span><div><b>ตรวจสอบก่อนยืนยันที่นั่ง</b><small>Accounting ตรวจสอบยอดเงินก่อนยืนยันการสมัคร</small></div></div>
+      <p class="sidehint">ไม่มีการชำระผ่านบัตรเครดิต</p>
+      <div class="hidden" aria-hidden="true">
+        <span id="summaryCourse">School of Strategist</span><span id="sub"></span><span id="vat"></span><span id="wht"></span><span id="total"></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  <footer class="footer"><span>© ADCADEMY BY AD ADDICT</span><span>ติดต่อทีมงาน: academy@adaddict.co</span></footer>
 </main>
 
 <button class="chat-launcher" id="chatLauncher" type="button" aria-label="เปิดแชท ADCADEMY">
@@ -531,21 +597,21 @@ select option{background:#17191f;color:#f6f3f7}
       format:"Onsite",
       duration:"6 วัน",
       venue:"กรุงเทพฯ",
-      price:"64,500 บาท",
-      amount:"฿64,500",
-      priceNote:"ราคาก่อน VAT 7% · ข้อมูลราคาอ้างอิง Research",
-      about:"จากข้อมูล Research ของ ADCADEMY ระบุ School of Strategist เป็นหลักสูตร Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน และมีราคาอ้างอิง 64,500 บาทก่อน VAT รายละเอียดเชิงลึกและผลลัพธ์การเรียนรู้ควรให้ทีมหลักสูตรยืนยันก่อนเผยแพร่เป็นข้อมูลทางการ",
-      outlineIntro:"Research ที่มีอยู่ยังไม่ได้ระบุรายชื่อ Module หรือกำหนดการรายวัน จึงแสดงโครงสร้างหัวข้อเป็นช่องสำหรับทีมหลักสูตรเติมข้อมูลก่อนเปิดรับสมัครจริง",
+      price:"สอบถามทีมงาน",
+      amount:"สอบถามค่าเรียน",
+      priceNote:"สอบถามค่าเรียนและรอบถัดไปกับทีม ADCADEMY",
+      about:"School of Strategist เป็นหลักสูตรด้านการวางกลยุทธ์การตลาด สำหรับผู้ที่ต้องการพัฒนาความเข้าใจและมุมมองเชิงกลยุทธ์ในการทำงานด้านการตลาด",
+      outlineIntro:"สอบถามรายละเอียดหัวข้อการเรียนและกำหนดการของรอบที่เปิดรับสมัครกับทีม ADCADEMY",
       modules:[
         ["Module 01","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"],
         ["Module 02","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"],
         ["Module 03","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"],
         ["Module 04","ชื่อหัวข้อและรายละเอียด: รอทีมหลักสูตรยืนยัน"]
       ],
-      audience:"กลุ่มเป้าหมายที่แนะนำสำหรับใช้จัดทำหน้าเว็บ Mockup: ผู้ทำงานด้านการตลาด การวางแผนแบรนด์ และผู้ที่เกี่ยวข้องกับการกำหนดกลยุทธ์องค์กร ทั้งนี้ควรให้ทีมคอร์สยืนยันกลุ่มผู้เรียนที่เหมาะสมอย่างเป็นทางการ",
-      schedule:"รูปแบบ Onsite ในกรุงเทพฯ ระยะเวลา 6 วัน ตามข้อมูล Research วันเริ่มเรียน เวลาเรียน สถานที่จัดงาน และรอบถัดไปยังต้องใส่ข้อมูลจากทีมจัดอบรม",
-      tax:"VAT, WHT, Group Discount และ Net Transfer Amount ต้องดึงจาก Price Rule ที่ Accounting อนุมัติเท่านั้น ขณะนี้ยังไม่มีข้อมูลยืนยันสำหรับแสดงยอดโอนจริง",
-      note:"ราคา 64,500 บาทเป็นข้อมูลอ้างอิงจาก Research ณ 11 ธันวาคม 2026 ไม่ใช่ราคาขายที่ยืนยันแล้ว Module, วิทยากร, ตารางเรียน และสถานที่แบบเจาะจงยังรอยืนยัน"
+      audience:"สอบถามทีม ADCADEMY เพื่อรับคำแนะนำเกี่ยวกับความเหมาะสมของหลักสูตร",
+      schedule:"สอบถามวันเรียน เวลา สถานที่ และรอบที่เปิดรับสมัครล่าสุดกับทีม ADCADEMY",
+      tax:"ทีมงานจะแจ้งค่าเรียนและรายละเอียดการชำระเงินทางอีเมลก่อนให้ผู้สมัครโอนเงิน",
+      note:"สอบถามรายละเอียดรอบเรียน ค่าใช้จ่าย และเอกสารที่ต้องใช้กับทีม ADCADEMY ก่อนชำระเงิน"
     },
     "ChatGPT & AI Marketing": {
       eyebrow:"ADCADEMY · AI & MARKETING",
@@ -554,20 +620,20 @@ select option{background:#17191f;color:#f6f3f7}
       duration:"รอยืนยัน",
       venue:"รอยืนยัน",
       price:"สอบถามทีมงาน",
-      amount:"ติดต่อขอราคา",
-      priceNote:"ยังไม่มีข้อมูลราคาและรอบเรียนที่ยืนยันใน Research ที่ใช้ทำ Mockup",
-      about:"Research ของ ADCADEMY ระบุหลักสูตร ChatGPT & AI Marketing และพบข้อมูลการสมัครจากแบบฟอร์มเดิม แต่ยังไม่มีรายละเอียดหลักสูตรอย่างเป็นทางการ เช่น จำนวนวันเรียน วิทยากร ราคา และสถานที่ จึงแสดงเป็นหน้าแนะนำเบื้องต้น",
-      outlineIntro:"หัวข้อการเรียนและ Module ยังไม่มีข้อมูลยืนยันในเอกสารที่ได้รับ ควรให้ทีมหลักสูตรเพิ่มรายละเอียดก่อนเปิดรับสมัคร",
+      amount:"สอบถามค่าเรียน",
+      priceNote:"สอบถามค่าเรียนและรอบถัดไปกับทีม ADCADEMY",
+      about:"หลักสูตร ChatGPT & AI Marketing สำหรับผู้ที่สนใจนำเครื่องมือ AI มาประยุกต์ใช้กับงานด้านการตลาด",
+      outlineIntro:"สอบถามรายละเอียดหัวข้อการเรียนและกำหนดการของรอบที่เปิดรับสมัครกับทีม ADCADEMY",
       modules:[
         ["หัวข้อการเรียน 01","รอข้อมูลจากทีมหลักสูตร"],
         ["หัวข้อการเรียน 02","รอข้อมูลจากทีมหลักสูตร"],
         ["หัวข้อการเรียน 03","รอข้อมูลจากทีมหลักสูตร"],
         ["หัวข้อการเรียน 04","รอข้อมูลจากทีมหลักสูตร"]
       ],
-      audience:"ผู้ที่สนใจเรียนรู้การใช้ ChatGPT และ AI ในบริบทของงานการตลาด กลุ่มเป้าหมายและระดับพื้นฐานที่เหมาะสมควรให้ทีมคอร์สยืนยัน",
-      schedule:"วันเรียน เวลา สถานที่ รูปแบบ Onsite / Online และรอบถัดไป: รอทีมหลักสูตรยืนยัน",
-      tax:"ราคาและยอดชำระต้องออกตามใบเสนอราคาหรือเอกสารยืนยันจาก ADCADEMY ก่อนชำระเงิน",
-      note:"หน้า Mockup นี้ไม่ระบุราคา วันเรียน หรือวิทยากรขึ้นเอง เนื่องจากยังไม่มีข้อมูลยืนยัน"
+      audience:"สอบถามทีม ADCADEMY เพื่อรับคำแนะนำเกี่ยวกับความเหมาะสมของหลักสูตร",
+      schedule:"สอบถามวันเรียน เวลา สถานที่ และรอบที่เปิดรับสมัครล่าสุดกับทีม ADCADEMY",
+      tax:"ทีมงานจะแจ้งค่าเรียนและรายละเอียดการชำระเงินทางอีเมลก่อนให้ผู้สมัครโอนเงิน",
+      note:"สอบถามรายละเอียดรอบเรียน ค่าใช้จ่าย และเอกสารที่ต้องใช้กับทีม ADCADEMY ก่อนชำระเงิน"
     }
   };
   function openCourseDetail(name, shouldScroll=true){
