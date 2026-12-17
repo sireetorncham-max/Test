@@ -4,7 +4,10 @@
   "vat": {
     "rate": 0.07,
     "label": "VAT 7%",
-    "validThrough": "2027-09-30"
+    "validThrough": "2027-09-30",
+    "enabled": null,
+    "status": "pending_accounting_approval",
+    "note": "Accounting must confirm ADCADEMY VAT registration and whether VAT should be charged before publishing totals."
   },
   "withholdingTax": {
     "enabled": false,
