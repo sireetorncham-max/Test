@@ -1,0 +1,35 @@
+{
+  "version": "2026-12-17",
+  "currency": "THB",
+  "vat": {
+    "rate": 0.07,
+    "label": "VAT 7%",
+    "validThrough": "2027-09-30"
+  },
+  "withholdingTax": {
+    "enabled": false,
+    "note": "Do not estimate WHT automatically. Confirm applicability, base and rate with Accounting for each payer/payee case."
+  },
+  "courses": [
+    {
+      "id": "school-of-strategist",
+      "name": "School of Strategist",
+      "unitPrice": null,
+      "priceStatus": "pending_approval",
+      "priceBasis": "per_person"
+    },
+    {
+      "id": "chatgpt-ai-marketing",
+      "name": "ChatGPT & AI Marketing",
+      "unitPrice": null,
+      "priceStatus": "pending_approval",
+      "priceBasis": "per_person"
+    }
+  ],
+  "volumeDiscounts": [],
+  "promotionCodes": [],
+  "notes": {
+    "public": "Prices remain unpublished until Finance approves the price rules.",
+    "admin": "Set unitPrice in THB, set priceStatus to approved, and add approved volumeDiscounts or promotionCodes only after authorized approval."
+  }
+}
