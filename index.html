@@ -814,7 +814,10 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     if(promo){
       promoDiscount=promo.type==="percent"?result.subtotal*Number(promo.value||0)/100:Number(promo.value||0);
       promoDiscount=Math.min(result.subtotal,Math.max(0,promoDiscount));
-      promoLabel=promo.label||"Promotion Code";\n      result.promoCode=String(promo.code||"").toUpperCase();\n      result.promoDiscount=promoDiscount;\n      result.promoLabel=promoLabel;
+      promoLabel=promo.label||"Promotion Code";
+      result.promoCode=String(promo.code||"").toUpperCase();
+      result.promoDiscount=promoDiscount;
+      result.promoLabel=promoLabel;
     }
     if(promo&&promo.stackable){
       result.discount=Math.min(result.subtotal,volumeDiscount+promoDiscount);
