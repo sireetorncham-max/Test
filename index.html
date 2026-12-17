@@ -846,7 +846,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const calc=calculateCart();
     if(!calc.items.length)return "ยังไม่ได้เลือกรายการหลักสูตร";
     const rows=calc.items.map(x=>{
-      const ready=x.priceStatus==="approved"&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice));
+      const ready=["approved","demo"].includes(x.priceStatus)&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice));
       return "- "+x.name+" × "+x.quantity+" คน"+(ready?" · "+money(x.unitPrice)+" / คน · รวม "+money(Number(x.unitPrice)*x.quantity):" · รอราคาอนุมัติ");
     });
     const lines=["รายการหลักสูตรและจำนวนผู้เรียน:",...rows];
@@ -872,7 +872,10 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   function buildCartHtml(){
     const calc=calculateCart();
     if(!calc.items.length)return "ยังไม่ได้เลือกรายการหลักสูตร";
-    let html=calc.items.map(x=>"<div>"+escapeHtml(x.name)+" × "+x.quantity+" คน</div>").join("");
+    let html=calc.items.map(x=>{
+      const ready=["approved","demo"].includes(x.priceStatus)&&x.unitPrice!==null&&x.unitPrice!==undefined&&Number.isFinite(Number(x.unitPrice));
+      return "<div>"+escapeHtml(x.name)+" × "+x.quantity+" คน"+(ready?" · "+money(x.unitPrice)+" / คน · "+money(Number(x.unitPrice)*x.quantity):" · รอราคา")+"</div>";
+    }).join("");
     if(calc.pricesReady){
       html+="<hr><div>รวมก่อนส่วนลด: "+money(calc.subtotal)+"</div>";
       html+="<div>ส่วนลด: −"+money(calc.discount)+"</div><div>ราคาหลังหักส่วนลด: "+money(calc.net)+"</div>";
