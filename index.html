@@ -346,6 +346,30 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
 .cart-wht-control small{display:block;color:#b5bfcc;font-size:9px;line-height:1.5;margin:7px 0 0 26px}
 .config-price:after{content:" · Demo";font-size:8px;color:#ffbd9e}
 
+
+.individual-payment-step{margin-top:20px}
+.payment-step-heading{margin-bottom:15px}
+.payment-step-heading h3{font-size:21px;color:#fff;margin:5px 0}
+.payment-step-heading p{font-size:11px;color:#adb7c5;margin:0}
+.payment-order-card,.bank-payment-card{padding:16px;border-radius:14px;border:1px solid #3a4555;background:#202734;margin:12px 0}
+.payment-order-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #3c4655;padding-bottom:10px;margin-bottom:10px}
+.payment-order-top b{color:#fff;font-size:13px}
+.payment-order-top span{font-size:9px;color:#ffbd9e}
+.payment-summary-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:#b8c2ce;font-size:11px}
+.payment-summary-row b{color:#f5f3ef;text-align:right}
+.payment-summary-total{border-top:1px solid #465064;margin-top:8px;padding-top:12px;font-weight:800}
+.payment-summary-total b{font-size:19px;color:#ffb18e}
+.bank-payment-title{display:flex;align-items:center;gap:11px}
+.bank-payment-title>span{width:35px;height:35px;border-radius:10px;background:#3b2b29;color:#ffb99e;display:grid;place-items:center;font-weight:900}
+.bank-payment-title b{display:block;color:#fff;font-size:13px}
+.bank-payment-title small{display:block;color:#9eabba;font-size:10px}
+.bank-placeholder{margin-top:13px;padding:13px;border:1px dashed #81604f;border-radius:10px;background:#302724}
+.bank-placeholder b{color:#ffd0bc;font-size:12px}
+.bank-placeholder p{color:#c6b9b4;font-size:10px;line-height:1.6;margin:5px 0}
+.bank-placeholder small{color:#ffb59a;font-size:9px}
+.payment-step-actions{display:flex;justify-content:flex-start;margin-top:14px}
+.payment-step-actions .smallbtn{background:transparent}
+
 </style>
 </head>
 <body>
@@ -500,19 +524,20 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
       <div class="choice-grid" id="applicantTypePicker" role="tablist" aria-label="ประเภทผู้สมัคร">
         <button class="choice active" id="tabSelf" type="button" role="tab" aria-selected="true" aria-controls="selfFlow">
           <span class="choice-label"><span class="choice-number">01</span><b>บุคคลทั่วไป</b></span>
-          <small>สมัครด้วยตนเองและชำระเงินผ่านการโอน</small>
+          <small>กรอกข้อมูลแล้วไปชำระเงินตามยอดที่คำนวณ</small>
         </button>
         <button class="choice" id="tabCorp" type="button" role="tab" aria-selected="false" aria-controls="corpFlow">
           <span class="choice-label"><span class="choice-number">02</span><b>บริษัท / องค์กร</b></span>
-          <small>ขอใบเสนอราคาและให้ทีม AE ติดต่อกลับ</small>
+          <small>ส่งคำขอเพื่อรับใบเสนอราคาจากทีม AE</small>
         </button>
       </div>
 
       <div id="selfFlow" role="tabpanel" aria-labelledby="tabSelf">
+        <div id="selfRegistrationDetails">
         <div class="path-flow" aria-label="ขั้นตอนสมัครบุคคลทั่วไป">
-          <div class="path-step"><span class="num">STEP 1</span><b>ส่งข้อมูลสมัคร</b><small>กรอกข้อมูลติดต่อและเลือกหลักสูตร</small></div>
-          <div class="path-step"><span class="num">STEP 2</span><b>รับอีเมลแจ้งชำระ</b><small>ตรวจรายละเอียดบัญชีและยอดชำระ</small></div>
-          <div class="path-step"><span class="num">STEP 3</span><b>โอนเงินและแจ้งสลิป</b><small>ทีมงานตรวจสอบก่อนยืนยันที่นั่ง</small></div>
+          <div class="path-step"><span class="num">STEP 1</span><b>กรอกข้อมูลผู้สมัคร</b><small>ยืนยันหลักสูตรและจำนวนผู้เรียน</small></div>
+          <div class="path-step"><span class="num">STEP 2</span><b>ไปชำระเงิน</b><small>ดูยอดสุทธิและรายละเอียดบัญชี</small></div>
+          <div class="path-step"><span class="num">STEP 3</span><b>แจ้งโอนและแนบสลิป</b><small>Accounting ตรวจสอบก่อนยืนยันที่นั่ง</small></div>
         </div>
         <div class="form-head">
           <h3>ข้อมูลผู้สมัคร</h3><p>ช่องที่มีเครื่องหมาย * จำเป็นต้องกรอก</p>
@@ -572,23 +597,47 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
             <span class="red">หมายเหตุ: ข้อความนี้ยังเป็นฉบับร่างสำหรับ Demo ไม่ใช่ Privacy Notice ที่อนุมัติแล้ว</span>
           </div>
         </details>
-        <div class="actions"><button class="btn primary submit-button" id="sendSelf" type="button">ส่งคำขอสมัคร <span>→</span></button></div>
-        <p class="help demo-hint">หน้า Demo จะเปิดอีเมลฉบับร่างให้ตรวจสอบและกดส่งด้วยตนเอง</p>
+        <div class="actions"><button class="btn primary submit-button" id="sendSelf" type="button">ไปขั้นตอนชำระเงิน <span>→</span></button></div>
+        <p class="help demo-hint">เมื่อยืนยันข้อมูลแล้ว ระบบจะแสดงยอดที่ต้องชำระและขั้นตอนแจ้งโอน</p>
+        </div>
 
-        <details class="progressive transfer-panel">
-          <summary><span><b>ได้รับอีเมลแจ้งยอดแล้ว? แจ้งโอนและส่งสลิปที่นี่</b><small>กรอกส่วนนี้หลังจากโอนเงินตามยอดที่ทีมงานแจ้งแล้วเท่านั้น</small></span><span class="summary-plus">＋</span></summary>
-          <div class="progressive-body">
-            <div class="fields">
-              <div class="field"><label for="paymentRef">Registration Reference <span class="red">*</span></label><input id="paymentRef" placeholder="เลขอ้างอิงจากอีเมล"></div>
-              <div class="field"><label for="transferDate">วันที่และเวลาโอน <span class="red">*</span></label><input id="transferDate" type="datetime-local"></div>
-              <div class="field"><label for="transferAmount">จำนวนเงินที่โอน (บาท) <span class="red">*</span></label><input id="transferAmount" type="number" min="1" step="0.01" placeholder="ยอดตามอีเมลแจ้งชำระ"></div>
-              <div class="field"><label for="bankRef">หมายเหตุจากธนาคาร (ถ้ามี)</label><input id="bankRef" placeholder="ถ้ามี"></div>
-              <div class="field full"><label for="slipFile">แนบหลักฐานการโอน <span class="red">*</span></label><input type="file" id="slipFile" accept=".jpg,.jpeg,.png,.pdf"><span class="file-name" id="slipName">ยังไม่ได้เลือกไฟล์</span></div>
-            </div>
-            <div class="notice-inline"><span class="notice-icon">i</span><p>ใน Demo นี้ยังไม่มีระบบอัปโหลดไฟล์ กรุณาแนบสลิปในอีเมลฉบับร่างด้วยตนเอง</p></div>
-            <div class="actions"><button class="btn primary submit-button" id="sendSlip" type="button">เตรียมอีเมลแจ้งโอน <span>→</span></button></div>
+        <section id="individualPaymentStep" class="individual-payment-step hidden" aria-label="ขั้นตอนชำระเงิน">
+          <div class="payment-step-heading">
+            <span class="eyebrow">STEP 2 · PAYMENT</span>
+            <h3>ชำระเงินเพื่อยืนยันการสมัคร</h3>
+            <p>ตรวจสอบรายการและยอดชำระสุทธิ ก่อนโอนเงินตามรายละเอียดบัญชีของ ADCADEMY</p>
           </div>
-        </details>
+          <div class="payment-order-card">
+            <div class="payment-order-top"><b>สรุปคำสั่งสมัคร</b><span id="paymentOrderReference">DEMO ORDER</span></div>
+            <div id="individualPaymentSummary"></div>
+          </div>
+          <div class="bank-payment-card">
+            <div class="bank-payment-title"><span>฿</span><div><b>ชำระผ่านบัญชีธนาคาร</b><small>Bank Transfer</small></div></div>
+            <div class="bank-placeholder">
+              <b>ข้อมูลบัญชีรับชำระยังไม่ถูกตั้งค่า</b>
+              <p>ก่อนเปิดใช้งานจริง ให้ทีม Finance ใส่ชื่อบัญชี ธนาคาร เลขที่บัญชี และ QR รับชำระที่ได้รับอนุมัติในระบบ</p>
+              <small>Demo นี้ยังไม่มีบัญชีธนาคารจริง กรุณาอย่าโอนเงินจากข้อมูลในหน้านี้</small>
+            </div>
+          </div>
+          <div class="notice-inline"><span class="notice-icon">i</span><p>หลังโอนเงินแล้ว ให้กรอกวันที่และจำนวนเงิน พร้อมแนบสลิปด้านล่าง จากนั้น Accounting จะตรวจสอบก่อนยืนยันที่นั่ง</p></div>
+          <div class="payment-step-actions">
+            <button class="smallbtn" id="paymentBackBtn" type="button">← กลับไปแก้ไขข้อมูล</button>
+          </div>
+          <details class="progressive transfer-panel" id="transferPanel">
+            <summary><span><b>โอนเงินแล้ว? แจ้งชำระและแนบสลิป</b><small>ส่งหลักฐานให้ทีมงานตรวจสอบ</small></span><span class="summary-plus">＋</span></summary>
+            <div class="progressive-body">
+              <div class="fields">
+                <div class="field"><label for="paymentRef">Registration Reference <span class="red">*</span></label><input id="paymentRef" placeholder="เลขอ้างอิงรายการ"></div>
+                <div class="field"><label for="transferDate">วันที่และเวลาโอน <span class="red">*</span></label><input id="transferDate" type="datetime-local"></div>
+                <div class="field"><label for="transferAmount">จำนวนเงินที่โอน (บาท) <span class="red">*</span></label><input id="transferAmount" type="number" min="1" step="0.01" placeholder="ยอดโอนสุทธิ"></div>
+                <div class="field"><label for="bankRef">หมายเหตุจากธนาคาร (ถ้ามี)</label><input id="bankRef" placeholder="ถ้ามี"></div>
+                <div class="field full"><label for="slipFile">แนบหลักฐานการโอน <span class="red">*</span></label><input type="file" id="slipFile" accept=".jpg,.jpeg,.png,.pdf"><span class="file-name" id="slipName">ยังไม่ได้เลือกไฟล์</span></div>
+              </div>
+              <div class="notice-inline"><span class="notice-icon">i</span><p>Demo นี้ยังไม่มีระบบอัปโหลดไฟล์ กรุณาแนบสลิปในอีเมลฉบับร่างด้วยตนเอง</p></div>
+              <div class="actions"><button class="btn primary submit-button" id="sendSlip" type="button">แจ้งชำระและส่งสลิป <span>→</span></button></div>
+            </div>
+          </details>
+        </section>
       </div>
 
       <div id="corpFlow" class="hidden" role="tabpanel" aria-labelledby="tabCorp">
@@ -1024,24 +1073,50 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     $("codeResult").textContent=code?"รับรหัสแล้ว แต่ยังยืนยันสิทธิ์หรือส่วนลดไม่ได้ใน Demo ต้องตรวจอีเมลเดิมและประวัติผู้เรียนกับฐานข้อมูลก่อน":"กรุณากรอก Promotion Code ก่อน";
     $("codeResult").className="help "+(code?"":"red");
   });
+  function renderIndividualPayment(){
+    const calc=calculateCart();
+    let html=calc.items.map(x=>{
+      const line=money(Number(x.unitPrice)*x.quantity);
+      return "<div class='payment-summary-row'><span>"+escapeHtml(x.name)+" × "+x.quantity+" คน</span><b>"+line+"</b></div>";
+    }).join("");
+    html+="<div class='payment-summary-row'><span>รวมก่อนส่วนลด</span><b>"+money(calc.subtotal)+"</b></div>";
+    html+="<div class='payment-summary-row'><span>ส่วนลด</span><b>− "+money(calc.discount)+"</b></div>";
+    html+="<div class='payment-summary-row'><span>ราคาหลังหักส่วนลด</span><b>"+money(calc.net)+"</b></div>";
+    html+="<div class='payment-summary-row'><span>VAT 7% (Demo)</span><b>+ "+money(calc.vat)+"</b></div>";
+    html+="<div class='payment-summary-row'><span>ยอดรวมก่อน WHT</span><b>"+money(calc.gross)+"</b></div>";
+    html+="<div class='payment-summary-row'><span>WHT</span><b>฿0.00</b></div>";
+    html+="<div class='payment-summary-row payment-summary-total'><span>ยอดที่ต้องชำระ</span><b>"+money(calc.total)+"</b></div>";
+    $("individualPaymentSummary").innerHTML=html;
+    const ref="DEMO-"+Date.now().toString().slice(-8);
+    $("paymentOrderReference").textContent=ref;
+    $("paymentRef").value=ref;
+    $("transferAmount").value=Number(calc.total).toFixed(2);
+  }
   $("sendSelf").addEventListener("click",()=>{
     if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");$("courseConfigurator").scrollIntoView({behavior:"smooth"});return;}
     if(!required(["selfFirst","selfLast","selfEmail","selfPhone"]))return;
-    if(!$("selfConsent").checked){alert("กรุณาอ่านประกาศความเป็นส่วนตัวและยินยอมให้ใช้ข้อมูลก่อนส่งคำขอ");return;}
-    const isCompany=$("invoiceType").value==="company";
-    const body="คำขอสมัครเรียน ADCADEMY (Demo)\nชื่อ: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมล: "+value("selfEmail")+"\nโทร: "+value("selfPhone")+"\nหลักสูตร: "+value("selfCourse")+"\nรอบเรียนที่สนใจ: "+value("selfCohort")+"\nAlumni / Partner Code: "+(value("memberCode")||"-")+"\nอีเมลเดิมสำหรับ Alumni: "+(value("memberEmail")||"-")+"\nใบกำกับภาษี: "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"\nบริษัท: "+(value("taxCompany")||"-")+"\nเลขผู้เสียภาษี: "+(value("taxId")||"-")+"\nสาขา: "+(value("taxBranch")||"-")+"\nที่อยู่: "+(value("taxAddress")||"-")+"\nอีเมลรับเอกสาร: "+(value("taxEmail")||"-")+"\nหัก ณ ที่จ่าย: "+($("selfWht").checked?"ขอให้เจ้าหน้าที่ตรวจสอบ":"ไม่ระบุ")+"\n\n"+buildCartPlainText()+"\n\nDemo: นี่เป็นคำขอสมัครเท่านั้น ยังไม่มี Registration ID จริง ทีมงานต้องตรวจข้อมูลและส่งรายละเอียดบัญชี/ยอดชำระกลับทางอีเมล";
-    const detail="<b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>หลักสูตร:</b> "+escapeHtml(value("selfCourse"))+"<br><b>รอบเรียน:</b> "+escapeHtml(value("selfCohort"))+"<br><b>ประเภทใบกำกับ:</b> "+(isCompany?"นิติบุคคล":"บุคคลธรรมดา")+"<br><br><b>สรุปรายการและราคา:</b><br>"+buildCartHtml()+"<br><br><span class='red'>Demo: ยังไม่มี Registration ID หรือการบันทึกข้อมูล ระบบจริงจะส่งเลขอ้างอิงและยอดชำระทางอีเมลหลังรับคำขอ</span>";
-    pendingMailSubject="ADCADEMY — Individual Registration Request";
-    openModal("เตรียมคำขอสมัครแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่ง ทีมงานจะใช้ข้อมูลเพื่อติดต่อกลับและแจ้งรายละเอียดการชำระเงิน",detail,body);
+    if(!$("selfConsent").checked){alert("กรุณายินยอมให้ใช้ข้อมูลเพื่อดำเนินการสมัครก่อน");return;}
+    const calc=calculateCart();
+    if(!calc.ready){alert("ยังไม่สามารถคำนวณยอดชำระได้ กรุณาตรวจสอบ Price Rules ก่อน");return;}
+    renderIndividualPayment();
+    $("selfRegistrationDetails").classList.add("hidden");
+    $("individualPaymentStep").classList.remove("hidden");
+    $("transferPanel").open=true;
+    $("individualPaymentStep").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("paymentBackBtn").addEventListener("click",()=>{
+    $("individualPaymentStep").classList.add("hidden");
+    $("selfRegistrationDetails").classList.remove("hidden");
+    $("selfRegistrationDetails").scrollIntoView({behavior:"smooth",block:"start"});
   });
   $("sendSlip").addEventListener("click",()=>{
     if(!required(["paymentRef","transferDate","transferAmount"]))return;
     if(!$("slipFile").files[0]){alert("กรุณาเลือกไฟล์หลักฐานการโอน");$("slipFile").focus();return;}
     const file=$("slipFile").files[0];
-    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nกรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
+    const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\n"+buildCartPlainText()+"\n\nกรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
     const detail="<b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
     pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
-    openModal("เตรียมแจ้งโอนแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง และกดส่งให้ทีมงาน จากนั้น Accounting ต้องตรวจยอดเงินจริง",detail,body);
+    openModal("เตรียมแจ้งชำระแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง แล้วส่งให้ Accounting ตรวจสอบยอดเงินจริง",detail,body);
   });
     $("sendCorp").addEventListener("click",()=>{
     if(!cartEntries().length){alert("กรุณาเลือกหลักสูตรและจำนวนผู้เรียนก่อน");$("courseConfigurator").scrollIntoView({behavior:"smooth"});return;}
@@ -1060,7 +1135,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   const chatAnswers={
     course:"School of Strategist เป็นหลักสูตรด้านการวางกลยุทธ์การตลาด หากต้องการรายละเอียดหัวข้อการเรียน รอบถัดไป หรือค่าใช้จ่าย สามารถส่งอีเมลสอบถามทีม ADCADEMY ได้",
     schedule:"ข้อมูลวัน เวลา สถานที่แบบเจาะจง และรอบถัดไปยังไม่มีการยืนยันในข้อมูลที่เผยแพร่ กรุณาส่งอีเมลให้ทีมงานตรวจสอบ",
-    individual:"กรอกข้อมูลติดต่อและเลือกหลักสูตรก่อนส่งคำขอ ทีมงานจะแจ้งรายละเอียดบัญชีและยอดชำระทางอีเมล หลังโอนเงินจึงกลับมาแจ้งโอนและแนบสลิปเพื่อให้ Accounting ตรวจสอบ",
+    individual:"เลือกหลักสูตรและจำนวนผู้เรียน กรอกข้อมูลผู้สมัคร แล้วไปขั้นตอนชำระเงินเพื่อดูยอดสุทธิและรายละเอียดบัญชี จากนั้นโอนเงินและแจ้งสลิปเพื่อให้ Accounting ตรวจสอบก่อนยืนยันที่นั่ง",
     corporate:"กรอกชื่อบริษัท ผู้ประสานงาน ช่องทางติดต่อ และหลักสูตรที่สนใจ จากนั้นส่งคำขอให้ทีม AE ติดต่อกลับเพื่อสอบถามจำนวนผู้เรียนและรายละเอียดเอกสารก่อนจัดทำใบเสนอราคา",
     pricing:"ราคาและส่วนลดต้องตอบจาก Price Rule ที่ Management/Finance อนุมัติเท่านั้น ขณะนี้ยังไม่มี Group Tier ที่อนุมัติ และ VAT/WHT ต้องให้ Accounting ยืนยัน",
     alumni:"Alumni Code ต้องตรวจร่วมกับอีเมลเดิมหรือประวัติผู้เรียนในฐานข้อมูล การกรอก Code อย่างเดียวไม่ยืนยันสิทธิ์ หากยังไม่พบประวัติให้ส่งอีเมลตรวจสอบ",
