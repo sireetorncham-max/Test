@@ -808,6 +808,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
   const recipient="academy@adaddict.co";
   let mailDraft="";
   let pendingMailSubject="ADCADEMY — Course Registration";
+  let pendingMailRecipient=recipient;
   let selectedCourse="School of Strategist";
   let activeTab="self";
   const fmt=n=>"฿"+Math.round(n).toLocaleString("th-TH");
@@ -830,7 +831,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     }
     return true;
   }
-  function mailto(body,subject){return "mailto:"+recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+  function mailto(body,subject,to=recipient){return "mailto:"+to+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
 
   // Centralized approved Price Rules are loaded from price-config.json.
   const fallbackPriceRules={
@@ -1182,6 +1183,7 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const body="แจ้งโอนเงิน ADCADEMY (Demo)\nRegistration Reference: "+value("paymentRef")+"\nชื่อผู้สมัคร: "+value("selfFirst")+" "+value("selfLast")+"\nอีเมลผู้สมัคร: "+value("selfEmail")+"\nโทรศัพท์: "+value("selfPhone")+"\nที่อยู่: "+value("selfAddress")+"\nหลักสูตร/จำนวนผู้เรียน:\n"+buildCartPlainText()+"\nช่องทางชำระเงินที่เลือก: "+paymentMethodLabel+"\nวันที่และเวลาโอน: "+value("transferDate")+"\nจำนวนเงิน: "+value("transferAmount")+" บาท\nหมายเหตุธนาคาร: "+(value("bankRef")||"-")+"\nชื่อไฟล์หลักฐาน: "+file.name+"\n\nหมายเหตุ: ช่องทางและข้อมูลรับชำระในหน้าเว็บเป็น Mockup ไม่ใช่บัญชีจริง กรุณาแนบไฟล์สลิปนี้ในอีเมลด้วยตนเอง และรอ Accounting ตรวจสอบรายการเดินบัญชีก่อนยืนยันการชำระเงิน";
     const detail="<b>ช่องทางที่เลือก:</b> "+escapeHtml(paymentMethodLabel)+"<br><b>ผู้สมัคร:</b> "+escapeHtml(value("selfFirst")+" "+value("selfLast"))+"<br><b>อีเมล:</b> "+escapeHtml(value("selfEmail"))+"<br><b>โทรศัพท์:</b> "+escapeHtml(value("selfPhone"))+"<br><b>ที่อยู่:</b> "+escapeHtml(value("selfAddress"))+"<br><b>Registration Reference:</b> "+escapeHtml(value("paymentRef"))+"<br><b>วันที่โอน:</b> "+escapeHtml(value("transferDate"))+"<br><b>จำนวนเงิน:</b> "+escapeHtml(value("transferAmount"))+" บาท<br><b>ไฟล์:</b> "+escapeHtml(file.name)+"<br><br><span class='red'>Demo: ช่องทางรับชำระเป็นข้อมูลสมมติ ไม่ใช่บัญชีจริง และยังไม่ได้อัปโหลดไฟล์ โปรดแนบไฟล์ในอีเมลฉบับร่างด้วยตนเอง</span>";
     pendingMailSubject="ADCADEMY — Transfer Proof: "+value("paymentRef");
+    pendingMailRecipient=recipient;
     openModal("เตรียมแจ้งชำระแล้ว","ตรวจสอบอีเมลฉบับร่าง แนบไฟล์สลิปด้วยตนเอง แล้วส่งให้ Accounting ตรวจสอบยอดเงินจริง",detail,body);
   });
     $("sendCorp").addEventListener("click",()=>{
@@ -1191,9 +1193,11 @@ input::placeholder,textarea::placeholder{color:#778292}.field input:focus,.field
     const body="คำขอใบเสนอราคา ADCADEMY — Corporate Lead (Demo)\nบริษัท: "+value("corpName")+"\nเลขผู้เสียภาษี: "+(value("corpTaxId")||"-")+"\nสาขา: "+(value("corpBranch")||"-")+"\nผู้ประสานงาน: "+value("corpContact")+"\nตำแหน่ง: "+(value("corpPosition")||"-")+"\nอีเมล: "+value("corpEmail")+"\nโทร: "+value("corpPhone")+"\nที่อยู่บริษัท: "+value("corpAddress")+"\nPO: "+value("corpPo")+"\nการหัก ณ ที่จ่าย: "+value("corpWht")+"\nที่อยู่ออกเอกสาร: "+(value("corpAddress")||"-")+"\nอีเมลฝ่ายบัญชี: "+(value("corpAccEmail")||"-")+"\nวันที่ต้องการ Quotation: "+(value("corpNeedBy")||"-")+"\nความต้องการเพิ่มเติม: "+(value("corpNote")||"-")+"\n\n"+buildCartPlainText()+"\n\nข้อมูลนี้เป็นคำขอ Lead เท่านั้น ยังไม่มี Lead ID หรือ Assign AE อัตโนมัติใน Demo";
     const missingBeforeQuote=[]; if(!value("corpTaxId"))missingBeforeQuote.push("เลขผู้เสียภาษี"); if(!value("corpBranch"))missingBeforeQuote.push("สาขา"); if(!value("corpAccEmail"))missingBeforeQuote.push("อีเมลฝ่ายบัญชี");
     const detail="<b>บริษัท:</b> "+escapeHtml(value("corpName"))+"<br><b>ผู้ติดต่อ:</b> "+escapeHtml(value("corpContact"))+"<br><b>ที่อยู่บริษัท:</b> "+escapeHtml(value("corpAddress"))+"<br><b>PO:</b> "+escapeHtml(value("corpPo"))+"<br><br><b>รายการหลักสูตรและราคา:</b><br>"+buildCartHtml()+"<br><br><b>ข้อมูลที่ยังขาดก่อนออก Quotation:</b> "+(missingBeforeQuote.length?escapeHtml(missingBeforeQuote.join(", ")):"ข้อมูลหลักครบในแบบฟอร์ม")+"<br><br><span class='green'>ขั้นถัดไป: AE ติดต่อกลับ ตรวจสอบรายละเอียด และจัดทำ Quotation</span><br><span class='red'>Demo: ไม่มี Lead ID / CRM / Database</span>";
-    openModal("เตรียมคำขอใบเสนอราคาแล้ว","ตรวจสอบอีเมลฉบับร่างและกดส่งให้ทีม ADCADEMY ทีมงานจะติดต่อกลับเพื่อสอบถามรายละเอียดที่จำเป็น",detail+"<br><br><span class='red'>หมายเหตุ: ในหน้า Demo นี้ยังไม่มีการบันทึก Lead เข้าฐานข้อมูลหรือส่งต่อ AE อัตโนมัติ</span>",body);
+    pendingMailSubject="ADCADEMY — Corporate Quotation Request: "+value("corpName");
+    pendingMailRecipient="sireetorn.cham@gmail.com";
+    openModal("เตรียมคำขอใบเสนอราคาแล้ว","อีเมลฉบับร่างจะส่งถึง sireetorn.cham@gmail.com ตรวจสอบข้อมูลก่อนกดส่ง",detail+"<br><br><span class='red'>หมายเหตุ: ในหน้า Demo นี้ยังไม่มีการบันทึก Lead เข้าฐานข้อมูลหรือส่งต่อ AE อัตโนมัติ</span>",body);
   });
-  $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,activeTab==="corp"?"ADCADEMY — Corporate Quotation Request":pendingMailSubject);});
+  $("openMail").addEventListener("click",()=>{if(!mailDraft)return;window.location.href=mailto(mailDraft,pendingMailSubject,pendingMailRecipient);});
   $("copyDetails").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(mailDraft);$("copyDetails").textContent="คัดลอกแล้ว";}catch(e){$("copyDetails").textContent="คัดลอกไม่สำเร็จ";}});
   $("closeModal").addEventListener("click",()=>$("modal").classList.add("hidden"));
   $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.add("hidden");});
